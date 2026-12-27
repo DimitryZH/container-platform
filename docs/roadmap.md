@@ -161,7 +161,7 @@ The MVP is complete when it can demonstrate that:
 
 ## Planned platform release
 
-The first planned Container Platform release is **v1.0.0 — MVP**, after the remaining integration criteria and Milestones 5–6 GitOps handoff/operational criteria are satisfied and reviewed. Issue #19 creates no platform release or tag. There is no release per iteration or milestone. Trail Supply application v1.0.0, contract schema versions and the Python package version are independent of platform release numbering. Later releases should represent substantial demonstrated outcomes.
+The first planned Container Platform release is **v1.0.0 â€” MVP**, after the remaining integration criteria and Milestones 5â€“6 GitOps handoff/operational criteria are satisfied and reviewed. Issue #19 creates no platform release or tag. There is no release per iteration or milestone. Trail Supply application v1.0.0, contract schema versions and the Python package version are independent of platform release numbering. Later releases should represent substantial demonstrated outcomes.
 
 ## Deferred after MVP
 

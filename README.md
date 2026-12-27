@@ -84,14 +84,14 @@ The MVP intentionally excludes a new registry, a Kubernetes cluster, a long-live
 - [SRE Platform](https://github.com/DimitryZH/sre-platform)
 - [Docker Hub profile](https://hub.docker.com/u/dmitryzhuravlev)
 
-See the [roadmap](docs/roadmap.md) for the planned implementation sequence. Issue #19 is Milestone 4 work; GitOps handoff remains Milestone 5. The first planned platform release is **v1.0.0 — MVP** after Milestones 5–6 criteria, independently of application versioning. No intermediate platform release is created for this integration.
+See the [roadmap](docs/roadmap.md) for the planned implementation sequence. Issue #19 is Milestone 4 work; GitOps handoff remains Milestone 5. The first planned platform release is **v1.0.0 â€” MVP** after Milestones 5â€“6 criteria, independently of application versioning. No intermediate platform release is created for this integration.
 
 ## Release Contract artifacts
 
 - [Architecture](docs/architecture.md)
 - [Canonical release contract](docs/release-contract.md)
-- [Version 1 JSON Schema — historical Online Shop](schemas/release-v1.schema.json)
-- [Version 2 JSON Schema — Trail Supply](schemas/release-v2.schema.json)
+- [Version 1 JSON Schema â€” historical Online Shop](schemas/release-v1.schema.json)
+- [Version 2 JSON Schema â€” Trail Supply](schemas/release-v2.schema.json)
 - [Pinned Trail Supply intake and current limitations](docs/trail-supply-intake.md)
 - [Non-deployable synthetic example](examples/release-v1.example.json)
 

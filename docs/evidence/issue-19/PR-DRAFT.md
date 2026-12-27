@@ -1,6 +1,6 @@
 # feat(trail-supply): integrate pinned publication set and bounded smoke
 
-Draft PR description. Owner review and merge remain separate actions.
+Draft PR: [#20](https://github.com/DimitryZH/container-platform/pull/20). Owner review and merge remain separate actions.
 
 ## Summary
 
@@ -24,8 +24,8 @@ Related to #19
   sanitized diagnostics and scoped cleanup.
 - Update current-facing documentation and roadmap: Trail Supply is current,
   Online Shop evidence remains historical, issue #19 is Milestone 4, GitOps is
-  Milestone 5, and the first planned platform release is v1.0.0 â€” MVP after
-  Milestones 5â€“6 criteria.
+  Milestone 5, and the first planned platform release is v1.0.0 — MVP after
+  Milestones 5–6 criteria.
 
 ## Validation performed
 
