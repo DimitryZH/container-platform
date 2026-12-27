@@ -115,3 +115,27 @@ for the additive candidate, exactly two Redis failures for the preserved old
 candidate and twelve legacy failures for Online Shop. A separate
 [candidate-bound online attempt](reconciliation/adoption-preflight.json) returned
 `dependency_api_tls`, exit 2. No admission or runtime acceptance follows.
+
+## Saved local CA repair and read-only preflight
+
+The owner-authorized single-certificate CA repair and its successful new-process
+default-Python TLS/GitHub/Redis observation are now preserved as additive
+[sanitized follow-up evidence](reconciliation/follow-up/evidence-hashes.json).
+The earlier failures above remain historical. See the
+[follow-up report](../../local-preflight-follow-up.md) for intervals and boundaries.
+Original AML/producer/consumer inputs, immutable reconciliation and candidate bytes
+are unchanged; no policy, transport, package or workflow code changed here.
+
+The repeated Docker preflight reached the local Linux/amd64 Engine and observed
+CPU/RAM allocation, existing resources, a free exclusive frontend bind and separate
+Engine filesystem/host-storage capacity. `docker system df` timed out after
+15 seconds; its usage/reclaimable totals remain unavailable. No resources were
+started, stopped, removed or reconfigured.
+
+Checks passed: all four follow-up exact-byte SHA-256 values; strict JSON and
+sanitization; owner snapshot/decision/identity bindings; candidate and invocation
+context hash linkage; documentation links; preserved offline exit 0 for the
+reconciled candidate, exactly two Redis failures for the diagnostic candidate and
+twelve legacy failures for Online Shop. All 15 existing focused dependency
+regressions passed. New-head CI is observed separately after push. No runtime
+acceptance or reusable admission is claimed.

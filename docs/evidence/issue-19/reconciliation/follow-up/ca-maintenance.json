@@ -1,0 +1,18 @@
+{
+  "maintenanceVersion": 1,
+  "startedAtUtc": "2026-12-27T15:27:55.6656688Z",
+  "target": "Cert:\\CurrentUser\\CA\\151682F5218C0A511C28F4060A73B9CA78CE9A53",
+  "sha1": "151682F5218C0A511C28F4060A73B9CA78CE9A53",
+  "sha256": "8B05B68CC659E5ED0FCB38F2C942FBFD200E6F2FF9F85D63C6994EF5E0B02701",
+  "subject": "CN=ISRG Root X2, O=Internet Security Research Group, C=US",
+  "issuer": "CN=ISRG Root X1, O=Internet Security Research Group, C=US",
+  "expiresUtc": "2025-09-15T16:00:00.0000000Z",
+  "backupVerified": true,
+  "removed": true,
+  "finishedAtUtc": "2026-12-27T15:27:55.7286995Z",
+  "backupLocation": "Local ignored backup retained; path and DER attachment not published",
+  "backupSha256": "8b05b68cc659e5ed0fcb38f2c942fbfd200e6f2ff9f85d63c6994ef5e0b02701",
+  "originalLocalRecordSha256": "31846b41610d1677e358950091f04153020a80f9a474cb21e8332710ba7b049c",
+  "scope": "Owner-authorized removal of one expired CurrentUser CA intermediate; no ROOT, transport or validation policy change",
+  "rollback": "Reimport the locally retained matching DER into CurrentUser CA only if separately required; restores original state including the expired-chain blocker"
+}

@@ -124,30 +124,32 @@ python -m container_platform.dependency CANDIDATE --repository .
 
 ## TLS and acceptance boundaries
 
-Adoption evidence was independently collected through the explicitly trusted
-GitHub connector (`github-connector-verified-https`), with two matching complete
-reads. This is recorded as a different transport, never an automatic fallback in
-the packaged preflight. The [local Python preflight result](evidence/issue-19/reconciliation/local-online-check.json)
-fails closed with `dependency_api_tls`. Direct diagnosis returned
-`SSLCertVerificationError`, verify code 10, `certificate has expired`.
-The earlier Docker Hub default-Python trust problem remains unresolved.
-The [candidate-bound adoption preflight](evidence/issue-19/reconciliation/adoption-preflight.json)
-also fails with `dependency_api_tls`; it grants no admission. Its diagnostics do
-not replace the explicitly named trusted connector observation. Adoption CLI
-validates and binds one frozen byte snapshot, so rereading a changed source file
-cannot substitute different candidate bytes between validation and checking.
+Initial adoption evidence was independently collected through the explicitly
+trusted GitHub connector (`github-connector-verified-https`), with two matching
+complete reads. The original [local Python result](evidence/issue-19/reconciliation/local-online-check.json)
+and [candidate-bound attempt](evidence/issue-19/reconciliation/adoption-preflight.json)
+failed closed with `dependency_api_tls`, verify code 10, certificate expired.
+Those historical records and the immutable candidate inputs remain unchanged.
 
-The recommendation remains owner-managed CA provisioning repair followed by fresh
-checks through unchanged Python default TLS. No system trust store, CA bundle,
-registry transport or insecure fallback changed. Package checks are offline and
-mocked. Ubuntu CI uses its own default trust; its result cannot establish working
-local TLS. If GitHub access is restricted in CI, report the permission failure
-without weakening validation.
+The owner subsequently authorized backup and removal of only expired intermediate
+`151682F5218C0A511C28F4060A73B9CA78CE9A53` from `CurrentUser\CA`.
+The [sanitized maintenance record](evidence/issue-19/reconciliation/follow-up/ca-maintenance.json)
+records the exact DER SHA-256 and verified local backup. ROOT stores and transport
+were unchanged. A new Python process then passed default verified TLS for GitHub,
+Docker Hub auth and registry, fresh scoped owner checking, and canonical/upstream
+Redis manifest/config integrity, linux/amd64 and equality verification.
+
+See the [local follow-up and Docker preflight](local-preflight-follow-up.md) for
+sanitized evidence, observation intervals and remaining boundaries. Local TLS was
+working in that observation; no certificate bundle, fallback, package or CI trust
+change was introduced. Ubuntu CI remains independent of workstation provisioning.
+The new observations are diagnostic follow-up, not candidate inputs or reusable
+runtime admission. Adoption CLI validates and binds one frozen candidate snapshot.
 
 Offline eligibility, current online admission, actual runtime acceptance, owner
 release approval and deployment authorization are separate decisions. This change
 executes no image pull, runtime/load, application build/publication or cloud/SRE
-action. Future runtime needs repaired local trust, a fresh bound admission, current
+action. Future runtime needs a fresh bound admission with working local trust, current
 registry checks, Engine/resource/storage/port preflight and separate owner runtime
 authorization. Actual security/tmpfs/image/state and bounded smoke/load acceptance
 remain unobserved. Issue #19 remains open; PR #20 remains Draft. GitOps stays

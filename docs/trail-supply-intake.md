@@ -166,7 +166,9 @@ This stage implemented and tested mechanisms offline. No Docker pull/up/run/down
 baseline, load stage or cleanup execution has taken place. Future execution needs
 resolved eligibility, a reachable local Linux/amd64 Engine, resource/storage/port
 preflight, registry access, owner authorization and reviewed exact implementation
-and candidate revisions. The prior Engine pipe observation was access denied.
+and candidate revisions. The historical Engine pipe observation was access denied; the later
+[read-only local preflight](local-preflight-follow-up.md) reached the selected
+Linux/amd64 Engine. Its observations do not authorize or reserve a future run.
 Cleanup must be verified for the unique project's containers/networks/volumes;
 image caches remain. Never flush shared Redis or prune unrelated resources.
 
