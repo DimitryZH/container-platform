@@ -73,6 +73,19 @@ Cached images remain. No unrelated resources or images were pruned.
 
 ## Evidence and remaining boundary
 
+The exact [generated Compose input](evidence/issue-19/runtime/20261227T162335Z/configuration/compose.json)
+is now archived as an additive configuration record. Its SHA-256 is
+`cf7ee686a452c342ea9d25a7a291f903bf2fbd1f530c3a80b8f22e8114647857`.
+The [configuration binding](evidence/issue-19/runtime/20261227T162335Z/configuration/binding.json)
+records its exact match with the local recovery copy saved before pull and the
+deterministic renderer, tested revision, candidate, profile and runtime project.
+No redaction was needed after sanitization review, so executed input bytes were
+preserved. It is rendered input, not normalized Docker Compose config output;
+the project and private working directory were selected by explicit CLI arguments.
+The later archive is not another runtime observation or an admission credential.
+[Separate configuration hashes](evidence/issue-19/runtime/20261227T162335Z/configuration/evidence-hashes.json)
+leave the original runtime binding/report/hash manifest unchanged.
+
 [SHA-256 manifest](evidence/issue-19/runtime/20261227T162335Z/evidence-hashes.json)
 covers the installed-implementation binding, original successful runner report,
 audit events, independent cleanup verification and

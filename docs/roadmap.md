@@ -12,7 +12,7 @@ The platform must remain focused on image-release composition and validation. It
 
 ## Current workload, historical baseline and boundaries
 
-- Current acceptance: pinned Trail Supply v1.0.0 publication-set intake and bounded integration under [issue #19](https://github.com/DimitryZH/container-platform/issues/19), in Milestone 4. Redis eligibility and local runtime acceptance remain blocked as recorded in [Trail Supply intake](trail-supply-intake.md).
+- Current acceptance: pinned Trail Supply v1.0.0 publication-set intake and bounded integration under [issue #19](https://github.com/DimitryZH/container-platform/issues/19), in Milestone 4. Scoped Redis reconciliation and the [fresh-admission local rerun](trail-supply-cleanup-rerun.md) passed; the first cleanup failure and its profile-aware fix remain documented. Original AML pending and historical negative candidates are preserved. This local observation does not grant release/deployment approval, close Milestone 4 or complete SRE handoff.
 - Historical Online Shop images already exist in the public Docker Hub namespace `dmitryzhuravlev/online-shop-*`.
 - CI Build Platform is the producer of independently built image artifacts.
 - SRE Platform currently pulls images from Docker Hub and deploys them through GitOps to Kubernetes.
@@ -92,7 +92,7 @@ Invalid, incomplete, mutable, or unavailable releases cannot be presented as val
 
 The [manual hosted workflow](manual-smoke-workflow.md) is registered; [run 40046455406](https://github.com/DimitryZH/container-platform/actions/runs/40046455406) passed all 12 exact-image services, readiness, five semantic assertions and verified cleanup. Inspection-only retained validation exit 1 and 12 legacy failures. Live cancellation recovery remains unverified. Runtime smoke is optional, and this evidence does not close the milestone or grant release approval.
 
-Current Trail Supply acceptance reuses these capabilities and adds explicit schema v2, immutable producer intake, reviewed inventory/profile and separate baseline/load stages. Offline mechanisms do not establish runtime acceptance. Historical Online Shop observations below retain their original scope; they do not complete the historical CI Build live scenario.
+Current Trail Supply acceptance reuses these capabilities and adds explicit schema v2, immutable producer intake, reviewed inventory/profile and separate baseline/load stages. Offline mechanisms alone do not establish runtime acceptance. A subsequent authorized local rerun passed baseline/load and automatic project-scoped cleanup; [recorded evidence and exact Compose configuration](trail-supply-cleanup-rerun.md) retain the tested revision and limitations. Owner review, remaining Milestone 4 criteria and release approval remain separate. Historical Online Shop observations below retain their original scope; they do not complete the historical CI Build live scenario.
 
 ### Scope
 

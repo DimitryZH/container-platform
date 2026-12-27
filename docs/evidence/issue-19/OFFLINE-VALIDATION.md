@@ -189,3 +189,27 @@ JSON, hashes/sanitization, committed implementation/candidate binding, distinct
 attempt/project, event ordering/timing, profiled down, identity/state, independent
 cleanup, preservation of the prior failure and docs links. This is local runtime
 evidence, not issue completion or release/deployment approval. PR remains Draft.
+
+## Final owner-review documentation and configuration archive
+
+The current README, roadmap, architecture and intake introduction now distinguish
+the successful local observation from pending release/deployment authorization,
+milestone/issue closure and SRE handoff. Historical failures remain as recorded.
+
+The later [exact Compose archive](runtime/20261227T162335Z/configuration/compose.json)
+has SHA-256 `cf7ee686a452c342ea9d25a7a291f903bf2fbd1f530c3a80b8f22e8114647857`.
+It matched the recovery copy saved before pull of the successful invocation and
+the deterministic renderer byte for byte. Sanitization review required no
+redaction. Its additive [binding](runtime/20261227T162335Z/configuration/binding.json)
+and [separate hashes](runtime/20261227T162335Z/configuration/evidence-hashes.json)
+do not rewrite the original runtime binding/report/hash manifest or create a new
+admission/runtime observation.
+
+Checks passed: strict JSON; exact artifact/source/renderer and hash bindings;
+sanitization; 20 hash-covered evidence records; byte-identical preservation of
+existing byte-addressed evidence; unchanged Git content of ordinary historical
+text; local documentation links and status/MVP boundaries. Offline results remain
+exit 0 for the reconciled candidate, exactly two Redis failures for the diagnostic
+candidate, and twelve legacy failures for Online Shop. No implementation, schema,
+profile, candidate, inventory, policy or workflow changed; no Docker or runtime
+command was run. Current-head mandatory CI is observed separately after push.

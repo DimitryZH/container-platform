@@ -1,0 +1,27 @@
+{
+  "composeArtifactVersion": 1,
+  "artifactKind": "exact rendered Compose input; not normalized Docker Compose config output",
+  "artifactPath": "compose.json",
+  "artifactSha256": "cf7ee686a452c342ea9d25a7a291f903bf2fbd1f530c3a80b8f22e8114647857",
+  "testedRevision": "11ddbafd3a18eeaef22460aa68e37251a6534a30",
+  "candidatePath": "releases/trail-supply-redis-reconciled-v2.json",
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "profile": "aml-trail-supply-compose-v1",
+  "runtimeProject": "cp-smoke-0cb93240b70d46f28718d037b40bb536",
+  "projectSelection": "Explicit runner CLI project binding; no machine-specific project directory embedded in this artifact",
+  "source": "Local recovery copy persisted before pull of the successful runtime invocation",
+  "verificationObservedAtUtc": "2026-12-27T17:40:30.159572+00:00",
+  "exactBytesMatchDeterministicRenderer": true,
+  "redactionsApplied": false,
+  "sanitization": "Exact bytes retained after review: no credentials, personal paths, host binds, env files, mutable image selectors or environment interpolation",
+  "originalRuntimeEvidence": {
+    "binding.json": "cac35c04fbce0ef2b6804ca2486dc5468c13e3f58c7431feec001908562f8830",
+    "runtime-report.json": "12c61464d6ba4afc52d75b30e1114a2cae7219a5747e081ff7da60e8cfe6a74a",
+    "evidence-hashes.json": "617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522"
+  },
+  "limitations": [
+    "This later archive does not create a new runtime/admission observation",
+    "Immutable candidate/dependency inputs and original runtime reports are unchanged",
+    "Artifact and hash are not release approval, deployment authorization or reusable admission"
+  ]
+}

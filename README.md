@@ -1,12 +1,16 @@
 # Container Platform
 
-Current workload: Trail Supply. See [pinned intake, schema v2, Redis eligibility and offline integration status](docs/trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
+Current workload: Trail Supply. See [pinned intake, Redis reconciliation and local integration evidence](docs/trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
 
 Container Platform defines release contracts for workloads composed of independently built container images. **Trail Supply** is the current workload. Offline release validation and opt-in Docker Hub metadata verification are implemented.
 
 The project does not build application code or operate a Kubernetes cluster. Its target workflow turns images published to Docker Hub into a versioned release bundle pinned by digests for review, validation and promotion to the SRE Platform.
 
-> **Status:** V1 remains supported for historical Online Shop. V2 adds pinned Trail Supply intake, inventory/profile support and offline-tested baseline/load mechanisms. Redis eligibility and Trail Supply runtime acceptance remain blocked. One historical hosted Online Shop smoke run passed; its legacy eligibility remains negative. The active main-protection ruleset and owner-confirmed Required check labels are recorded; pending-check blocking remains unverified. SRE handoff remains planned.
+> **Status:** V1 remains supported for historical Online Shop. V2 provides pinned Trail Supply intake, inventory/profile support and scoped Redis reconciliation. The reconciled candidate passes offline rules; original AML pending and historical negative candidates remain unchanged.
+>
+> The [fresh-admission local rerun](docs/trail-supply-cleanup-rerun.md) passed baseline, bounded load, actual identities and automatic cleanup with independent 0/0/0 and no manual recovery. The first failed cleanup is preserved separately. The exact [generated Compose artifact](docs/evidence/issue-19/runtime/20261227T162335Z/configuration/compose.json) is archived with its hash and binding.
+>
+> Local integration success does not grant release/deployment approval or close issue #19 or Milestone 4. Owner review and manual issue closure remain separate workflow steps; SRE handoff remains planned. One historical hosted Online Shop smoke passed while legacy eligibility stayed negative. The recorded main-protection requirements remain separate; pending-check blocking is still unverified.
 
 ## Why this platform exists
 

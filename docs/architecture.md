@@ -1,8 +1,8 @@
 # Architecture
 
-Current workload: Trail Supply. See [pinned intake, schema v2, Redis eligibility and offline integration status](trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
+Current workload: Trail Supply. See [pinned intake, Redis reconciliation and local integration evidence](trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
 
-Container Platform defines the release boundary for independently published workloads. Trail Supply is the current workload, with explicit schema v2 and pinned producer intake. The [Online Shop baseline](baseline.md) remains historical. Offline validation, opt-in registry verification, PR gates and bounded Compose mechanisms are implemented; Trail Supply runtime acceptance, release approval and SRE handoff remain pending.
+Container Platform defines the release boundary for independently published workloads. Trail Supply is the current workload, with explicit schema v2 and pinned producer intake. The [Online Shop baseline](baseline.md) remains historical. Offline validation, opt-in registry verification, PR gates and bounded Compose mechanisms are implemented. Scoped Redis reconciliation and one [fresh-admission local Trail Supply rerun](trail-supply-cleanup-rerun.md) passed, including baseline/load, identities and automatic cleanup. Release approval, deployment authorization and SRE handoff remain separate pending decisions.
 
 ## Target responsibilities and trust boundaries
 
@@ -26,7 +26,7 @@ flowchart LR
 
 Solid image-distribution arrows and the dashed release-control path have different purposes. Container Platform is not a network proxy: Kubernetes pulls directly from Docker Hub. The diagram describes target relationships, not completed integrations. First-party publications use exact inventory-allowlisted repositories in the selected workload namespace, currently `dmitryzhuravlev/trail-supply-*`. Historical v1 retains its `online-shop-*` policy. Namespace alone does not establish ownership: the discovered baseline contains upstream copies and a Redis dependency classified as third-party.
 
-No Container Platform cluster or permanent dev/stage environment is required. The bounded Compose runner consumes published digest references and never builds application images. Trail Supply baseline/load execution remains blocked pending eligibility and local runtime authorization. Secure Delivery Platform uses Artifact Registry and has Astronomy Shop as its future workload; that integration is outside this MVP.
+No Container Platform cluster or permanent dev/stage environment is required. The bounded Compose runner consumes published digest references and never builds application images. The authorized Trail Supply baseline/load rerun passed after a profile-aware cleanup fix; the first failed attempt remains archived. Its exact [generated Compose input](evidence/issue-19/runtime/20261227T162335Z/configuration/compose.json) and [hash/binding](evidence/issue-19/runtime/20261227T162335Z/configuration/binding.json) are public evidence. Original AML pending is unchanged; every future execution still requires owner authorization and fresh invocation-bound admission. Secure Delivery Platform uses Artifact Registry and has Astronomy Shop as its future workload; that integration is outside this MVP.
 
 ## Decisions and evidence
 

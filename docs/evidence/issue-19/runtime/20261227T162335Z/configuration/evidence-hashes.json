@@ -1,0 +1,9 @@
+{
+  "evidenceHashVersion": 1,
+  "algorithm": "sha256",
+  "files": {
+    "binding.json": "c5f99b80e86f4f4c46627bb07a15573b9860f64a9c22eac502154e72e30cf0a8",
+    "compose.json": "cf7ee686a452c342ea9d25a7a291f903bf2fbd1f530c3a80b8f22e8114647857"
+  },
+  "scope": "Additive exact sanitized Compose archive; original runtime manifest remains unchanged"
+}

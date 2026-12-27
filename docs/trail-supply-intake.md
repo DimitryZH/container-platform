@@ -1,7 +1,8 @@
-# Trail Supply pinned intake and offline integration
+# Trail Supply pinned intake and local integration
 
-Related to #19. Current work belongs to Milestone 4. No runtime acceptance,
-release approval, GKE acceptance or issue completion is claimed.
+Related to #19. Current work belongs to Milestone 4. One authorized local runtime
+rerun passed as [separately recorded evidence](trail-supply-cleanup-rerun.md). This
+does not grant release/deployment approval, GKE/SRE acceptance or issue completion.
 
 The additive [Redis reconciliation](redis-reconciliation.md) now introduces a
 separate immutable dependency input and verified scoped owner-decision snapshot.
