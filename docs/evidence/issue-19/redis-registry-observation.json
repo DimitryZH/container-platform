@@ -1,0 +1,28 @@
+{
+  "canonicalRepository": "docker.io/dmitryzhuravlev/online-shop-redis-cart",
+  "config": "sha256:98c6ca8f397f86e469be752c3e7ed5eb8b17f2479840cb69a2e413037038e9f4",
+  "diagnostics": [
+    "registry_tls_error"
+  ],
+  "eligibility": false,
+  "exitCode": 2,
+  "manifest": "sha256:1cf73a2f04808e55a8bd2f5706c2aa0ebb0f71938f93deb7af79f48311cd5cb9",
+  "observationDate": "2026-12-26",
+  "platform": "linux/amd64",
+  "predicates": {
+    "availability": false,
+    "equality": false,
+    "integrity": false,
+    "platform": false
+  },
+  "publicationStatus": "pending",
+  "recordType": "Sanitized operator record of the observed live registry_tls_error; not original stdout or fresh verification",
+  "redisObservationVersion": 1,
+  "remaining": [
+    "Pinned AML publicationStatus=pending",
+    "No reviewed publication-status reconciliation",
+    "No verified publisher signature or SDP attestation"
+  ],
+  "scope": "Manifest/config metadata only; no layers, pull, provenance signature or release approval.",
+  "upstreamRepository": "docker.io/library/redis"
+}

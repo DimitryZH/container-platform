@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/recommendationservice",
+      "copySources": [
+        "requirements.txt",
+        "."
+      ],
+      "dockerfile": "src/recommendationservice/Dockerfile",
+      "dockerfileSha256": "f2232b661d7189774919cabb88b90ec794afc6c1bc4cf5ae98ff34b2d629a000",
+      "dockerignore": [],
+      "id": "recommendationservice",
+      "inputs": [
+        {
+          "path": "src/recommendationservice/Dockerfile",
+          "sha256": "f2232b661d7189774919cabb88b90ec794afc6c1bc4cf5ae98ff34b2d629a000"
+        },
+        {
+          "path": "src/recommendationservice/client.py",
+          "sha256": "945db6a7ba6f96025c01079040b7a7d2d56c85dc968041415d1e2ecb5e57cdb6"
+        },
+        {
+          "path": "src/recommendationservice/demo_pb2.py",
+          "sha256": "a605a10f0749179a35eb4b7ff50d2a27707f39e673e11783a28c40583c9e61f2"
+        },
+        {
+          "path": "src/recommendationservice/demo_pb2_grpc.py",
+          "sha256": "f9fcb1122a83a765d4b86bd35b63d76f72546aa2b623732d5c73b86ac1103c92"
+        },
+        {
+          "path": "src/recommendationservice/genproto.sh",
+          "sha256": "98a2218b1dcef5738e2f7555d59b3bcb8971cc371d23c40d0aa187f1985b5628"
+        },
+        {
+          "path": "src/recommendationservice/logger.py",
+          "sha256": "2891cbd4870a686c954e12966b1119fe7504f4763f766288646754007db32323"
+        },
+        {
+          "path": "src/recommendationservice/recommendation_server.py",
+          "sha256": "6299e036de6a44beb72850c3ee4bfadc02a4d6ff0a4170c3fcf2de8108a0de04"
+        },
+        {
+          "path": "src/recommendationservice/requirements.in",
+          "sha256": "7241ab8994b231e2208f19e0a8c917a0319cbc80525040a27197da50cda86c68"
+        },
+        {
+          "path": "src/recommendationservice/requirements.txt",
+          "sha256": "ae72a74187f56edb566e29f8072242db98b512204a310556f57cb48d32a535a6"
+        },
+        {
+          "path": "src/recommendationservice/telemetry.py",
+          "sha256": "1cbc0d52a9f715215750b6a1c300cdcf292997f07fe7cd4cfd464abacd4f2100"
+        },
+        {
+          "path": "src/recommendationservice/test_catalog_deadline.py",
+          "sha256": "4a97a6436efef17ede63875dc586330da1011c70daedc0f37521db60879d2763"
+        },
+        {
+          "path": "src/recommendationservice/test_telemetry.py",
+          "sha256": "f48556ecd71e374b5fbfb9acdc15e179559dab78789f3c68f9d1cbcca6e0eb08"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/recommendationservice",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

@@ -126,9 +126,11 @@ def schema_validator(schema):
     return Draft202012Validator(schema, registry=Registry(retrieve=deny_retrieval))
 
 
-def load_schema():
+def load_schema(version=1):
+    if type(version) is not int or version not in (1, 2):
+        raise Failure("schema_version_unsupported", "Only release schema versions 1 and 2 are supported.")
     try:
-        return strict_json(files("container_platform.schemas").joinpath("release-v1.schema.json").read_bytes())
+        return strict_json(files("container_platform.schemas").joinpath(f"release-v{version}.schema.json").read_bytes())
     except (OSError, ImportError, Failure):
         raise Failure("schema_unavailable", "Packaged release schema could not be read.", execution=True) from None
 
@@ -156,10 +158,13 @@ def git_read(repository, *args):
         raise Failure("git_execution_error", "Local Git read could not complete.", execution=True) from None
 
 
-def resolve_inventory(repository, reference):
+def resolve_inventory(repository, reference, *, evidence=False):
     revision, path = reference["revision"], reference["path"]
     # Defense in depth; never pass unchecked revision/path operands to Git.
-    if not re.fullmatch(r"[0-9a-f]{40}", revision) or not re.fullmatch(r"(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.json", path):
+    pattern = r"(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.json"
+    if evidence:
+        pattern = r"docs/evidence/issue-19/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+(?:[.-][a-zA-Z0-9_-]+)*\.json"
+    if not re.fullmatch(r"[0-9a-f]{40}", revision) or not re.fullmatch(pattern, path):
         raise Failure("inventory_reference_invalid", "Inventory revision/path violate release contract v1.")
     if git_read(repository, "rev-parse", "--git-dir").returncode:
         raise Failure("repository_unavailable", "Local Git repository is unavailable.", execution=True)
@@ -204,10 +209,11 @@ def inventory_errors(inventory, schema):
 
     if not isinstance(inventory, dict):
         return [diagnostic("inventory_type_invalid", "Inventory must be an object.")]
-    if type(inventory.get("inventoryVersion")) is not int or inventory["inventoryVersion"] != 1:
-        fail("inventory_version_unsupported", "$.inventoryVersion", "Only integer inventoryVersion 1 is supported.")
-    if inventory.get("application") != "online-shop":
-        fail("inventory_application_invalid", "$.application", "Inventory application must be online-shop.")
+    application = schema["properties"]["application"]["properties"]["name"]["const"]
+    if type(inventory.get("inventoryVersion")) is not int or inventory["inventoryVersion"] != schema["properties"]["schemaVersion"]["const"]:
+        fail("inventory_version_unsupported", "$.inventoryVersion", "Integer inventoryVersion must match the selected release schema version.")
+    if inventory.get("application") != application:
+        fail("inventory_application_invalid", "$.application", "Inventory application must match the selected release schema.")
     if not matches(inventory.get("profile"), schema["properties"]["releaseId"]["pattern"]):
         fail("inventory_profile_invalid", "$.profile", "A valid nonempty profile identity is required.")
     top_platforms = inventory.get("targetPlatforms")
@@ -237,7 +243,7 @@ def inventory_errors(inventory, schema):
         repos = entry.get("allowedRepositories")
         if not string_list(repos, image["repository"]["pattern"]):
             fail("inventory_repositories_invalid", path + ".allowedRepositories", "Exact canonical repositories must be nonempty and unique.")
-        elif entry.get("class") == "first-party" and any(not repo.startswith("docker.io/dmitryzhuravlev/online-shop-") for repo in repos):
+        elif entry.get("class") == "first-party" and any(not repo.startswith("docker.io/dmitryzhuravlev/" + application + "-") for repo in repos):
             fail("inventory_first_party_namespace", path + ".allowedRepositories", "First-party entries must use the contract's application namespace.")
         platforms = entry.get("targetPlatforms")
         if not string_list(platforms, platform_pattern):
@@ -275,13 +281,34 @@ def consistency_errors(candidate, inventory):
     return errors
 
 
+def intake_errors(candidate, inventory, repository):
+    from .intake import derive
+    try:
+        expected, expected_inventory = derive(lambda path: resolve_inventory(repository, {"revision": candidate["inventory"]["revision"], "path": path}, evidence=True), candidate["inventory"]["revision"])
+        if (candidate["intake"] != expected["intake"] or inventory != expected_inventory
+                or sorted(candidate["components"], key=lambda c: c["id"]) != sorted(expected["components"], key=lambda c: c["id"])
+                or candidate["dependencies"] != expected["dependencies"]
+                or candidate["application"] != expected["application"]):
+            raise Failure("intake_mismatch", "Candidate/inventory must match immutable producer and AML evidence.")
+    except (Failure, KeyError, TypeError, ValueError, OSError):
+        return [diagnostic("intake_mismatch", "Immutable intake evidence or derived identity does not match.")]
+    return []
+
+
 def traceability_errors(candidate):
     # Schema has already enforced source/build and publisher-reference requirements.
-    return [
+    errors = [
         diagnostic("legacy_ineligible", "Legacy artifact is traceability-ineligible; exceptions are not supported.", f"$.components[{index}].traceability.status")
         for index, component in enumerate(candidate["components"])
         if component["traceability"]["status"] == "legacy"
     ]
+    if candidate.get("schemaVersion") == 2:
+        dependency = candidate["dependencies"]["redis-cart"]
+        if dependency["publicationStatus"] != "published":
+            errors.append(diagnostic("dependency_publication_pending", "Pinned AML canonical mirror publication remains pending."))
+        if dependency["equality"] != "verified":
+            errors.append(diagnostic("dependency_equality_unverified", "Independent mirror equality has not been established in the release evidence."))
+    return errors
 
 
 def validate(candidate_path, repository, *, registry=False):
@@ -298,7 +325,7 @@ def validate(candidate_path, repository, *, registry=False):
                     raise Failure("candidate_unreadable", "Candidate file could not be read.", execution=True) from None
                 candidate = strict_json(data)
             elif stage == "candidate.schema":
-                schema = load_schema()
+                schema = load_schema(candidate.get("schemaVersion", 1) if isinstance(candidate, dict) else 1)
                 validator = schema_validator(schema)
                 violations = sorted(validator.iter_errors(candidate), key=lambda e: (json.dumps(list(e.absolute_path)), json.dumps(list(e.absolute_schema_path))))
                 for error in violations:
@@ -316,6 +343,8 @@ def validate(candidate_path, repository, *, registry=False):
                 errors = inventory_errors(inventory, schema)
             elif stage == "candidate.inventory":
                 errors = consistency_errors(candidate, inventory)
+                if candidate["schemaVersion"] == 2 and not errors:
+                    errors = intake_errors(candidate, inventory, repository)
             elif stage == "candidate.traceability":
                 errors = traceability_errors(candidate)
             check.update(status="fail" if errors else "pass", diagnostics=errors)

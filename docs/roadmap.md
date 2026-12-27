@@ -2,7 +2,7 @@
 
 ## Roadmap principle
 
-Container Platform is a narrow release-management layer for the Online Shop container workload. It turns independently published OCI images into a reviewed, immutable, and reusable release definition without taking ownership of source code, CI execution, registry hosting, or Kubernetes runtime operation.
+Container Platform is a narrow release-management layer for independently published container workloads. Trail Supply is the current workload; Online Shop remains a historical baseline and regression fixture. It turns independently published OCI images into a reviewed, immutable, and reusable release definition without taking ownership of source code, CI execution, registry hosting, or Kubernetes runtime operation.
 
 The implementation sequence follows the release path: define the release contract first, establish a real baseline from the existing Docker Hub images, make the contract executable through validation, prove that the published images work together, and then hand approved releases to the SRE Platform through GitOps.
 
@@ -10,9 +10,10 @@ The platform must remain focused on image-release composition and validation. It
 
 ---
 
-## Current baseline and boundaries
+## Current workload, historical baseline and boundaries
 
-- Online Shop images already exist in the public Docker Hub namespace `dmitryzhuravlev/online-shop-*`.
+- Current acceptance: pinned Trail Supply v1.0.0 publication-set intake and bounded integration under [issue #19](https://github.com/DimitryZH/container-platform/issues/19), in Milestone 4. Redis eligibility and local runtime acceptance remain blocked as recorded in [Trail Supply intake](trail-supply-intake.md).
+- Historical Online Shop images already exist in the public Docker Hub namespace `dmitryzhuravlev/online-shop-*`.
 - CI Build Platform is the producer of independently built image artifacts.
 - SRE Platform currently pulls images from Docker Hub and deploys them through GitOps to Kubernetes.
 - Container Platform will add a release-control path: a validated release manifest identifies which immutable image digests may be promoted together.
@@ -91,6 +92,8 @@ Invalid, incomplete, mutable, or unavailable releases cannot be presented as val
 
 The [manual hosted workflow](manual-smoke-workflow.md) is registered; [run 40046455406](https://github.com/DimitryZH/container-platform/actions/runs/40046455406) passed all 12 exact-image services, readiness, five semantic assertions and verified cleanup. Inspection-only retained validation exit 1 and 12 legacy failures. Live cancellation recovery remains unverified. Runtime smoke is optional, and this evidence does not close the milestone or grant release approval.
 
+Current Trail Supply acceptance reuses these capabilities and adds explicit schema v2, immutable producer intake, reviewed inventory/profile and separate baseline/load stages. Offline mechanisms do not establish runtime acceptance. Historical Online Shop observations below retain their original scope; they do not complete the historical CI Build live scenario.
+
 ### Scope
 
 - add GitHub Actions checks for release-manifest pull requests;
@@ -147,7 +150,7 @@ The repository tells one accurate end-to-end story: independently built images b
 
 The MVP is complete when it can demonstrate that:
 
-1. every required Online Shop service is represented by an immutable Docker Hub digest;
+1. every required service in the reviewed current workload inventory is represented by an immutable Docker Hub digest;
 2. a release manifest records the image set and available build/source identity;
 3. executable checks reject incomplete, mutable, malformed, or unavailable releases;
 4. the published image set can be rendered and validated through Docker Compose without local builds;
@@ -155,6 +158,10 @@ The MVP is complete when it can demonstrate that:
 6. the SRE deployment image digests can be verified against the selected release manifest;
 7. rollback selects a prior approved release without rebuilding or retagging images;
 8. CI Build, Container Platform, and SRE Platform retain separate and understandable responsibilities.
+
+## Planned platform release
+
+The first planned Container Platform release is **v1.0.0 — MVP**, after the remaining integration criteria and Milestones 5–6 GitOps handoff/operational criteria are satisfied and reviewed. Issue #19 creates no platform release or tag. There is no release per iteration or milestone. Trail Supply application v1.0.0, contract schema versions and the Python package version are independent of platform release numbering. Later releases should represent substantial demonstrated outcomes.
 
 ## Deferred after MVP
 

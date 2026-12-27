@@ -1,0 +1,3 @@
+# Imported producer/AML evidence is byte-addressed. Never normalize these files.
+docs/evidence/issue-19/producer/** -text
+docs/evidence/issue-19/aml/** -text

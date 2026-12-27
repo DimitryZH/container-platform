@@ -1,5 +1,7 @@
 # Release contract v1
 
+Current workload: Trail Supply. See [pinned intake, schema v2, Redis eligibility and offline integration status](trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
+
 This document is the canonical format and policy specification. The [JSON Schema](../schemas/release-v1.schema.json) uses JSON Schema Draft 2020-12. The [illustrative manifest](../examples/release-v1.example.json) is synthetic, incomplete and **non-deployable**. The [offline CLI](offline-validation.md) implements strict parsing, schema/inventory checks and traceability eligibility. No approved production release is supplied.
 
 ## Encoding and identity
@@ -80,3 +82,7 @@ Draft202012Validator(schema).validate(example)
 The snippet above checks structure only. Use the [offline CLI](offline-validation.md) for immutable-inventory and traceability evaluation; [Opt-in registry metadata verification](registry-verification.md) is implemented; [PR checks](pull-request-validation.md) are available; required merge protection remains an owner action.
 
 Merged manifest files remain immutable even before release approval; corrections use a new file and release ID. The [PR checks](pull-request-validation.md) evaluate cumulative additions and do not grant eligibility to historical legacy fixtures.
+
+## Explicit v2 model
+
+V2 is selected by integer `schemaVersion: 2` and uses the separately packaged `release-v2.schema.json`. It identifies application `trail-supply`, requires the pinned `intake` linkage and explicit Redis `dependencies` predicates. V1 continues to select its original schema and Online Shop semantics. The validator resolves evidence from the immutable inventory commit and requires deterministic agreement with the authoritative producer index and AML contracts. Pending publication/equality remain negative eligibility results; neither registry success nor a mutable candidate flag grants an exception. See the current intake document for the fixed source scope and diagnostic location.

@@ -1,0 +1,95 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SKAFFOLD_GO_GCFLAGS": "",
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/productcatalogservice",
+      "copySources": [
+        "go.mod",
+        "go.sum",
+        ".",
+        "products.json"
+      ],
+      "dockerfile": "src/productcatalogservice/Dockerfile",
+      "dockerfileSha256": "f535f5b4ebc87e36cd677ae6cadb36b0611c588cec8ba0434277e5e535f37cdb",
+      "dockerignore": [
+        "vendor/"
+      ],
+      "id": "productcatalogservice",
+      "inputs": [
+        {
+          "path": "src/productcatalogservice/.dockerignore",
+          "sha256": "e15b1b0e0f10012abb6f06891455da689a7a4ff323b70ce46144d8611b7d4d8a"
+        },
+        {
+          "path": "src/productcatalogservice/Dockerfile",
+          "sha256": "f535f5b4ebc87e36cd677ae6cadb36b0611c588cec8ba0434277e5e535f37cdb"
+        },
+        {
+          "path": "src/productcatalogservice/README.md",
+          "sha256": "40c67975726aedce74e39bd07743377c3fddc41db4c15e91c13a08c8a1f2351c"
+        },
+        {
+          "path": "src/productcatalogservice/catalog_loader.go",
+          "sha256": "9899753441218d66ac05755c06c7aff877ec24fb8605d28bad1eaf47dc634305"
+        },
+        {
+          "path": "src/productcatalogservice/genproto.sh",
+          "sha256": "1552c2f80e11339e78b0b63bb9fafc8d7c0c05d810b85df3b57fce2a007b5e1c"
+        },
+        {
+          "path": "src/productcatalogservice/genproto/demo.pb.go",
+          "sha256": "799971d468d1e66e0d7fce8930ce74f8f1c894bf8425c50cad44c2a9b40cd9af"
+        },
+        {
+          "path": "src/productcatalogservice/genproto/demo_grpc.pb.go",
+          "sha256": "70bb93b42e93399bf30d9971b6568244d0fa2eb1cb4757f967354810601dc916"
+        },
+        {
+          "path": "src/productcatalogservice/go.mod",
+          "sha256": "a1c4cf956a11b22ca162934295dd0c7941c52b32ffe64ebcccc50cad387f44e7"
+        },
+        {
+          "path": "src/productcatalogservice/go.sum",
+          "sha256": "4428bb969830f67148428c88690edcf6c4cf3fd11963f991b37cdd638864323e"
+        },
+        {
+          "path": "src/productcatalogservice/product_catalog.go",
+          "sha256": "f0d6b388258feef1f3c65787701c1eb6c8a0b8652030d7df04e821fac934ceaa"
+        },
+        {
+          "path": "src/productcatalogservice/product_catalog_test.go",
+          "sha256": "8e0cce569f67874eea9e739b9c12e36d0295208a4e32aa22b4a6644beb82ed37"
+        },
+        {
+          "path": "src/productcatalogservice/products.json",
+          "sha256": "1562773bfa5740aa8d49663aaaf35213a3a4e4b205dfb1b21fdcc301b4a73787"
+        },
+        {
+          "path": "src/productcatalogservice/server.go",
+          "sha256": "d57ff4d98ba700e0fab165485870257c64bc68256b8f48bbd4df84ae27157118"
+        },
+        {
+          "path": "src/productcatalogservice/telemetry.go",
+          "sha256": "874b1018ecb8a73bfa0de6454c24aac1d425d2db556fba2896709204156c1495"
+        },
+        {
+          "path": "src/productcatalogservice/telemetry_test.go",
+          "sha256": "fea5856f37999244ee22e1b01acaa1717f851ffbc52bb7a9d9f13010248789cc"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/productcatalogservice",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

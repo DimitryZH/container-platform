@@ -1,6 +1,8 @@
 # Architecture
 
-Container Platform defines the release boundary for Online Shop, based on Google microservices-demo. The repository defines architecture and a contract, with a [discovered baseline candidate](baseline.md); [offline validation](offline-validation.md) is implemented, alongside [opt-in registry metadata verification](registry-verification.md); PR gates and integrations remain planned.
+Current workload: Trail Supply. See [pinned intake, schema v2, Redis eligibility and offline integration status](trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
+
+Container Platform defines the release boundary for independently published workloads. Trail Supply is the current workload, with explicit schema v2 and pinned producer intake. The [Online Shop baseline](baseline.md) remains historical. Offline validation, opt-in registry verification, PR gates and bounded Compose mechanisms are implemented; Trail Supply runtime acceptance, release approval and SRE handoff remain pending.
 
 ## Target responsibilities and trust boundaries
 
@@ -22,18 +24,18 @@ flowchart LR
     DH -->|direct image distribution to nodes| GKE
 ```
 
-Solid image-distribution arrows and the dashed release-control path have different purposes. Container Platform is not a network proxy: Kubernetes pulls directly from Docker Hub. The diagram describes target relationships, not completed integrations. Future first-party application builds use exact allowlisted entries in the public `dmitryzhuravlev/online-shop-*` naming family. Namespace alone does not establish ownership: the discovered baseline contains upstream copies and a Redis dependency classified as third-party.
+Solid image-distribution arrows and the dashed release-control path have different purposes. Container Platform is not a network proxy: Kubernetes pulls directly from Docker Hub. The diagram describes target relationships, not completed integrations. First-party publications use exact inventory-allowlisted repositories in the selected workload namespace, currently `dmitryzhuravlev/trail-supply-*`. Historical v1 retains its `online-shop-*` policy. Namespace alone does not establish ownership: the discovered baseline contains upstream copies and a Redis dependency classified as third-party.
 
-No Container Platform cluster or permanent dev/stage environment is required. Future bounded local/CI Compose checks will consume published images. Secure Delivery Platform uses Artifact Registry and has Astronomy Shop as its future workload; that integration is outside this MVP.
+No Container Platform cluster or permanent dev/stage environment is required. The bounded Compose runner consumes published digest references and never builds application images. Trail Supply baseline/load execution remains blocked pending eligibility and local runtime authorization. Secure Delivery Platform uses Artifact Registry and has Astronomy Shop as its future workload; that integration is outside this MVP.
 
 ## Decisions and evidence
 
 The [release contract](release-contract.md) is canonical for manifest fields and rules. Structural validation, policy/registry checks, integration evidence, container-release approval, SRE environment authorization, and deployment/runtime evaluation are separate stages. None is implied by the preceding stage alone.
 
-SRE will select a manifest at an immutable Container Platform Git commit and review a GitOps change using exactly its image set. Matching SRE values, mandatory checks and protected merges are future work; manual deviations are not technically prevented today. Environment authorization and runtime evaluation belong to SRE.
+SRE will select a manifest at an immutable Container Platform Git commit and review a GitOps change using exactly its image set. SRE values reconciliation and deployment enforcement remain future work. Container Platform PR checks/main protection are separate from those SRE controls; maintainer review remains necessary. Environment authorization and runtime evaluation belong to SRE.
 
 ## Existing scaffold and disposition
 
 `services/` currently contains five empty Dockerfiles; this is not a verified service inventory. `scripts/build-all.sh` and `scripts/push-all.sh` are empty. The root `docker-compose.yaml` uses local builds, mutable `dev` tags and `<username>` placeholders. It cannot serve as release integration evidence.
 
-These files remain unchanged in this milestone. Application Dockerfiles and build/publish ownership belong to Application Modernization Lab and CI Build Platform respectively. A later scoped change will retire or relocate obsolete scaffold after confirming consumers, and replace the Compose placeholders with a published-image harness once the baseline inventory is established. No service count or runnable baseline is inferred from these files.
+These files remain unchanged in this milestone. Application Dockerfiles and build/publish ownership belong to Application Modernization Lab and CI Build Platform respectively. A later scoped change may retire or relocate obsolete scaffold after confirming consumers. The implemented generated-JSON renderer is already the published-image path; the root scaffold is not used. No service count or runnable baseline is inferred from these files.

@@ -1,0 +1,43 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/loadgenerator",
+      "copySources": [
+        "requirements.txt",
+        "locustfile.py",
+        "telemetry.py"
+      ],
+      "dockerfile": "src/loadgenerator/Dockerfile",
+      "dockerfileSha256": "e243190e7ccdc0312e5bccb431febaa1f603674b63a043352e3e53021991e6f8",
+      "dockerignore": [],
+      "id": "loadgenerator",
+      "inputs": [
+        {
+          "path": "src/loadgenerator/locustfile.py",
+          "sha256": "27074c600b28a7d7bfca5d306269adfe2935105f2b0ea8ea2ed80fa6ca96ef08"
+        },
+        {
+          "path": "src/loadgenerator/requirements.txt",
+          "sha256": "014e8667e889a84de94ca4b701c7de79c8dcf869398fd4870b51893d1fee70b3"
+        },
+        {
+          "path": "src/loadgenerator/telemetry.py",
+          "sha256": "e257885af3e38d06a05750c616bf80af7eef7d9845e0d956abbcc80d36dd2530"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/loadgenerator",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

@@ -1,5 +1,7 @@
 # Offline Compose rendering
 
+Current workload: Trail Supply. See [pinned intake, schema v2, Redis eligibility and offline integration status](trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
+
 The canonical Compose path is generated JSON, not the root `docker-compose.yaml` legacy scaffold. Install the wheel or use `python -m pip install .` with Python 3.11+ and local Git history containing the candidate's inventory objects.
 
 ## Profile and inputs
