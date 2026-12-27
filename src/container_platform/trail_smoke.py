@@ -43,6 +43,11 @@ def amount(value, expected):
     return match is not None and Decimal(match[1]) == Decimal(expected)
 
 
+def matches_repo_digest(reference, observed):
+    """Docker may omit the default Hub domain; repository and digest stay exact."""
+    return isinstance(observed, str) and observed in (reference, reference.removeprefix("docker.io/"))
+
+
 def flow(session, deadline, results):
     from .smoke import Page, require, PRODUCT
 
@@ -100,8 +105,8 @@ def identities(docker, images, configs, deadline, completed=(), observations=Non
                 '"state":{{json .State.Status}},"exit":{{json .State.ExitCode}},'
                 '"project":{{json (index .Config.Labels "com.docker.compose.project")}},'
                 '"service":{{json (index .Config.Labels "com.docker.compose.service")}}}')
-    image_template = ('{"id":{{json .Id}},"digests":{{json .RepoDigests}},"os":{{json .Os}},'
-                      '"arch":{{json .Architecture}},"source":{{json (index .Config.Labels "org.opencontainers.image.revision")}}}')
+    image_fields = ('{"id":{{json .Id}},"digests":{{json .RepoDigests}},"os":{{json .Os}},'
+                    '"arch":{{json .Architecture}}')
     for name in sorted(images):
         try:
             ids = checked(docker.compose(["ps", "--all", "--quiet", name], deadline), "container_query_failed").decode("ascii").split()
@@ -109,11 +114,17 @@ def identities(docker, images, configs, deadline, completed=(), observations=Non
             raise SmokeError("container_identity_invalid") from None
         require(len(ids) == 1 and re.fullmatch(r"[0-9a-f]{12,64}", ids[0]), "container_identity_missing")
         state = decoded(checked(docker.raw(["inspect", "--format", template, ids[0]], deadline), "container_inspect_failed"))
+        # Redis is third-party and need not carry the application's OCI revision label.
+        image_template = image_fields
+        if name != "redis-cart":
+            image_template += ',"source":{{json (index .Config.Labels "org.opencontainers.image.revision")}}'
+        image_template += "}"
         image = decoded(checked(docker.raw(["image", "inspect", "--format", image_template, images[name]], deadline), "image_inspect_failed"))
         require(isinstance(state, dict) and isinstance(image, dict) and isinstance(image.get("digests"), list), "docker_output_invalid")
         require(state.get("project") == docker.project and state.get("service") == name, "container_scope_mismatch")
         require(state.get("reference") == images[name] and state.get("image") == configs[name]
-                and image.get("id") == configs[name] and images[name] in (image.get("digests") or [])
+                and image.get("id") == configs[name]
+                and any(matches_repo_digest(images[name], digest) for digest in image["digests"])
                 and image.get("os") == "linux" and image.get("arch") == "amd64", "actual_image_identity_mismatch")
         if name != "redis-cart":
             require(image.get("source") == SOURCE, "actual_source_identity_mismatch")
@@ -161,7 +172,10 @@ def load(docker, images, configs, deadline, clock, sleep, observations):
     end = clock() + 30
     while clock() < end:
         identities(docker, images, configs, deadline, observations=observations)
-        sleep(min(1, end - clock(), remaining(deadline, clock)))
+        budget = remaining(deadline, clock)
+        delay = min(1, end - clock(), budget)
+        if delay > 0:
+            sleep(delay)
     checked(docker.compose(["stop", "--timeout", "20", "loadgenerator"], deadline), "load_stop_failed")
     rows = decoded(checked(docker.compose(["ps", "--all", "--format", "json", "loadgenerator"], deadline), "load_state_failed"))
     if isinstance(rows, dict):

@@ -176,8 +176,29 @@ class TrailSession:
         return "Your cart is taking a breather."
 
 
+class IdentityDocker:
+    """One existing container/image's selected Docker metadata; no subprocesses."""
+    project = "cp-smoke-test"
+
+    def __init__(self, name="frontend", labels=True):
+        self.labels = labels
+        self.state = {"image": "sha256:" + "a" * 64, "reference": "docker.io/example/" + name + "@sha256:" + "b" * 64,
+                      "project": self.project, "service": name, "restarts": 0, "oom": False, "state": "running", "exit": 0}
+        self.image = {"id": self.state["image"], "digests": [self.state["reference"]],
+                      "os": "linux", "arch": "amd64", "source": intake.SOURCE if labels else None}
+
+    def compose(self, args, deadline):
+        return 0, b"a" * 64
+
+    def raw(self, args, deadline):
+        if args[0] == "image" and not self.labels and "index .Config.Labels" in args[-2]:
+            # Docker's Go template fails on an index into null image labels.
+            return 1, b""
+        return 0, json.dumps(self.state if args[0] == "inspect" else self.image).encode()
+
+
 class TrailRuntimeTests(unittest.TestCase):
-    def test_runner_stages_identities_and_cleanup_on_load_interrupt(self):
+    def test_runner_stages_identities_and_cleanup_on_load_boundaries(self):
         # Ordinary eligibility remains blocked in real-input tests above. This fake
         # renderer supplies a synthetic eligible boundary solely to test orchestration.
         read = lambda p: (ROOT / p).read_bytes()
@@ -188,6 +209,7 @@ class TrailRuntimeTests(unittest.TestCase):
         class Fake:
             def __init__(self, project, directory, clock):
                 self.project, self.calls, self.started, self.stopped = project, [], set(), False
+                self.clock, self.latency_applied = clock, False
             def compose(self, args, deadline):
                 self.calls.append(args)
                 if args[:2] == ["--profile", "load"]:
@@ -195,7 +217,7 @@ class TrailRuntimeTests(unittest.TestCase):
                 if args[0] == "up":
                     names = set(args[args.index("never") + 1:]) - {"--no-deps"}
                     self.started.update(names)
-                    if "loadgenerator" in names and interrupt:
+                    if "loadgenerator" in names and mode == "interrupt":
                         raise KeyboardInterrupt()
                 if args[0] == "stop":
                     self.stopped = True
@@ -215,6 +237,9 @@ class TrailRuntimeTests(unittest.TestCase):
                     return 0, b'"npipe:////./pipe/dockerDesktopLinuxEngine"'
                 if args[0] == "inspect":
                     n = next(n for n in self.started if hashlib.sha256(n.encode()).hexdigest() == args[-1])
+                    if n == "loadgenerator" and not self.stopped and not self.latency_applied:
+                        self.latency_applied = True
+                        self.clock.now += {"late_inspect": 31, "load_timeout": 76}.get(mode, 0)
                     return 0, json.dumps({"image": configs[n], "reference": model["services"][n]["image"], "restarts": 0,
                         "oom": False, "state": "exited" if n == "loadgenerator" and self.stopped else "running",
                         "exit": 0, "project": self.project, "service": n}).encode()
@@ -223,8 +248,8 @@ class TrailRuntimeTests(unittest.TestCase):
                     return 0, json.dumps({"id": configs[n], "digests": [args[-1]], "source": intake.SOURCE,
                                           "os": "linux", "arch": "amd64"}).encode()
                 return 0, b""
-        for interrupt in (False, True):
-            with self.subTest(interrupt=interrupt), tempfile.TemporaryDirectory() as temp:
+        for mode in ("success", "interrupt", "late_inspect", "load_timeout"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp:
                 p = Path(temp) / "candidate.json"
                 p.write_text(json.dumps(candidate))
                 def rendered(candidate_path, repository, profile, output, **kwargs):
@@ -238,17 +263,20 @@ class TrailRuntimeTests(unittest.TestCase):
                 with patch.object(smoke, "render", side_effect=rendered), patch.object(smoke, "port_available"), patch.object(intake, "verify", return_value=index):
                     report = smoke.run(p, ROOT, trail.PROFILE, execute=True, docker_factory=factory,
                                        session_factory=lambda c: TrailSession(), clock=clock, sleep=clock.sleep)
-                self.assertEqual(report["exitCode"], 130 if interrupt else 0, report)
+                self.assertEqual(report["exitCode"], {"interrupt": 130, "load_timeout": 3}.get(mode, 0), report)
                 self.assertEqual(report["cleanup"]["outcome"], "success")
+                json.dumps(report)  # Failures still return a serializable report.
                 d = instances[0]
                 startup = next(c for c in d.calls if c[0] == "up")
                 self.assertNotIn("loadgenerator", startup)
                 self.assertIn(["down", "--volumes", "--remove-orphans", "--timeout", "20"], d.calls)
-                if not interrupt:
-                    self.assertEqual(clock.now, 30)
+                if mode in ("success", "late_inspect"):
+                    self.assertEqual(clock.now, 31 if mode == "late_inspect" else 30)
                     self.assertEqual(report["loadStage"]["termination"], "verified")
                     self.assertEqual(len(report["identityObservations"]), 11)
                     self.assertNotIn("private", json.dumps(report))
+                if mode == "load_timeout":
+                    self.assertIn("deadline_exceeded", report["diagnostics"])
 
     def test_semantics_and_wrong_currency_amount(self):
         results = []
@@ -270,16 +298,7 @@ class TrailRuntimeTests(unittest.TestCase):
         self.assertNotIn("secret", json.dumps(report))
 
     def test_actual_identity_restart_and_oom(self):
-        class Fake:
-            project = "cp-smoke-test"
-            state = {"image": "sha256:" + "a" * 64, "reference": "docker.io/example/frontend@sha256:" + "b" * 64,
-                     "project": "cp-smoke-test", "service": "frontend", "restarts": 0, "oom": False, "state": "running", "exit": 0}
-            image = {"id": "sha256:" + "a" * 64, "digests": [state["reference"]], "os": "linux", "arch": "amd64", "source": intake.SOURCE}
-            def compose(self, args, deadline):
-                return 0, b"a" * 64
-            def raw(self, args, deadline):
-                return 0, json.dumps(self.state if args[0] == "inspect" else self.image).encode()
-        d = Fake()
+        d = IdentityDocker()
         images, configs = {"frontend": d.state["reference"]}, {"frontend": d.state["image"]}
         self.assertEqual(trail_smoke.identities(d, images, configs, 60)[0]["restartCount"], 0)
         for key, value in (("restarts", 1), ("oom", True), ("image", "sha256:" + "c" * 64), ("project", "other")):
@@ -288,6 +307,56 @@ class TrailRuntimeTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(smoke.SmokeError):
                 trail_smoke.identities(d, images, configs, 60)
             d.state = original
+
+    def test_docker_hub_repo_digest_alias_keeps_exact_identity(self):
+        d = IdentityDocker()
+        images, configs = {"frontend": d.state["reference"]}, {"frontend": d.state["image"]}
+        for digest in (images["frontend"], images["frontend"].removeprefix("docker.io/")):
+            d.image["digests"] = [digest]
+            self.assertEqual(len(trail_smoke.identities(d, images, configs, 60)), 1)
+        for digest in ("docker.io.evil/example/frontend@sha256:" + "b" * 64,
+                       "other.example/example/frontend@sha256:" + "b" * 64,
+                       "example/other@sha256:" + "b" * 64,
+                       "example/frontend@sha256:" + "c" * 64,
+                       "example/frontend:latest", None, {}):
+            d.image["digests"] = [digest]
+            with self.subTest(digest=digest), self.assertRaisesRegex(smoke.SmokeError, "actual_image_identity_mismatch"):
+                trail_smoke.identities(d, images, configs, 60)
+        d.image["digests"] = [images["frontend"].removeprefix("docker.io/")]
+        for field, value, code in (("id", "sha256:" + "c" * 64, "actual_image_identity_mismatch"),
+                                   ("source", "c" * 40, "actual_source_identity_mismatch")):
+            original = d.image[field]
+            d.image[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(smoke.SmokeError, code):
+                trail_smoke.identities(d, images, configs, 60)
+            d.image[field] = original
+
+    def test_redis_null_labels_and_first_party_source_requirement(self):
+        d = IdentityDocker("redis-cart", labels=False)
+        self.assertEqual(len(trail_smoke.identities(d, {"redis-cart": d.state["reference"]},
+                                                   {"redis-cart": d.state["image"]}, 60)), 1)
+        d = IdentityDocker(labels=False)
+        with self.assertRaisesRegex(smoke.SmokeError, "image_inspect_failed"):
+            trail_smoke.identities(d, {"frontend": d.state["reference"]}, {"frontend": d.state["image"]}, 60)
+
+    def test_load_inspection_crosses_interval_without_negative_sleep(self):
+        clock, sleeps, calls = Clock(), [], []
+        class Fake:
+            def compose(self, args, deadline):
+                calls.append(args)
+                if args[0] == "ps":
+                    return 0, b'[{"Service":"loadgenerator","State":"exited","ExitCode":0}]'
+                return 0, b""
+        def inspect(*args, **kwargs):
+            clock.now += 31
+        def sleep(delay):
+            self.assertGreater(delay, 0)
+            sleeps.append(delay)
+            clock.sleep(delay)
+        with patch.object(trail_smoke, "identities", side_effect=inspect):
+            trail_smoke.load(Fake(), {}, {}, 75, clock, sleep, [])
+        self.assertEqual(sleeps, [])
+        self.assertIn(["stop", "--timeout", "20", "loadgenerator"], calls)
 
     def test_load_duration_stop_and_failure(self):
         clock = Clock()

@@ -50,3 +50,30 @@ was performed. Next runtime requires resolved eligibility, accessible local
 Linux/amd64 Engine, CPU/RAM/storage/port/resource preflight and separate explicit
 authorization. Actual mount behavior and Engine config-ID representation must be
 verified, with mismatches failing closed.
+
+## P1 mechanism fixes following revision 7980d1d
+
+The follow-up fixes three runtime mechanism defects without executing the workload:
+
+- Accept Docker Hub `RepoDigests` with or without the explicit `docker.io/` domain.
+  Repository, manifest digest, config identity, platform and first-party source
+  checks remain exact. Other registries, repositories, digests and mutable tags
+  are rejected by regression tests.
+- Omit application revision-label extraction for third-party Redis, whose image
+  labels can be null. First-party source identity remains mandatory.
+- Recheck the stage budget after identity inspections and sleep only for a
+  positive remaining interval. Crossing the 30-second target proceeds to bounded
+  termination; exceeding the stage deadline returns the timeout report and
+  enters project-scoped cleanup.
+
+Validation: all 17 focused Trail Supply tests passed. A fresh wheel was built
+and the clean installed-wheel/package checks passed with the full 117-test suite,
+including the historical negative baseline and packaged resource/interface checks.
+Additional fake-adapter cases cover missing labels, normalized references,
+incorrect identities, inspections crossing the interval, stage timeout,
+serializable failure reports and interruption/timeout cleanup.
+`git diff --check` passed.
+
+Redis eligibility, TLS transport/policy, pinned producer/AML evidence and the
+diagnostic candidate were not changed. No Docker, application or load execution
+was performed for these fixes. PR #20 remains Draft; issue #19 is not complete.
