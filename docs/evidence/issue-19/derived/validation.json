@@ -1,0 +1,66 @@
+{
+  "candidateSha256": "9a4dc60dd3b6fb1fd32b3ff1a0801f2e4c1739d88df8972b7779c25ecea1c40e",
+  "implementationRevision": "5131007963e51482742499af449b60fb079b97ae",
+  "inventoryRevision": "5131007963e51482742499af449b60fb079b97ae",
+  "scope": "Diagnostic offline validation only; not eligible, approved or runtime accepted",
+  "validation": {
+    "checks": [
+      {
+        "diagnostics": [],
+        "id": "candidate.parse",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "candidate.schema",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "candidate.purpose",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "inventory.resolve",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "inventory.parse",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "inventory.policy",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "candidate.inventory",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [
+          {
+            "code": "dependency_publication_pending",
+            "message": "Pinned AML canonical mirror publication remains pending.",
+            "path": "$"
+          },
+          {
+            "code": "dependency_equality_unverified",
+            "message": "Independent mirror equality has not been established in the release evidence.",
+            "path": "$"
+          }
+        ],
+        "id": "candidate.traceability",
+        "status": "fail"
+      }
+    ],
+    "diagnostics": [],
+    "exitCode": 1,
+    "outputSchemaVersion": 1,
+    "result": "validation_failed",
+    "scope": "Offline rules only. Registry availability, verified provenance, integration compatibility, inventory approval, release approval and deployment authorization are not evaluated."
+  }
+}

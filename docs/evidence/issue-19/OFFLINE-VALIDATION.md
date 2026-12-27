@@ -1,7 +1,7 @@
 # Offline implementation validation
 
 Related to #19. This is a local operator record, not runtime acceptance or release
-approval. Implementation changes are uncommitted on
+approval. Implementation/evidence revision is `5131007963e51482742499af449b60fb079b97ae` on
 `feat/issue-19-trail-supply-integration`, based on verified remote main
 `cbbce0b9077ecac4b8c7de8b3bedb8e1bff8d231`.
 
@@ -38,16 +38,11 @@ Availability, live integrity/platform and mirror equality remain unverified.
 Pinned AML `publicationStatus=pending` is unchanged. Equality would not itself
 prove full provenance or resolve publication-status policy.
 
-The diagnostic `derived/candidate.template.json` deliberately has an unresolved
-inventory revision of forty zeroes. It is outside ordinary release discovery and
-is neither eligible nor runnable through the ordinary renderer/runner. After the
-inventory/evidence commit exists, regenerate it with the full immutable commit
-using the intake CLI; do not invent a commit or pin the pre-change main.
-
-Local commit/push/Draft PR creation could not be completed: automatic approval
-review failed on the `git add` action because its usage limit was exhausted. The
-action was not executed. The rejection was a review-service failure, not an unsafe
-action determination; it was not bypassed through another channel.
+The diagnostic [candidate](derived/candidate.json) is pinned to inventory/evidence
+commit `5131007963e51482742499af449b60fb079b97ae`. Its [offline validation](derived/validation.json)
+passes structural/intake prerequisites and retains the two negative Redis
+eligibility predicates. It is outside ordinary release discovery, and the ordinary
+renderer/runner must reject it. No diagnostic execution exception is granted.
 
 No application runtime, load execution, Docker image pull, container mutation,
 CI Build dispatch/publication, rebuild, cloud/SRE change or platform release/tag
