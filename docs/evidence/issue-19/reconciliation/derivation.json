@@ -1,0 +1,102 @@
+{
+  "derivationVersion": 1,
+  "inputRevision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+  "releaseId": "trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214",
+  "candidatePath": "releases/trail-supply-redis-reconciled-v2.json",
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "installedWheel": "dist/issue19-reconciliation-adoption/container_platform-0.1.0-py3-none-any.whl",
+  "outsideCheckout": true,
+  "deterministicCliBytes": true,
+  "checks": [
+    {
+      "path": "releases/trail-supply-redis-reconciled-v2.json",
+      "exitCode": 0,
+      "diagnostics": []
+    },
+    {
+      "path": "docs/evidence/issue-19/derived/candidate.json",
+      "exitCode": 1,
+      "diagnostics": [
+        "dependency_publication_pending",
+        "dependency_equality_unverified"
+      ]
+    },
+    {
+      "path": "releases/baseline-2026-10-18.json",
+      "exitCode": 1,
+      "diagnostics": [
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible",
+        "legacy_ineligible"
+      ]
+    }
+  ],
+  "effectiveValidation": {
+    "outputSchemaVersion": 1,
+    "result": "offline_rules_passed",
+    "exitCode": 0,
+    "scope": "Offline rules only. Registry availability, verified provenance, integration compatibility, inventory approval, release approval and deployment authorization are not evaluated.",
+    "diagnostics": [],
+    "checks": [
+      {
+        "id": "candidate.parse",
+        "status": "pass",
+        "diagnostics": []
+      },
+      {
+        "id": "candidate.schema",
+        "status": "pass",
+        "diagnostics": []
+      },
+      {
+        "id": "candidate.purpose",
+        "status": "pass",
+        "diagnostics": []
+      },
+      {
+        "id": "inventory.resolve",
+        "status": "pass",
+        "diagnostics": []
+      },
+      {
+        "id": "inventory.parse",
+        "status": "pass",
+        "diagnostics": []
+      },
+      {
+        "id": "inventory.policy",
+        "status": "pass",
+        "diagnostics": []
+      },
+      {
+        "id": "candidate.inventory",
+        "status": "pass",
+        "diagnostics": []
+      },
+      {
+        "id": "candidate.traceability",
+        "status": "pass",
+        "diagnostics": []
+      }
+    ],
+    "dependencyAuthorization": {
+      "scope": "historical publication/equality only",
+      "asObservedAtUtc": "2026-12-27T14:08:30.572Z",
+      "currentAuthorization": "not checked offline",
+      "currentAvailability": "not established offline",
+      "originalPublicationStatus": "pending",
+      "effectivePublication": "historically confirmed",
+      "effectiveEquality": "historically confirmed"
+    }
+  },
+  "runtimeExecuted": false
+}

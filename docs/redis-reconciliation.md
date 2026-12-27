@@ -56,6 +56,20 @@ Registry equality is not publisher identity or full provenance. Signing, verifie
 publisher attestations and downstream SDP ingestion remain separate later-platform
 requirements; this change supplies no substitute attestation.
 
+The installed intake derived
+[`trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214`](../releases/trail-supply-redis-reconciled-v2.json)
+from Container input commit `5f48e5ae8a599c55b64d066e0da243e77ec5cb6e`.
+Exact candidate SHA-256 is
+`9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05`.
+The [installed derivation/validation record](evidence/issue-19/reconciliation/derivation.json)
+records repeated identical CLI bytes, module/console equality and all three
+positive/historical-negative outcomes. Offline result is `offline_rules_passed`,
+exit 0. It is a candidate, not an approved platform release or runtime authority.
+
+```text
+python -m container_platform.intake --repository . --format candidate --inventory-revision 5f48e5ae8a599c55b64d066e0da243e77ec5cb6e --reconcile
+```
+
 The old diagnostic candidate still has exactly two Redis failures; the historical
 Online Shop baseline still has twelve `legacy_ineligible` results. No historical
 candidate or inventory was rewritten. The additive candidate is selected by the
@@ -117,6 +131,11 @@ the packaged preflight. The [local Python preflight result](evidence/issue-19/re
 fails closed with `dependency_api_tls`. Direct diagnosis returned
 `SSLCertVerificationError`, verify code 10, `certificate has expired`.
 The earlier Docker Hub default-Python trust problem remains unresolved.
+The [candidate-bound adoption preflight](evidence/issue-19/reconciliation/adoption-preflight.json)
+also fails with `dependency_api_tls`; it grants no admission. Its diagnostics do
+not replace the explicitly named trusted connector observation. Adoption CLI
+validates and binds one frozen byte snapshot, so rereading a changed source file
+cannot substitute different candidate bytes between validation and checking.
 
 The recommendation remains owner-managed CA provisioning repair followed by fresh
 checks through unchanged Python default TLS. No system trust store, CA bundle,

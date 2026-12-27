@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import re
 import ssl
+import tempfile
 import time
 from urllib import error, request
 import uuid
@@ -300,7 +301,10 @@ def main(argv=None):
               "transport": "python-default-tls-direct-https", "diagnostics": []}
     try:
         data = Path(args.candidate).read_bytes()
-        require(validate(args.candidate, args.repository)["exitCode"] == 0, "dependency_candidate_invalid")
+        with tempfile.TemporaryDirectory(prefix="dependency-adoption-") as temporary:
+            frozen = Path(temporary) / "candidate.json"
+            frozen.write_bytes(data)
+            require(validate(frozen, args.repository)["exitCode"] == 0, "dependency_candidate_invalid")
         candidate = strict_json(data)
         require("reconciliation" in candidate.get("dependencies", {}).get("redis-cart", {}), "dependency_candidate_invalid")
         context = {"mode": "adoption", "inventory": candidate["inventory"], "dependency": candidate["dependencies"]["redis-cart"]["reconciliation"]}

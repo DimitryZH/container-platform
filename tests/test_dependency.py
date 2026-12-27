@@ -2,10 +2,13 @@
 
 import base64
 import copy
+import contextlib
+import io
 import json
 from pathlib import Path
 import shutil
 import time
+import tempfile
 import unittest
 from urllib import error
 from unittest.mock import patch
@@ -236,6 +239,22 @@ class DependencyTests(unittest.TestCase):
             context = smoke.prerequisites(Fake(), images, time.monotonic()+5, trail_profile=True, bind_engine=True)
         self.assertEqual(context["engineId"], "engine-identity")
         self.assertEqual(context["transportEnvironment"]["DOCKER_CONTEXT"], "desktop-linux")
+
+    def test_adoption_validates_the_same_frozen_bytes_it_binds(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "input.json"
+            data = d.canonical({"dependencies": {"redis-cart": {"reconciliation": {"revision": "a" * 40}}}, "inventory": {"revision": "a" * 40}})
+            source.write_bytes(data)
+            def validate(frozen, repository):
+                self.assertNotEqual(Path(frozen), source)
+                self.assertEqual(Path(frozen).read_bytes(), data)
+                source.write_bytes(b"changed external file")
+                return {"exitCode": 0}
+            output = io.StringIO()
+            with patch.object(validation, "validate", validate), patch.object(d, "capture", snapshot), contextlib.redirect_stdout(output):
+                code = d.main([str(source), "--repository", "."])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(output.getvalue())["admission"]["candidateSha256"], d.digest(data))
 
     def test_pagination_limit_and_untrusted_next_link_fail_closed(self):
         for mode in ("limit", "external_link"):

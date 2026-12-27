@@ -105,3 +105,13 @@ Final reviewed-wheel validation passed on local Python 3.13: 135 offline tests
 (one Windows symlink-privilege skip), packaged v1/v2/reconciliation schemas,
 installed verifier, module/console interfaces and profile/no-runtime regressions.
 `git diff --cached --check` passed. New-head CI is observed separately after push.
+
+Installed final-wheel follow-up also passed all 15 focused dependency tests,
+including an additional frozen-adoption-input regression. Installed intake
+generated the new candidate twice with identical bytes from input commit
+`5f48e5ae8a599c55b64d066e0da243e77ec5cb6e`; module and console offline reports
+match. The [derivation record](reconciliation/derivation.json) confirms exit 0
+for the additive candidate, exactly two Redis failures for the preserved old
+candidate and twelve legacy failures for Online Shop. A separate
+[candidate-bound online attempt](reconciliation/adoption-preflight.json) returned
+`dependency_api_tls`, exit 2. No admission or runtime acceptance follows.

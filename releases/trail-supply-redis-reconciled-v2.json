@@ -1,0 +1,320 @@
+{
+  "application": {
+    "name": "trail-supply",
+    "upstreamVersion": "1.0.0"
+  },
+  "components": [
+    {
+      "class": "first-party",
+      "id": "adservice",
+      "image": {
+        "digest": "sha256:d40f8f1ca5c1ff0ad323b83880ab77547a74ec6d65476f2900067c645fc6b694",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-adservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/50847413260"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "cartservice",
+      "image": {
+        "digest": "sha256:8b8fc5def79cdde8e4700effb718fc12ff492b1de6b1889fc3b4f3333def5bc9",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-cartservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51155762016"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "checkoutservice",
+      "image": {
+        "digest": "sha256:13c84726d8b121a348ec0968ccef821609236f90d9b16ccd584a6e41c9cd1bfc",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-checkoutservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51185433841"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "currencyservice",
+      "image": {
+        "digest": "sha256:9fa27399bd04650c6d191755eb2559689e244e6e6190f838ada176c923a2dca5",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-currencyservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51363020753"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "emailservice",
+      "image": {
+        "digest": "sha256:74bfc1df44d93814f88092349909488ecdde236c5b12cb05086d807fbd08e58c",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-emailservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51436501366"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "frontend",
+      "image": {
+        "digest": "sha256:217f9928bc9c0adf00d608c523b3f871b58a6219d69996f92c75690e52af0987",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-frontend"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/50694286565"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "loadgenerator",
+      "image": {
+        "digest": "sha256:d3d8c78244240eb9f377ae1624e240e6164b93e1586baf3fc1f765fa51b20972",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-loadgenerator"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51499862106"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "paymentservice",
+      "image": {
+        "digest": "sha256:7c8b533a5f406a6e2ab3b7d8c3e3ec076d4f2838734621d0d7e1ffc822a58c25",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-paymentservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51611451442"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "productcatalogservice",
+      "image": {
+        "digest": "sha256:a83115675bfb956c80beb99168ed96534700ea5946e6fc0971ece5abcbc24563",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-productcatalogservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51627639775"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "recommendationservice",
+      "image": {
+        "digest": "sha256:dd19c657a22aaa30e2cb1dbacf7975980520fcc9b168400e7b433d788c71946d",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-recommendationservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51821903445"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "first-party",
+      "id": "shippingservice",
+      "image": {
+        "digest": "sha256:3ec0245e06af3f527a2568c4a5444c928436dc9a477360f59df51fdd87f53abc",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/trail-supply-shippingservice"
+      },
+      "traceability": {
+        "build": {
+          "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51973213629"
+        },
+        "reason": null,
+        "source": {
+          "commit": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+          "repository": "https://github.com/DimitryZH/application-modernization-lab"
+        },
+        "status": "recorded",
+        "upstream": null
+      }
+    },
+    {
+      "class": "third-party",
+      "id": "redis-cart",
+      "image": {
+        "digest": "sha256:1cf73a2f04808e55a8bd2f5706c2aa0ebb0f71938f93deb7af79f48311cd5cb9",
+        "kind": "manifest",
+        "platforms": [
+          "linux/amd64"
+        ],
+        "repository": "docker.io/dmitryzhuravlev/online-shop-redis-cart"
+      },
+      "traceability": {
+        "build": null,
+        "reason": null,
+        "source": {
+          "commit": "786872f8c248c1f0990f93244cbcb3949329016d",
+          "repository": "https://github.com/redis/docker-library-redis"
+        },
+        "status": "upstream",
+        "upstream": "https://github.com/redis/docker-library-redis/tree/786872f8c248c1f0990f93244cbcb3949329016d"
+      }
+    }
+  ],
+  "dependencies": {
+    "redis-cart": {
+      "configDigest": "sha256:98c6ca8f397f86e469be752c3e7ed5eb8b17f2479840cb69a2e413037038e9f4",
+      "reconciliation": {
+        "path": "docs/evidence/issue-19/reconciliation/reconciliation.json",
+        "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+        "sha256": "1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756"
+      }
+    }
+  },
+  "intake": {
+    "handoffRevision": "b9f7f5ca943de284cc751441586aa8fb3a47fc99",
+    "indexPath": "docs/evidence/issue-3/partial-frontend-adservice/publication-index.json",
+    "indexSha256": "6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d",
+    "producerRevision": "b6ea0d2f85d5bdf6b57144f3185e53038ce53456",
+    "publicationSetId": "trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2",
+    "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+  },
+  "inventory": {
+    "path": "inventories/trail-supply-v1.json",
+    "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e"
+  },
+  "notice": "Historical Redis publication/equality authorization as observed in immutable snapshot; online admission, runtime acceptance and release approval remain separate.",
+  "purpose": "candidate",
+  "releaseId": "trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214",
+  "schemaVersion": 2
+}
