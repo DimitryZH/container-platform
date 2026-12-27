@@ -150,7 +150,9 @@ class GitHub:
         headers = {"Accept": "application/vnd.github+json", "Accept-Encoding": "identity", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "container-platform-issue-19"}
         token = os.environ.get("GITHUB_TOKEN")
         if token:
-            require(re.fullmatch(r"[A-Za-z0-9_]+", token) is not None, "dependency_credentials_invalid")
+            # RFC 6750 b64token; installation tokens need not be alphanumeric.
+            # Bounds and the closed alphabet prevent header/control injection.
+            require(len(token) <= 8192 and re.fullmatch(r"[A-Za-z0-9._~+/\-]+=*", token) is not None, "dependency_credentials_invalid")
             headers["Authorization"] = "Bearer " + token
         try:
             with self.opener.open(request.Request(API + ("/" + path if path else ""), headers=headers), timeout=min(10, max(.01, 90 - (time.monotonic() - self.started)))) as response:

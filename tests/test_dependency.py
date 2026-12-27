@@ -208,7 +208,7 @@ class DependencyTests(unittest.TestCase):
             a.consume(data, context, a.attempt)
 
     def test_api_permissions_rate_limits_and_credentials_are_sanitized(self):
-        secret = "ghp_example_not_a_real_token"
+        secret = "synthetic_bearer.token-with~plus+/=="
         for status in (401, 403, 429, 500):
             class Denied:
                 def open(self, req, **kw):
