@@ -336,7 +336,8 @@ def run(candidate_path, repository, profile, *, execute=False, inspection_only=F
                     report["diagnostics"].append("diagnostics_unavailable")
                 try:
                     deadline = min(total_deadline, clock() + LIMITS["cleanup"])
-                    checked(docker.compose(["down", "--volumes", "--remove-orphans", "--timeout", "20" if is_trail else "10"], deadline), "cleanup_command_failed")
+                    cleanup_args = (["--profile", "load"] if is_trail else []) + ["down", "--volumes", "--remove-orphans", "--timeout", "20" if is_trail else "10"]
+                    checked(docker.compose(cleanup_args, deadline), "cleanup_command_failed")
                     if any(resources(docker, deadline).values()):
                         raise SmokeError("cleanup_resources_remaining")
                     report["cleanup"] = {"outcome": "success"}

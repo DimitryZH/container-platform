@@ -1,5 +1,9 @@
 # First local Trail Supply runtime attempt
 
+This is the preserved first-attempt record. The subsequent
+[profile-aware cleanup fix](trail-supply-cleanup-fix.md) is separate; the failure
+and recovery below retain their original meaning.
+
 Related to #19 / Draft PR #20. The owner authorized image pull, one local baseline
 without loadgenerator, a 30-second target load stage and exact-project cleanup.
 The tested implementation was `52deb0915ea5e2728ca610063cda589e6438038f`.

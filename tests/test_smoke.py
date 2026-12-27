@@ -152,6 +152,7 @@ class SmokeTests(unittest.TestCase):
             result = self.run_smoke()
             self.assertEqual(result["exitCode"], expected)
             self.assertEqual(result["cleanup"]["outcome"], "success")
+            self.assertIn(["down", "--volumes", "--remove-orphans", "--timeout", "10"], self.docker.calls)
 
     def test_pull_timeout_has_no_project_resources(self):
         self.configure = lambda d: setattr(d, "failure", ("pull", SmokeError("pull_timeout", "timeout")))

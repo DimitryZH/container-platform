@@ -210,16 +210,35 @@ class TrailRuntimeTests(unittest.TestCase):
             def __init__(self, project, directory, clock):
                 self.project, self.calls, self.started, self.stopped = project, [], set(), False
                 self.clock, self.latency_applied = clock, False
+                self.resource_queries = []
             def compose(self, args, deadline):
                 self.calls.append(args)
-                if args[:2] == ["--profile", "load"]:
+                load_profile = args[:2] == ["--profile", "load"]
+                command = args[2:] if load_profile else args
+                if command[0] == "config":
                     return 0, json.dumps(model).encode()
+                if command[0] == "down":
+                    if mode in ("cleanup_failure", "interrupt_cleanup_failure"):
+                        return 1, b"private cleanup error"
+                    # Model Compose's observed profile filtering: an ordinary
+                    # down leaves the stopped profiled loadgenerator behind.
+                    if load_profile:
+                        self.started.clear()
+                    else:
+                        self.started.intersection_update({"loadgenerator"})
+                    if mode == "cleanup_residue":
+                        self.started.add("loadgenerator")
+                    return 0, b""
                 if args[0] == "up":
                     names = set(args[args.index("never") + 1:]) - {"--no-deps"}
                     self.started.update(names)
-                    if "loadgenerator" in names and mode == "interrupt":
+                    if "loadgenerator" in names and mode in ("interrupt", "interrupt_cleanup_failure"):
                         raise KeyboardInterrupt()
+                    if ("loadgenerator" in names and mode == "load_start_failure") or mode == "partial_startup":
+                        return 1, b"private partial startup error"
                 if args[0] == "stop":
+                    if mode == "load_stop_failure":
+                        return 1, b"private stop error"
                     self.stopped = True
                 if args[0] == "ps":
                     if "--quiet" in args:
@@ -231,6 +250,10 @@ class TrailRuntimeTests(unittest.TestCase):
                     return 0, b'{"severity":"INFO","message":"private"}'
                 return 0, b""
             def raw(self, args, deadline):
+                if args[0] in ("ps", "network", "volume"):
+                    self.resource_queries.append(args)
+                    assert "label=com.docker.compose.project=" + self.project in args
+                    return 0, b"\n".join(n.encode() for n in sorted(self.started)) if args[0] == "ps" else b""
                 if args[0] == "version":
                     return 0, b'{"Os":"linux","Arch":"amd64"}'
                 if args[0] == "context":
@@ -248,7 +271,11 @@ class TrailRuntimeTests(unittest.TestCase):
                     return 0, json.dumps({"id": configs[n], "digests": [args[-1]], "source": intake.SOURCE,
                                           "os": "linux", "arch": "amd64"}).encode()
                 return 0, b""
-        for mode in ("success", "interrupt", "late_inspect", "load_timeout"):
+        modes = {"success": 0, "interrupt": 130, "late_inspect": 0, "load_timeout": 3,
+                 "load_start_failure": 2, "load_stop_failure": 2, "partial_startup": 2,
+                 "semantic_failure": 1, "cleanup_failure": 2, "cleanup_residue": 2,
+                 "interrupt_cleanup_failure": 130}
+        for mode, expected_exit in modes.items():
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp:
                 p = Path(temp) / "candidate.json"
                 p.write_text(json.dumps(candidate))
@@ -262,14 +289,24 @@ class TrailRuntimeTests(unittest.TestCase):
                     return d
                 with patch.object(smoke, "render", side_effect=rendered), patch.object(smoke, "port_available"), patch.object(intake, "verify", return_value=index):
                     report = smoke.run(p, ROOT, trail.PROFILE, execute=True, docker_factory=factory,
-                                       session_factory=lambda c: TrailSession(), clock=clock, sleep=clock.sleep)
-                self.assertEqual(report["exitCode"], {"interrupt": 130, "load_timeout": 3}.get(mode, 0), report)
-                self.assertEqual(report["cleanup"]["outcome"], "success")
+                                       session_factory=lambda c: TrailSession(bad=mode == "semantic_failure"), clock=clock, sleep=clock.sleep)
+                self.assertEqual(report["exitCode"], expected_exit, report)
+                cleanup_failed = mode in ("cleanup_failure", "cleanup_residue", "interrupt_cleanup_failure")
+                self.assertEqual(report["cleanup"]["outcome"], "failed" if cleanup_failed else "success")
                 json.dumps(report)  # Failures still return a serializable report.
                 d = instances[0]
                 startup = next(c for c in d.calls if c[0] == "up")
                 self.assertNotIn("loadgenerator", startup)
-                self.assertIn(["down", "--volumes", "--remove-orphans", "--timeout", "20"], d.calls)
+                self.assertIn(["--profile", "load", "down", "--volumes", "--remove-orphans", "--timeout", "20"], d.calls)
+                self.assertTrue(d.resource_queries)
+                if not cleanup_failed:
+                    self.assertFalse(d.started, "Both baseline and profiled load containers must be removed")
+                if mode in ("partial_startup", "semantic_failure"):
+                    self.assertFalse(any(c[0] == "up" and "loadgenerator" in c for c in d.calls))
+                if mode == "cleanup_residue":
+                    self.assertEqual(report["cleanup"]["reason"], "cleanup_resources_remaining")
+                if mode in ("cleanup_failure", "interrupt_cleanup_failure"):
+                    self.assertEqual(report["cleanup"]["reason"], "cleanup_command_failed")
                 if mode in ("success", "late_inspect"):
                     self.assertEqual(clock.now, 31 if mode == "late_inspect" else 30)
                     self.assertEqual(report["loadStage"]["termination"], "verified")
