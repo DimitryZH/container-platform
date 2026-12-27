@@ -1,0 +1,276 @@
+{
+  "adservice": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PORT": "9555"
+    },
+    "name": "adservice",
+    "port": 9555,
+    "servicePort": 9555
+  },
+  "break": {
+    "enabled": false
+  },
+  "cart": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "ASPNETCORE_HTTP_PORTS": "7070",
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "REDIS_ADDR": "redis:6379"
+    },
+    "name": "cart",
+    "port": 7070,
+    "servicePort": 7070
+  },
+  "checkout": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "CART_SERVICE_ADDR": "cart:7070",
+      "CURRENCY_SERVICE_ADDR": "currencyservice:7000",
+      "DISABLE_PROFILER": "1",
+      "EMAIL_SERVICE_ADDR": "emailservice:8080",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PAYMENT_SERVICE_ADDR": "payment:50051",
+      "PORT": "5050",
+      "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550",
+      "SHIPPING_SERVICE_ADDR": "shippingservice:50051"
+    },
+    "name": "checkout",
+    "port": 5050,
+    "servicePort": 5050
+  },
+  "currencyservice": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PORT": "7000"
+    },
+    "name": "currencyservice",
+    "port": 7000,
+    "servicePort": 7000
+  },
+  "emailservice": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PORT": "8080"
+    },
+    "name": "emailservice",
+    "port": 8080,
+    "servicePort": 8080
+  },
+  "frontend": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "AD_SERVICE_ADDR": "adservice:9555",
+      "CART_SERVICE_ADDR": "cart:7070",
+      "CHECKOUT_SERVICE_ADDR": "checkout:5050",
+      "CURRENCY_SERVICE_ADDR": "currencyservice:7000",
+      "DISABLE_PROFILER": "1",
+      "ENABLE_ASSISTANT": "false",
+      "ENABLE_PROFILER": "0",
+      "ENV_PLATFORM": "kubernetes",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PORT": "8080",
+      "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550",
+      "RECOMMENDATION_SERVICE_ADDR": "recommendationservice:8080",
+      "SHIPPING_SERVICE_ADDR": "shippingservice:50051",
+      "SHOPPING_ASSISTANT_SERVICE_ADDR": "127.0.0.1:1"
+    },
+    "name": "frontend",
+    "port": 8080,
+    "rollouts": {
+      "enabled": true
+    },
+    "servicePort": 80
+  },
+  "loadgenerator": {
+    "deployment": {
+      "enabled": false
+    },
+    "environment": {
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "FRONTEND_ADDR": "frontend:80",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "RATE": "1",
+      "USERS": "2"
+    },
+    "name": "loadgenerator",
+    "port": 8080,
+    "servicePort": 8080
+  },
+  "payment": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PORT": "50051"
+    },
+    "name": "payment",
+    "port": 50051,
+    "servicePort": 50051
+  },
+  "productcatalogservice": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PORT": "3550"
+    },
+    "name": "productcatalogservice",
+    "port": 3550,
+    "servicePort": 3550
+  },
+  "recommendationservice": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PORT": "8080",
+      "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550"
+    },
+    "name": "recommendationservice",
+    "port": 8080,
+    "servicePort": 8080
+  },
+  "redis": {
+    "command": [
+      "redis-server",
+      "--save",
+      "",
+      "--appendonly",
+      "no"
+    ],
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {},
+    "name": "redis",
+    "podSecurityContext": {
+      "fsGroup": 1000,
+      "runAsGroup": 1000,
+      "runAsUser": 1000
+    },
+    "port": 6379,
+    "resources": {
+      "limits": {
+        "cpu": "125m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "70m",
+        "memory": "200Mi"
+      }
+    },
+    "securityContext": {
+      "allowPrivilegeEscalation": false,
+      "capabilities": {
+        "drop": [
+          "ALL"
+        ]
+      },
+      "readOnlyRootFilesystem": true,
+      "runAsNonRoot": true
+    },
+    "servicePort": 6379,
+    "strategy": "Recreate",
+    "terminationGracePeriodSeconds": 15,
+    "volumeMounts": [
+      {
+        "mountPath": "/data",
+        "name": "redis-data"
+      }
+    ],
+    "volumes": [
+      {
+        "emptyDir": {
+          "medium": "Memory",
+          "sizeLimit": "256Mi"
+        },
+        "name": "redis-data"
+      }
+    ]
+  },
+  "rollouts": {
+    "enabled": true
+  },
+  "shippingservice": {
+    "deployment": {
+      "enabled": true
+    },
+    "environment": {
+      "DISABLE_PROFILER": "1",
+      "ENABLE_PROFILER": "0",
+      "ONLINE_SHOP_ENVIRONMENT": "dev",
+      "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+      "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "OTEL_SDK_DISABLED": "true",
+      "PORT": "50051"
+    },
+    "name": "shippingservice",
+    "port": 50051,
+    "servicePort": 50051
+  }
+}

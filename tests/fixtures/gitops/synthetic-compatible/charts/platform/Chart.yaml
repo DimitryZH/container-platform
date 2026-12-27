@@ -1,0 +1,79 @@
+{
+  "apiVersion": "v2",
+  "name": "synthetic-platform",
+  "version": "0.1.0",
+  "dependencies": [
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "adservice",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "cart",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "checkout",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "currencyservice",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "emailservice",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "frontend",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "loadgenerator",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "payment",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "productcatalogservice",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "recommendationservice",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "redis",
+      "repository": "file://../synthetic-service"
+    },
+    {
+      "name": "synthetic-service",
+      "version": "0.1.0",
+      "alias": "shippingservice",
+      "repository": "file://../synthetic-service"
+    }
+  ]
+}

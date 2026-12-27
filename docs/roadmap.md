@@ -111,6 +111,8 @@ Merge is protected by repeatable release checks, and the approved image set can 
 
 ## Milestone 5 — GitOps Release Handoff
 
+**Status: in progress — [issue #21](https://github.com/DimitryZH/container-platform/issues/21).** The first [offline handoff iteration](gitops-handoff.md) implements deterministic image values and pinned Helm verification. The real SRE baseline is blocked and no separate owner application release approval exists. Synthetic compatible fixtures test the verifier only. A usable handoff still needs a reviewed compatible SRE revision, agreed runtime profile and explicit release decision; Milestone 5 and the MVP are not complete.
+
 **Goal:** Connect an approved Container Platform release to SRE Platform deployment without bypassing GitOps review.
 
 ### Scope

@@ -1,0 +1,69 @@
+{
+  "approval": null,
+  "handoffVersion": 1,
+  "profile": {
+    "id": "trail-supply-sre-dev-v1",
+    "sha256": "644c5b20b4e91c2b4839e11566d9cd33153193065ba4ca193b1d414abb9e481b"
+  },
+  "release": {
+    "evidence": [
+      {
+        "path": "docs/evidence/issue-19/producer/publication-index.json",
+        "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+        "sha256": "6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d"
+      },
+      {
+        "path": "docs/evidence/issue-19/reconciliation/reconciliation.json",
+        "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+        "sha256": "1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756"
+      },
+      {
+        "path": "docs/evidence/issue-19/runtime/20261227T162335Z/evidence-hashes.json",
+        "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+        "sha256": "617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522"
+      },
+      {
+        "path": "docs/trail-supply-cleanup-rerun.md",
+        "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+        "sha256": "28f460be6758dcce2c1d1fa263e12589f970a327ac302bf064284220c6e4ea01"
+      }
+    ],
+    "path": "releases/trail-supply-redis-reconciled-v2.json",
+    "publicationSetId": "trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2",
+    "releaseId": "trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214",
+    "repository": "https://github.com/DimitryZH/container-platform",
+    "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+    "sha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05"
+  },
+  "renderer": {
+    "apiVersions": [
+      "argoproj.io/v1alpha1",
+      "argoproj.io/v1alpha1/Rollout",
+      "monitoring.coreos.com/v1"
+    ],
+    "helmVersion": "v3.17.3",
+    "kubeVersion": "1.31.0"
+  },
+  "sre": {
+    "argoApplication": {
+      "path": "environments/dev/argocd/apps/online-shop-dev.yaml",
+      "sha256": "0c973b1b51bf7aa4a72831364e65cf07a70ee1cda5d6f00641f7220e883eadb5"
+    },
+    "chart": "charts/platform",
+    "chartInputsSha256": "02597f4eaa6864c7c832c194bb9fa311fcaa2fe0ac9f4106a99b23f7a201e144",
+    "namespace": "online-shop-dev",
+    "releaseName": "online-shop-dev",
+    "repository": "https://github.com/DimitryZH/sre-platform",
+    "revision": "d21d2c2bc9ae01504f6973a01168bb747cb0e5f9",
+    "values": [
+      {
+        "path": "environments/dev/values/platform.yaml",
+        "sha256": "3ceea6ddcce24595fb857a7aff95a114c64a06ddffd40245f0d7be40e9e8c96e"
+      }
+    ]
+  },
+  "target": {
+    "environment": "dev",
+    "status": "proposed-configuration-target"
+  }
+}

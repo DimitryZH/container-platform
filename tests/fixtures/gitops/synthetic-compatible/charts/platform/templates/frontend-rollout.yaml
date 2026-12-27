@@ -1,0 +1,16 @@
+{{ if .Values.rollouts.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ .Values.frontend.name }}
+spec:
+  replicas: 1
+  strategy:
+    type: {{ .Values.frontend.strategy | default "RollingUpdate" }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.frontend.name }}
+    spec:
+{{ include "synthetic.pod" .Values.frontend | indent 6 }}
+{{ end }}

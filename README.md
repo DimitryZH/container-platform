@@ -129,6 +129,10 @@ Add `--registry` to inspect immutable manifest/config bytes and declared platfor
 
 [Offline Compose rendering](docs/compose-rendering.md) generates all 12 digest-pinned services from a candidate and the packaged AML profile. Legacy baseline rendering requires explicit `--inspection-only`; its validation remains negative. Static `docker compose config` checks do not establish runtime compatibility or release approval.
 
+## GitOps release handoff (in progress)
+
+[Offline handoff preparation and Helm verification](docs/gitops-handoff.md) binds the exact issue-21 release to pinned SRE chart/values inputs. `container-handoff generate/verify` derives image values and reports approval/configuration checks independently. The incompatible real SRE baseline and absent owner release decision keep handoff blocked. Synthetic positive tests do not establish SRE compatibility or authorize deployment.
+
 ## Optional runtime smoke
 
 [Bounded runtime smoke](docs/runtime-smoke.md) requires explicit `--execute`, consumes the rendered candidate snapshot and cleans up its unique Compose project. It checks service process state and a synthetic catalog/cart/checkout flow. Inspection-only baseline execution preserves legacy ineligibility. See the recorded live outcome and limitations; runtime success is separate from release approval and deployment authorization.

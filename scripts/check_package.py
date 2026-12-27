@@ -51,6 +51,24 @@ def check(repository, wheel_directory):
         resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.profiles').joinpath('aml-trail-supply-compose-v1.json').read_text(encoding='utf-8'), end='')"], outside, env)
         if resource != (repo / "src/container_platform/profiles/aml-trail-supply-compose-v1.json").read_text(encoding="utf-8"):
             raise RuntimeError("Packaged Trail Supply profile differs from its source.")
+        for name in ("gitops-handoff-v1.schema.json", "gitops-release-approval-v1.schema.json"):
+            resource = run([python, "-c", "from importlib.resources import files; import sys; print(files('container_platform.schemas').joinpath(sys.argv[1]).read_text(encoding='utf-8'), end='')", name], outside, env)
+            if resource != (repo / "schemas" / name).read_text(encoding="utf-8"):
+                raise RuntimeError("Packaged handoff schema differs from source.")
+        resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.profiles').joinpath('trail-supply-sre-dev-v1.json').read_text(encoding='utf-8'), end='')"], outside, env)
+        if resource != (repo / "src/container_platform/profiles/trail-supply-sre-dev-v1.json").read_text(encoding="utf-8"):
+            raise RuntimeError("Packaged SRE runtime profile differs from source.")
+        handoff_console = str(binaries / ("container-handoff.exe" if os.name == "nt" else "container-handoff"))
+        handoffs = []
+        for index, command in enumerate(([python, "-m", "container_platform.handoff"], [handoff_console])):
+            destination = outside / f"handoff-{index}"
+            report = json.loads(run([*command, "generate", "--descriptor", str(repo / "docs/evidence/issue-21/baseline-descriptor.json"),
+                                     "--container-repository", str(repo), "--output", str(destination)], outside, env, expected=1))
+            if report["result"] != "blocked" or report["checks"][1]["diagnostics"][0]["code"] != "approval_missing":
+                raise RuntimeError("Installed handoff must remain blocked without explicit release approval.")
+            handoffs.append(((destination / "image-values.json").read_bytes(), (destination / "binding-report.json").read_bytes()))
+        if handoffs[0] != handoffs[1]:
+            raise RuntimeError("Installed handoff module/console outputs differ.")
         reports = []
         for command in ([python, "-m", "container_platform"], [console]):
             output = run([*command, str(repo / "releases/baseline-2026-10-18.json"), "--repository", str(repo), "--format", "json"], outside, env, expected=1)
