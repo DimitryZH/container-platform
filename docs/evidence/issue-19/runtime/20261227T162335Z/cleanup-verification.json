@@ -1,0 +1,12 @@
+{
+  "cleanupVerificationVersion": 1,
+  "project": "cp-smoke-0cb93240b70d46f28718d037b40bb536",
+  "startedAtUtc": "2026-12-27T16:25:23.817839+00:00",
+  "recoveryPerformed": false,
+  "remaining": {
+    "containers": 0,
+    "networks": 0,
+    "volumes": 0
+  },
+  "finishedAtUtc": "2026-12-27T16:25:24.170813+00:00"
+}

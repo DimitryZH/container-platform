@@ -162,14 +162,14 @@ representations fail closed; no manifest/config equivalence is guessed.
 Bounded log diagnostics retain only severity counts and allowed categories,
 never raw messages, customer data, cookies, bodies or credentials.
 
-The initial mechanisms were implemented and tested offline. The later
-[first local runtime attempt](trail-supply-runtime-attempt.md) passed baseline,
-load, actual identity and Redis security/tmpfs observations, but the runner
-returned exit 2 because ordinary cleanup left its stopped profiled loadgenerator.
-Exact-project recovery with the load profile active removed it; final project
-resources were 0/0/0. Complete automatic runtime acceptance remains blocked by
-that cleanup defect. Future reruns need the reviewed fix, a fresh bound admission,
-Engine/resource/storage/port preflight and explicit owner runtime authorization.
+The initial mechanisms were implemented and tested offline. The
+[first local attempt](trail-supply-runtime-attempt.md) passed baseline/load but
+returned exit 2 because ordinary cleanup left its stopped profiled loadgenerator;
+exact-project recovery removed it. That report remains unchanged. The
+[profile-aware cleanup fix and fresh-admission rerun](trail-supply-cleanup-rerun.md)
+then passed with exit 0, automatic cleanup and independently verified 0/0/0,
+without manual recovery. Legacy cleanup behavior is preserved. Future runtime
+still needs authorization and a new bound admission/context/capacity/port check.
 The earlier [read-only preflight](local-preflight-follow-up.md) remains historical.
 Cleanup must be verified for the unique project's containers/networks/volumes;
 image caches remain. Never flush shared Redis or prune unrelated resources.

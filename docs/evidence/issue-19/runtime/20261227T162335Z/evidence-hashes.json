@@ -1,0 +1,12 @@
+{
+  "evidenceHashVersion": 1,
+  "algorithm": "sha256",
+  "files": {
+    "binding.json": "cac35c04fbce0ef2b6804ca2486dc5468c13e3f58c7431feec001908562f8830",
+    "cleanup-verification.json": "a7b165893ff4d9475eec342aa509e8725707f2b296288bdd92c09f67d5e8441c",
+    "execution-events.json": "1f78f8ad54ca6f74312fe32d4de3d2d7968030bd71f60460a900abd42a4836c2",
+    "runtime-report.json": "12c61464d6ba4afc52d75b30e1114a2cae7219a5747e081ff7da60e8cfe6a74a",
+    "summary.json": "28b7ca78cc89c1f71cd4d6bfde3a6e5b117b10f9d4de19e0ed8eae74f6284bf0"
+  },
+  "scope": "Successful cleanup-fix runtime invocation; separate from preserved first failed-cleanup evidence; no reusable admission"
+}

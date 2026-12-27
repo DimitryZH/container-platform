@@ -1,0 +1,16 @@
+{
+  "runtimeBindingVersion": 1,
+  "testedRevision": "11ddbafd3a18eeaef22460aa68e37251a6534a30",
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "profile": "aml-trail-supply-compose-v1",
+  "installedModulesMatchTestedCommit": true,
+  "installedSchemasProfilesMatchCheckout": true,
+  "userAuthorized": [
+    "fresh admission",
+    "image pull",
+    "baseline without loadgenerator",
+    "30-second target load",
+    "exact-project cleanup"
+  ],
+  "startedAtUtc": "2026-12-27T16:23:35.612183+00:00"
+}

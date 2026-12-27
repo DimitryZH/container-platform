@@ -164,3 +164,28 @@ zero-restart/no-OOM identity records, Redis filesystem proof, preserved exit 2,
 final scoped cleanup and documentation links. Implementation, policy, candidates
 and immutable intake inputs are unchanged. A Trail Supply profile-aware cleanup
 fix with regressions and a freshly admitted rerun remains proposed follow-up.
+
+## Cleanup fix and successful fresh-admission rerun
+
+The proposed fix was subsequently implemented and pushed as
+`11ddbafd3a18eeaef22460aa68e37251a6534a30` before the new runtime run. Trail Supply
+finally cleanup now activates the load profile; legacy ordinary down/10-second
+grace, project scope, deadlines, remaining-resource checks and primary failure
+codes are unchanged. A profile-aware fake reproduced the old failure and now
+covers eleven orchestration scenarios. All 27 focused tests and the full 136-test
+clean installed-wheel/package checks passed locally (one Windows symlink skip).
+Mandatory Python 3.11/3.13 and Release check CI passed at the fix commit.
+
+The [new installed-wheel runtime invocation](../../trail-supply-cleanup-rerun.md)
+used a fresh owner/registry/context/attempt admission for the unchanged candidate.
+Baseline excluded loadgenerator; bounded load followed successful semantic smoke.
+Actual identity, zero-restart/no-OOM observations and load termination passed.
+The runner returned **exit 0**, automatic cleanup succeeded, independent project
+counts were **0/0/0** and manual recovery was **not performed**.
+
+The [new evidence manifest](runtime/20261227T162335Z/evidence-hashes.json) is
+separate from the unchanged first exit-2 report/recovery. Checks passed for strict
+JSON, hashes/sanitization, committed implementation/candidate binding, distinct
+attempt/project, event ordering/timing, profiled down, identity/state, independent
+cleanup, preservation of the prior failure and docs links. This is local runtime
+evidence, not issue completion or release/deployment approval. PR remains Draft.

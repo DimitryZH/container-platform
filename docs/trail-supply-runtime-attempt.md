@@ -3,6 +3,8 @@
 This is the preserved first-attempt record. The subsequent
 [profile-aware cleanup fix](trail-supply-cleanup-fix.md) is separate; the failure
 and recovery below retain their original meaning.
+The later [successful rerun](trail-supply-cleanup-rerun.md) verifies the fix without
+rewriting this first attempt's exit 2 or recovery.
 
 Related to #19 / Draft PR #20. The owner authorized image pull, one local baseline
 without loadgenerator, a 30-second target load stage and exact-project cleanup.

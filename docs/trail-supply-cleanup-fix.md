@@ -39,3 +39,8 @@ installed wheel on Python 3.13 (one Windows symlink-privilege skip). Installed
 schemas/profiles/verifier/interfaces and the historical negative baseline checks
 passed. `git diff --check` passed. Runtime confirmation is recorded separately
 against the committed/pushed implementation rather than this working tree.
+
+The subsequently authorized [runtime rerun](trail-supply-cleanup-rerun.md) tested
+the committed fix and passed with exit 0, automatic profile-aware cleanup,
+independent project resource counts 0/0/0 and no manual recovery. The first
+failed-cleanup report remains unchanged.
