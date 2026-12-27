@@ -1,0 +1,119 @@
+{
+  "executionEventsVersion": 1,
+  "events": [
+    {
+      "atUtc": "2026-12-27T15:58:57.685240+00:00",
+      "event": "runtime_invocation_started",
+      "testedRevision": "52deb0915ea5e2728ca610063cda589e6438038f"
+    },
+    {
+      "atUtc": "2026-12-27T15:59:24.570338+00:00",
+      "event": "fresh_admission_completed_recovery_saved",
+      "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80"
+    },
+    {
+      "atUtc": "2026-12-27T15:59:24.570702+00:00",
+      "event": "compose_started",
+      "operation": "pull",
+      "services": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "frontend",
+        "loadgenerator",
+        "paymentservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "redis-cart",
+        "shippingservice"
+      ]
+    },
+    {
+      "atUtc": "2026-12-27T15:59:26.294556+00:00",
+      "event": "compose_finished",
+      "operation": "pull",
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T15:59:26.295201+00:00",
+      "event": "compose_started",
+      "operation": "up",
+      "services": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "frontend",
+        "paymentservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "redis-cart",
+        "shippingservice"
+      ]
+    },
+    {
+      "atUtc": "2026-12-27T15:59:32.517719+00:00",
+      "event": "compose_finished",
+      "operation": "up",
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T15:59:54.726922+00:00",
+      "event": "compose_started",
+      "operation": "up",
+      "services": [
+        "loadgenerator"
+      ]
+    },
+    {
+      "atUtc": "2026-12-27T15:59:55.955315+00:00",
+      "event": "compose_finished",
+      "operation": "up",
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T16:00:28.098206+00:00",
+      "event": "compose_started",
+      "operation": "stop",
+      "services": [
+        "loadgenerator"
+      ]
+    },
+    {
+      "atUtc": "2026-12-27T16:00:28.964729+00:00",
+      "event": "compose_finished",
+      "operation": "stop",
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T16:00:46.397785+00:00",
+      "event": "compose_started",
+      "operation": "down",
+      "services": []
+    },
+    {
+      "atUtc": "2026-12-27T16:00:49.941380+00:00",
+      "event": "compose_finished",
+      "operation": "down",
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T16:00:50.594950+00:00",
+      "event": "project_scoped_recovery_cleanup",
+      "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80"
+    },
+    {
+      "atUtc": "2026-12-27T16:00:51.236108+00:00",
+      "event": "runtime_invocation_finished",
+      "runtimeOutcome": "success",
+      "exitCode": 2,
+      "cleanup": {
+        "outcome": "failed",
+        "reason": "cleanup_resources_remaining"
+      }
+    }
+  ]
+}

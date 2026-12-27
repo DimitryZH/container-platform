@@ -162,13 +162,15 @@ representations fail closed; no manifest/config equivalence is guessed.
 Bounded log diagnostics retain only severity counts and allowed categories,
 never raw messages, customer data, cookies, bodies or credentials.
 
-This stage implemented and tested mechanisms offline. No Docker pull/up/run/down,
-baseline, load stage or cleanup execution has taken place. Future execution needs
-resolved eligibility, a reachable local Linux/amd64 Engine, resource/storage/port
-preflight, registry access, owner authorization and reviewed exact implementation
-and candidate revisions. The historical Engine pipe observation was access denied; the later
-[read-only local preflight](local-preflight-follow-up.md) reached the selected
-Linux/amd64 Engine. Its observations do not authorize or reserve a future run.
+The initial mechanisms were implemented and tested offline. The later
+[first local runtime attempt](trail-supply-runtime-attempt.md) passed baseline,
+load, actual identity and Redis security/tmpfs observations, but the runner
+returned exit 2 because ordinary cleanup left its stopped profiled loadgenerator.
+Exact-project recovery with the load profile active removed it; final project
+resources were 0/0/0. Complete automatic runtime acceptance remains blocked by
+that cleanup defect. Future reruns need the reviewed fix, a fresh bound admission,
+Engine/resource/storage/port preflight and explicit owner runtime authorization.
+The earlier [read-only preflight](local-preflight-follow-up.md) remains historical.
 Cleanup must be verified for the unique project's containers/networks/volumes;
 image caches remain. Never flush shared Redis or prune unrelated resources.
 

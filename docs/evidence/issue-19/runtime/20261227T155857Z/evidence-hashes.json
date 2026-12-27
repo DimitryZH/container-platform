@@ -1,0 +1,16 @@
+{
+  "evidenceHashVersion": 1,
+  "algorithm": "sha256",
+  "files": {
+    "binding.json": "9360d89854ae8d24bd88c4ee7fde9983ef413cb4e927eaebc6b49e16ded9c648",
+    "execution-events.json": "e52cc9a2227ad04129ec97f63b91e0836b17d4d44274b941e0a8e60edb8767e7",
+    "final-cleanup-verification.json": "e7720c5dfed803e2ca786490071d1743acd8b37dc8b925b603ceb7f7df9bd9c2",
+    "redis-data-filesystem.json": "1028c6c13e40f61263cce1aa837b28934fa140ab5c196901b8a765104d0f118a",
+    "redis-runtime-inspection.initial.json": "33da638af501ffddc18d9631c0f7d537c5338f605a791408fc159d16bc39cc71",
+    "redis-runtime-inspection.json": "9ec70962346cddceb30ceb61cf2d294b4a8066e3a8c36c17055b318bfe2e9fb5",
+    "runtime-report.json": "65c5396db6ccfb0348d00b15c56baf136c0714f0ee5356e5079cda5b1ab2b27a",
+    "scoped-cleanup-recovery.json": "ee44ba57880b15a307a7c2307f7f7a0553bf3c52fd1c684c184e54b9f9daea5c",
+    "summary.json": "27441a946d7e9f4f14cc885c851a5ac3f22387e430dd0deab18c797a8b4f9f83"
+  },
+  "scope": "First local runtime observations and exact-project recovery; original failure retained; not approval or reusable admission"
+}

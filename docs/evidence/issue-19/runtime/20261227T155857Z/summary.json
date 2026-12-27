@@ -1,0 +1,23 @@
+{
+  "runtimeEvidenceSummaryVersion": 1,
+  "testedRevision": "52deb0915ea5e2728ca610063cda589e6438038f",
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "runnerRuntimeOutcome": "success",
+  "runnerExitCode": 2,
+  "runnerCleanupOutcome": "failed",
+  "runnerCleanupReason": "cleanup_resources_remaining",
+  "loadTargetSeconds": 30,
+  "loadUpCompletionToStopCommandSeconds": 32.142891,
+  "loadDurationMeaning": "30-second monotonic target with identity-observation overhead; wall interval is not asserted as exactly 30 seconds",
+  "recoveryCleanupVerified": true,
+  "finalRemaining": {
+    "containers": 0,
+    "networks": 0,
+    "volumes": 0
+  },
+  "acceptance": "Partial: baseline/load and identity checks passed; runner automatic cleanup not accepted; exact-project recovery completed",
+  "proposedNextFix": "Activate the load profile for Trail Supply finally cleanup; retain legacy behavior and add profile-aware regression tests before rerun",
+  "noReleaseApproval": true,
+  "issueRemainsOpen": true,
+  "prRemainsDraft": true
+}

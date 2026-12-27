@@ -1,0 +1,40 @@
+{
+  "redisRuntimeInspectionVersion": 1,
+  "observedAtUtc": "2026-12-27T16:00:03.093243+00:00",
+  "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80",
+  "scope": "Read-only Docker inspect and stat of this invocation Redis /data; no writes or helper image",
+  "checks": {
+    "uidGidMode": true,
+    "configuredUser": true,
+    "readOnlyRoot": true,
+    "memoryLimit": true,
+    "cpuLimit": true,
+    "dropAllCapabilities": true,
+    "noNewPrivileges": true,
+    "ephemeralDataMount": false,
+    "shutdownSeconds": true
+  },
+  "diagnostics": [],
+  "observed": {
+    "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80",
+    "service": "redis-cart",
+    "user": "1000:1000",
+    "readOnlyRoot": true,
+    "memoryBytes": 268435456,
+    "nanoCpus": 125000000,
+    "capDrop": [
+      "ALL"
+    ],
+    "securityOpt": [
+      "no-new-privileges:true"
+    ],
+    "tmpfs": {
+      "/data": "rw,noexec,nosuid,nodev,uid=1000,gid=1000,mode=0700,size=268435456"
+    },
+    "stopTimeout": 15,
+    "mounts": []
+  },
+  "dataOwnershipMode": "1000:1000:700",
+  "finishedAtUtc": "2026-12-27T16:00:04.017266+00:00",
+  "allObservedChecksPassed": false
+}

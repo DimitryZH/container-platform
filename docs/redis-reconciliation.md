@@ -147,10 +147,12 @@ The new observations are diagnostic follow-up, not candidate inputs or reusable
 runtime admission. Adoption CLI validates and binds one frozen candidate snapshot.
 
 Offline eligibility, current online admission, actual runtime acceptance, owner
-release approval and deployment authorization are separate decisions. This change
-executes no image pull, runtime/load, application build/publication or cloud/SRE
-action. Future runtime needs a fresh bound admission with working local trust, current
-registry checks, Engine/resource/storage/port preflight and separate owner runtime
-authorization. Actual security/tmpfs/image/state and bounded smoke/load acceptance
-remain unobserved. Issue #19 remains open; PR #20 remains Draft. GitOps stays
-Milestone 5; platform v1.0.0 MVP remains after Milestones 5–6, without an interim tag.
+release approval and deployment authorization are separate decisions. The later
+[first local runtime attempt](trail-supply-runtime-attempt.md) passed baseline,
+load, identity and Redis security/tmpfs observations. Its automatic cleanup failed
+with one stopped loadgenerator left; exact-project recovery then verified zero
+resources. Original exit 2 and the cleanup defect remain visible. A reviewed
+cleanup fix, new invocation-bound admission and further authorized runtime
+acceptance are still required; no release or deployment approval follows.
+Issue #19 remains open; PR #20 remains Draft. GitOps stays Milestone 5;
+platform v1.0.0 MVP remains after Milestones 5–6, without an interim tag.

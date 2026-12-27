@@ -139,3 +139,28 @@ reconciled candidate, exactly two Redis failures for the diagnostic candidate an
 twelve legacy failures for Online Shop. All 15 existing focused dependency
 regressions passed. New-head CI is observed separately after push. No runtime
 acceptance or reusable admission is claimed.
+
+## First authorized local runtime attempt
+
+The later [runtime report](../../trail-supply-runtime-attempt.md) is separate from
+the offline/read-only observations above. Tested revision:
+`52deb0915ea5e2728ca610063cda589e6438038f`; exact candidate and fresh admission are
+recorded in the [runtime evidence manifest](runtime/20261227T155857Z/evidence-hashes.json).
+Image pull, baseline without loadgenerator, semantic/currency assertions, actual
+identity and state observations, and the bounded 30-second-target load all passed.
+Direct scoped Redis metadata confirmed contract settings and actual /data tmpfs
+type/size/flags and ownership. No application build/publication was performed.
+
+The automatic finally cleanup left the stopped profiled loadgenerator. The runner
+therefore preserved **exit 2**, `cleanup_resources_remaining`; this is not a fully
+successful invocation. Recovery with the load profile active removed the exact
+remaining project container. Independent final project counts were 0/0/0, and
+the original nine stopped Engine containers remained. Original runtime failure,
+initial observer limitations and separate recovery are all retained.
+
+Evidence checks passed: strict JSON, exact-byte hashes/sanitization, candidate and
+admission binding, baseline/load event ordering and duration interpretation,
+zero-restart/no-OOM identity records, Redis filesystem proof, preserved exit 2,
+final scoped cleanup and documentation links. Implementation, policy, candidates
+and immutable intake inputs are unchanged. A Trail Supply profile-aware cleanup
+fix with regressions and a freshly admitted rerun remains proposed follow-up.

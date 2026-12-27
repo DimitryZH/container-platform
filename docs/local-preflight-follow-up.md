@@ -1,6 +1,7 @@
 # Local CA repair and read-only pre-runtime follow-up
 
-Related to #19 / Draft PR #20. Implementation and candidate were observed at
+Related to #19 / Draft PR #20. This records the earlier read-only phase; the later
+[first authorized runtime attempt](trail-supply-runtime-attempt.md) is separate. Implementation and candidate were observed at
 Container revision `1249bc27970aacd44b8358b423926b13927f7881`. No application,
 image pull, load, cleanup, publication or Docker reconfiguration was executed.
 

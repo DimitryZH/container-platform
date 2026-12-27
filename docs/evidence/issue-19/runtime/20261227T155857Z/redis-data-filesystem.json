@@ -1,0 +1,33 @@
+{
+  "redisDataFilesystemVersion": 1,
+  "startedAtUtc": "2026-12-27T16:00:45.184005+00:00",
+  "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80",
+  "diagnostics": [],
+  "filesystem": {
+    "type": "tmpfs",
+    "blockSizeBytes": 4096,
+    "blocks": 65536,
+    "sizeBytes": 268435456
+  },
+  "dataMount": {
+    "destination": "/data",
+    "filesystem": "tmpfs",
+    "options": [
+      "rw",
+      "nosuid",
+      "nodev",
+      "noexec",
+      "relatime",
+      "size=262144k",
+      "mode=700",
+      "uid=1000",
+      "gid=1000"
+    ]
+  },
+  "checks": {
+    "tmpfs": true,
+    "size256MiB": true,
+    "rwNoexecNosuidNodev": true
+  },
+  "finishedAtUtc": "2026-12-27T16:00:45.872972+00:00"
+}
