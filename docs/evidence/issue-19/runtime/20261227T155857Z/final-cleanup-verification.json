@@ -1,0 +1,15 @@
+{
+  "finalCleanupVerificationVersion": 1,
+  "observedAtUtc": "2026-12-27T16:02:55.272055+00:00",
+  "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80",
+  "remaining": {
+    "containers": 0,
+    "networks": 0,
+    "volumes": 0
+  },
+  "engineContainerCounts": {
+    "containers": 9,
+    "running": 0,
+    "stopped": 9
+  }
+}

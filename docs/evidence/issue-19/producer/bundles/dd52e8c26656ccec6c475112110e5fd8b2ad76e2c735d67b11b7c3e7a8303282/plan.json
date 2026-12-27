@@ -1,0 +1,97 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/currencyservice",
+      "copySources": [
+        "package*.json",
+        "."
+      ],
+      "dockerfile": "src/currencyservice/Dockerfile",
+      "dockerfileSha256": "634cbc0d251bc05035ec1dc69ea27f1d384931b43a88513c1b1f6fc0f7fa083b",
+      "dockerignore": [
+        "client.js",
+        "node_modules/"
+      ],
+      "id": "currencyservice",
+      "inputs": [
+        {
+          "path": "src/currencyservice/.dockerignore",
+          "sha256": "6654811cb951dbab117129d0bc1c5bcdafc8b136140d43a6b10e4f433155dfb1"
+        },
+        {
+          "path": "src/currencyservice/.gitignore",
+          "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97"
+        },
+        {
+          "path": "src/currencyservice/Dockerfile",
+          "sha256": "634cbc0d251bc05035ec1dc69ea27f1d384931b43a88513c1b1f6fc0f7fa083b"
+        },
+        {
+          "path": "src/currencyservice/data/currency_conversion.json",
+          "sha256": "19a38bb8616729b4562c0319a7d2e4f4d99cc2eddf2e56fab7006c6e46f5c23e"
+        },
+        {
+          "path": "src/currencyservice/genproto.sh",
+          "sha256": "c45020a98b9ce5ba32fcb9aa802056ea00bb8f2a28f03a3267b7aaf919369d55"
+        },
+        {
+          "path": "src/currencyservice/grpc.test.js",
+          "sha256": "1469a7622222547d87205a2f63c6d70af19d7d9d985e50937373171ef99b077c"
+        },
+        {
+          "path": "src/currencyservice/money.js",
+          "sha256": "9110e4e4744793bcc77a4cd7b30438f1174e46b902bca57ba7e7db5a18cc3f19"
+        },
+        {
+          "path": "src/currencyservice/money.test.js",
+          "sha256": "ea94f74c93a1e84352de4ef8454934e86596bf41d65954cd5108679c7ca9ebd3"
+        },
+        {
+          "path": "src/currencyservice/package-lock.json",
+          "sha256": "d8b249a845a3670cb3599b2f69b2a1316802de50326110a6c5401054a8465aaf"
+        },
+        {
+          "path": "src/currencyservice/package.json",
+          "sha256": "cb5351a04b62d4181b24c918d2643c52969c1be69c899b009184e289d271513f"
+        },
+        {
+          "path": "src/currencyservice/proto.js",
+          "sha256": "6ff466a0d6cc70da4c5fb615d1c445b1c161f3236177b1317bcf0b0f592ccf12"
+        },
+        {
+          "path": "src/currencyservice/proto/demo.proto",
+          "sha256": "850feb8b21f5e40adc72d86f85f0c978f460e7d6e0735994ea3dff08228ea57a"
+        },
+        {
+          "path": "src/currencyservice/proto/grpc/health/v1/health.proto",
+          "sha256": "e3dcdb0521341163897c6b87b3c92dd559a44a7cb1330f8f3bbcc2b0027fdd67"
+        },
+        {
+          "path": "src/currencyservice/server.js",
+          "sha256": "a7ef25dc33260e7835ea6ccb466c8891ff524112f993a2388e596665cd886e32"
+        },
+        {
+          "path": "src/currencyservice/telemetry.js",
+          "sha256": "e3a4b31e7cea1c666e70dcb78103f043817e981babab0049040f2c537403b010"
+        },
+        {
+          "path": "src/currencyservice/telemetry.test.js",
+          "sha256": "683390df3107ddaffac4a17e99ad11e8d011257629cd75ab45ab34873ff665cc"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/currencyservice",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

@@ -1,0 +1,16 @@
+{
+  "dependencyPreflightVersion": 1,
+  "startedAtUtc": "2026-12-27T14:30:47.854382+00:00",
+  "exitCode": 2,
+  "transport": "python-default-tls-direct-https",
+  "diagnostics": [
+    "dependency_api_tls"
+  ],
+  "finishedAtUtc": "2026-12-27T14:31:01.816926+00:00",
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "dependencyInput": {
+    "path": "docs/evidence/issue-19/reconciliation/reconciliation.json",
+    "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+    "sha256": "1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756"
+  }
+}

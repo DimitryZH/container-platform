@@ -1,0 +1,188 @@
+{
+  "inventoryProfile": "aml-trail-supply-v1",
+  "platform": "linux/amd64",
+  "profile": "aml-trail-supply-compose-v1",
+  "services": {
+    "adservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "9555"
+      },
+      "expose": [
+        "9555"
+      ]
+    },
+    "cartservice": {
+      "environment": {
+        "ASPNETCORE_HTTP_PORTS": "7070",
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "REDIS_ADDR": "redis-cart:6379"
+      },
+      "expose": [
+        "7070"
+      ]
+    },
+    "checkoutservice": {
+      "environment": {
+        "CART_SERVICE_ADDR": "cartservice:7070",
+        "CURRENCY_SERVICE_ADDR": "currencyservice:7000",
+        "DISABLE_PROFILER": "1",
+        "EMAIL_SERVICE_ADDR": "emailservice:8080",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PAYMENT_SERVICE_ADDR": "paymentservice:50051",
+        "PORT": "5050",
+        "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550",
+        "SHIPPING_SERVICE_ADDR": "shippingservice:50051"
+      },
+      "expose": [
+        "5050"
+      ]
+    },
+    "currencyservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "7000"
+      },
+      "expose": [
+        "7000"
+      ]
+    },
+    "emailservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "8080"
+      },
+      "expose": [
+        "8080"
+      ]
+    },
+    "frontend": {
+      "environment": {
+        "AD_SERVICE_ADDR": "adservice:9555",
+        "CART_SERVICE_ADDR": "cartservice:7070",
+        "CHECKOUT_SERVICE_ADDR": "checkoutservice:5050",
+        "CURRENCY_SERVICE_ADDR": "currencyservice:7000",
+        "DISABLE_PROFILER": "1",
+        "ENABLE_ASSISTANT": "false",
+        "ENABLE_PROFILER": "0",
+        "ENV_PLATFORM": "local",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "8080",
+        "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550",
+        "RECOMMENDATION_SERVICE_ADDR": "recommendationservice:8080",
+        "SHIPPING_SERVICE_ADDR": "shippingservice:50051",
+        "SHOPPING_ASSISTANT_SERVICE_ADDR": "127.0.0.1:1"
+      },
+      "expose": [
+        "8080"
+      ]
+    },
+    "loadgenerator": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "FRONTEND_ADDR": "frontend:8080",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "RATE": "1",
+        "USERS": "2"
+      }
+    },
+    "paymentservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "50051"
+      },
+      "expose": [
+        "50051"
+      ]
+    },
+    "productcatalogservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "3550"
+      },
+      "expose": [
+        "3550"
+      ]
+    },
+    "recommendationservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "8080",
+        "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550"
+      },
+      "expose": [
+        "8080"
+      ]
+    },
+    "redis-cart": {
+      "environment": {},
+      "expose": [
+        "6379"
+      ]
+    },
+    "shippingservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "50051"
+      },
+      "expose": [
+        "50051"
+      ]
+    }
+  },
+  "sources": [
+    "https://github.com/DimitryZH/application-modernization-lab/blob/e6a3be1aedebbca3573e7811bda8ceeb7f986c29/workloads/trail-supply/docs/RUNTIME.md",
+    "https://github.com/DimitryZH/application-modernization-lab/blob/e6a3be1aedebbca3573e7811bda8ceeb7f986c29/workloads/trail-supply/docs/TELEMETRY.md"
+  ]
+}

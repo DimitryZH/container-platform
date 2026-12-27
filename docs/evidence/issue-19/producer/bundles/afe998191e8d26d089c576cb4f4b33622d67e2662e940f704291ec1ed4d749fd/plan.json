@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/emailservice",
+      "copySources": [
+        "requirements.txt",
+        "."
+      ],
+      "dockerfile": "src/emailservice/Dockerfile",
+      "dockerfileSha256": "500bf9292c87f8a339d3b67627ffae0f3912ac6591a7df170daa4fda5a595c93",
+      "dockerignore": [],
+      "id": "emailservice",
+      "inputs": [
+        {
+          "path": "src/emailservice/Dockerfile",
+          "sha256": "500bf9292c87f8a339d3b67627ffae0f3912ac6591a7df170daa4fda5a595c93"
+        },
+        {
+          "path": "src/emailservice/demo_pb2.py",
+          "sha256": "a605a10f0749179a35eb4b7ff50d2a27707f39e673e11783a28c40583c9e61f2"
+        },
+        {
+          "path": "src/emailservice/demo_pb2_grpc.py",
+          "sha256": "f9fcb1122a83a765d4b86bd35b63d76f72546aa2b623732d5c73b86ac1103c92"
+        },
+        {
+          "path": "src/emailservice/email_client.py",
+          "sha256": "1fc33df6a833be0383f3ccf05107526f8747926badcbe59888268459dcb0d040"
+        },
+        {
+          "path": "src/emailservice/email_server.py",
+          "sha256": "dc1a3f2c3ca73897101528cc42aa31df8f29d1c1dd7bc1334fb85cf29f2abbe6"
+        },
+        {
+          "path": "src/emailservice/genproto.sh",
+          "sha256": "2881514a231b192de728426444d8f8f4f5a2b7f31f007c0702ae822ac8772f5a"
+        },
+        {
+          "path": "src/emailservice/logger.py",
+          "sha256": "2891cbd4870a686c954e12966b1119fe7504f4763f766288646754007db32323"
+        },
+        {
+          "path": "src/emailservice/requirements.in",
+          "sha256": "b5f0b35bb7b44e48c2174080c5a445a2db66aacbc6c2cff0dd81946aa207e8ae"
+        },
+        {
+          "path": "src/emailservice/requirements.txt",
+          "sha256": "e49638eaf5ef56e06672c5fe4380825a4c2297ba1ca4ea7e828c8d64a85326da"
+        },
+        {
+          "path": "src/emailservice/telemetry.py",
+          "sha256": "3985affd946be131684b52d55aa9fade2b3bc6422f580063614ac0939278541e"
+        },
+        {
+          "path": "src/emailservice/templates/confirmation.html",
+          "sha256": "ba973ba717b45240fa84928edc8e7367297c1122938b61ca2d38937a4d9d6997"
+        },
+        {
+          "path": "src/emailservice/test_telemetry.py",
+          "sha256": "f48556ecd71e374b5fbfb9acdc15e179559dab78789f3c68f9d1cbcca6e0eb08"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/emailservice",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

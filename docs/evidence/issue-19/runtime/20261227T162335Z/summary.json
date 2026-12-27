@@ -1,0 +1,31 @@
+{
+  "cleanupRerunSummaryVersion": 1,
+  "testedRevision": "11ddbafd3a18eeaef22460aa68e37251a6534a30",
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "project": "cp-smoke-0cb93240b70d46f28718d037b40bb536",
+  "runnerRuntimeOutcome": "success",
+  "runnerExitCode": 0,
+  "runnerCleanupOutcome": "success",
+  "loadTargetSeconds": 30,
+  "loadUpCompletionToStopCommandSeconds": 31.274017,
+  "loadUsers": 2,
+  "loadRate": 1,
+  "manualRecoveryPerformed": false,
+  "independentRemaining": {
+    "containers": 0,
+    "networks": 0,
+    "volumes": 0
+  },
+  "postRunEngineContainerCounts": {
+    "containers": 9,
+    "running": 0,
+    "stopped": 9
+  },
+  "postRunEngineObservedAtUtc": "2026-12-27T16:26:01.622443+00:00",
+  "previousFailedAttempt": "docs/evidence/issue-19/runtime/20261227T155857Z/runtime-report.json",
+  "previousFailurePreserved": true,
+  "acceptanceScope": "This invocation baseline/load/identity/state and automatic project-scoped cleanup; not release/deployment approval or future admission",
+  "noApplicationRebuildOrPublication": true,
+  "prRemainsDraft": true,
+  "issueRemainsOpen": true
+}

@@ -1,0 +1,374 @@
+{
+  "services": {
+    "adservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "9555"
+      },
+      "expose": [
+        "9555"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-adservice@sha256:d40f8f1ca5c1ff0ad323b83880ab77547a74ec6d65476f2900067c645fc6b694",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    },
+    "cartservice": {
+      "depends_on": [
+        "redis-cart"
+      ],
+      "environment": {
+        "ASPNETCORE_HTTP_PORTS": "7070",
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "REDIS_ADDR": "redis-cart:6379"
+      },
+      "expose": [
+        "7070"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-cartservice@sha256:8b8fc5def79cdde8e4700effb718fc12ff492b1de6b1889fc3b4f3333def5bc9",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    },
+    "checkoutservice": {
+      "depends_on": [
+        "cartservice",
+        "currencyservice",
+        "emailservice",
+        "paymentservice",
+        "productcatalogservice",
+        "shippingservice"
+      ],
+      "environment": {
+        "CART_SERVICE_ADDR": "cartservice:7070",
+        "CURRENCY_SERVICE_ADDR": "currencyservice:7000",
+        "DISABLE_PROFILER": "1",
+        "EMAIL_SERVICE_ADDR": "emailservice:8080",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PAYMENT_SERVICE_ADDR": "paymentservice:50051",
+        "PORT": "5050",
+        "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550",
+        "SHIPPING_SERVICE_ADDR": "shippingservice:50051"
+      },
+      "expose": [
+        "5050"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-checkoutservice@sha256:13c84726d8b121a348ec0968ccef821609236f90d9b16ccd584a6e41c9cd1bfc",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    },
+    "currencyservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "7000"
+      },
+      "expose": [
+        "7000"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-currencyservice@sha256:9fa27399bd04650c6d191755eb2559689e244e6e6190f838ada176c923a2dca5",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    },
+    "emailservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "8080"
+      },
+      "expose": [
+        "8080"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-emailservice@sha256:74bfc1df44d93814f88092349909488ecdde236c5b12cb05086d807fbd08e58c",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    },
+    "frontend": {
+      "depends_on": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "shippingservice"
+      ],
+      "environment": {
+        "AD_SERVICE_ADDR": "adservice:9555",
+        "CART_SERVICE_ADDR": "cartservice:7070",
+        "CHECKOUT_SERVICE_ADDR": "checkoutservice:5050",
+        "CURRENCY_SERVICE_ADDR": "currencyservice:7000",
+        "DISABLE_PROFILER": "1",
+        "ENABLE_ASSISTANT": "false",
+        "ENABLE_PROFILER": "0",
+        "ENV_PLATFORM": "local",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "8080",
+        "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550",
+        "RECOMMENDATION_SERVICE_ADDR": "recommendationservice:8080",
+        "SHIPPING_SERVICE_ADDR": "shippingservice:50051",
+        "SHOPPING_ASSISTANT_SERVICE_ADDR": "127.0.0.1:1"
+      },
+      "expose": [
+        "8080"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-frontend@sha256:217f9928bc9c0adf00d608c523b3f871b58a6219d69996f92c75690e52af0987",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "ports": [
+        {
+          "host_ip": "127.0.0.1",
+          "protocol": "tcp",
+          "published": "8080",
+          "target": 8080
+        }
+      ],
+      "stop_grace_period": "20s"
+    },
+    "loadgenerator": {
+      "depends_on": [
+        "frontend"
+      ],
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "FRONTEND_ADDR": "frontend:8080",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "RATE": "1",
+        "USERS": "2"
+      },
+      "image": "docker.io/dmitryzhuravlev/trail-supply-loadgenerator@sha256:d3d8c78244240eb9f377ae1624e240e6164b93e1586baf3fc1f765fa51b20972",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "profiles": [
+        "load"
+      ],
+      "stop_grace_period": "20s"
+    },
+    "paymentservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "50051"
+      },
+      "expose": [
+        "50051"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-paymentservice@sha256:7c8b533a5f406a6e2ab3b7d8c3e3ec076d4f2838734621d0d7e1ffc822a58c25",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    },
+    "productcatalogservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "3550"
+      },
+      "expose": [
+        "3550"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-productcatalogservice@sha256:a83115675bfb956c80beb99168ed96534700ea5946e6fc0971ece5abcbc24563",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    },
+    "recommendationservice": {
+      "depends_on": [
+        "productcatalogservice"
+      ],
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "8080",
+        "PRODUCT_CATALOG_SERVICE_ADDR": "productcatalogservice:3550"
+      },
+      "expose": [
+        "8080"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-recommendationservice@sha256:dd19c657a22aaa30e2cb1dbacf7975980520fcc9b168400e7b433d788c71946d",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    },
+    "redis-cart": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "redis-server",
+        "--save",
+        "",
+        "--appendonly",
+        "no"
+      ],
+      "cpus": 0.125,
+      "environment": {},
+      "expose": [
+        "6379"
+      ],
+      "healthcheck": {
+        "interval": "2s",
+        "retries": 15,
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "2s"
+      },
+      "image": "docker.io/dmitryzhuravlev/online-shop-redis-cart@sha256:1cf73a2f04808e55a8bd2f5706c2aa0ebb0f71938f93deb7af79f48311cd5cb9",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "mem_limit": "256m",
+      "platform": "linux/amd64",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "stop_grace_period": "15s",
+      "tmpfs": [
+        "/data:rw,noexec,nosuid,nodev,uid=1000,gid=1000,mode=0700,size=268435456"
+      ],
+      "user": "1000:1000"
+    },
+    "shippingservice": {
+      "environment": {
+        "DISABLE_PROFILER": "1",
+        "ENABLE_PROFILER": "0",
+        "ONLINE_SHOP_ENVIRONMENT": "container-local-smoke",
+        "ONLINE_SHOP_TELEMETRY_ENABLED": "false",
+        "ONLINE_SHOP_VERSION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+        "OTEL_SDK_DISABLED": "true",
+        "PORT": "50051"
+      },
+      "expose": [
+        "50051"
+      ],
+      "image": "docker.io/dmitryzhuravlev/trail-supply-shippingservice@sha256:3ec0245e06af3f527a2568c4a5444c928436dc9a477360f59df51fdd87f53abc",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "platform": "linux/amd64",
+      "stop_grace_period": "20s"
+    }
+  },
+  "x-container-platform": {
+    "inspectionOnly": false,
+    "inventoryRevision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+    "profile": "aml-trail-supply-compose-v1",
+    "releaseId": "trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/paymentservice",
+      "copySources": [
+        "package*.json",
+        "."
+      ],
+      "dockerfile": "src/paymentservice/Dockerfile",
+      "dockerfileSha256": "e6d48c727e15e08068ed133d967c8286d52c2f7cf9031b8871631b20dd7ebcb8",
+      "dockerignore": [
+        "node_modules"
+      ],
+      "id": "paymentservice",
+      "inputs": [
+        {
+          "path": "src/paymentservice/.dockerignore",
+          "sha256": "16d30e4462189fb14dd611bdb708c510630c576a1f35b9383e89a4352da36c97"
+        },
+        {
+          "path": "src/paymentservice/Dockerfile",
+          "sha256": "e6d48c727e15e08068ed133d967c8286d52c2f7cf9031b8871631b20dd7ebcb8"
+        },
+        {
+          "path": "src/paymentservice/charge.js",
+          "sha256": "37dfa40218610d644b3c4cf73ac8fa324140160e370425fd8b51356e27b0b083"
+        },
+        {
+          "path": "src/paymentservice/genproto.sh",
+          "sha256": "71c507f05a51e72bac5aa25515602e39c45cb679d27eef93e68982fbf69c9d7f"
+        },
+        {
+          "path": "src/paymentservice/index.js",
+          "sha256": "7087f86162e7272a20a895f947b4e69e9d6257fbe4f3f0ab30f6099d11a0732f"
+        },
+        {
+          "path": "src/paymentservice/logger.js",
+          "sha256": "51d5d167467fe1878088b91b417d16cfef30c964fd4e5c173450062eda2384fc"
+        },
+        {
+          "path": "src/paymentservice/package-lock.json",
+          "sha256": "a4575072071990a6f9629148bd853a22d0bf60511c385014b3d5ba80cc226ec2"
+        },
+        {
+          "path": "src/paymentservice/package.json",
+          "sha256": "62d4e333fe3c41949e3bdfc163fe7776341b27c9322f730510c23dfcee492289"
+        },
+        {
+          "path": "src/paymentservice/proto/demo.proto",
+          "sha256": "850feb8b21f5e40adc72d86f85f0c978f460e7d6e0735994ea3dff08228ea57a"
+        },
+        {
+          "path": "src/paymentservice/proto/grpc/health/v1/health.proto",
+          "sha256": "e3dcdb0521341163897c6b87b3c92dd559a44a7cb1330f8f3bbcc2b0027fdd67"
+        },
+        {
+          "path": "src/paymentservice/server.js",
+          "sha256": "3beae3b6cad81e358c7867587ea6a9ca3d446a03ac4ea5ad4bcae069d5426fc9"
+        },
+        {
+          "path": "src/paymentservice/telemetry.js",
+          "sha256": "710abcefd6704c4f10bd6cf48f79c251dc32aa2e9a11e3062b355c4c71c81523"
+        },
+        {
+          "path": "src/paymentservice/telemetry.test.js",
+          "sha256": "683390df3107ddaffac4a17e99ad11e8d011257629cd75ab45ab34873ff665cc"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/paymentservice",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

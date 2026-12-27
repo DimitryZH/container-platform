@@ -1,16 +1,22 @@
 # Container Platform
 
-Container Platform defines the contract for an **Online Shop** release composed of independently built container images. Offline release validation and opt-in Docker Hub metadata verification are implemented.
+Current workload: Trail Supply. See [pinned intake, Redis reconciliation and local integration evidence](docs/trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
+
+Container Platform defines release contracts for workloads composed of independently built container images. **Trail Supply** is the current workload. Offline release validation and opt-in Docker Hub metadata verification are implemented.
 
 The project does not build application code or operate a Kubernetes cluster. Its target workflow turns images published to Docker Hub into a versioned release bundle pinned by digests for review, validation and promotion to the SRE Platform.
 
-> **Status:** Release contract v1, baseline/inventory records, offline/registry checks, PR checks and Compose rendering/runtime smoke are implemented. One hosted baseline smoke run passed; legacy eligibility remains negative. The active main-protection ruleset and owner-confirmed Required check labels are recorded; pending-check blocking remains unverified. SRE handoff remains planned.
+> **Status:** V1 remains supported for historical Online Shop. V2 provides pinned Trail Supply intake, inventory/profile support and scoped Redis reconciliation. The reconciled candidate passes offline rules; original AML pending and historical negative candidates remain unchanged.
+>
+> The [fresh-admission local rerun](docs/trail-supply-cleanup-rerun.md) passed baseline, bounded load, actual identities and automatic cleanup with independent 0/0/0 and no manual recovery. The first failed cleanup is preserved separately. The exact [generated Compose artifact](docs/evidence/issue-19/runtime/20261227T162335Z/configuration/compose.json) is archived with its hash and binding.
+>
+> Local integration success does not grant release/deployment approval or close issue #19 or Milestone 4. Owner review and manual issue closure remain separate workflow steps; SRE handoff remains planned. One historical hosted Online Shop smoke passed while legacy eligibility stayed negative. The recorded main-protection requirements remain separate; pending-check blocking is still unverified.
 
 ## Why this platform exists
 
-The Online Shop consists of multiple independently built services. A successful build of each image does not by itself prove that the images form one compatible application release.
+A microservice workload consists of multiple independently built services. A successful build of each image does not by itself prove that the images form one compatible application release.
 
-The target platform will provide the release boundary below; architecture, the v1 schema, a synthetic example and a discovered baseline candidate are available:
+The target platform will provide the release boundary below; architecture, versioned schemas, pinned producer intake and historical baseline fixtures are available:
 
 - defines which images and immutable digests make up a release;
 - validates that the release is complete and follows container-release rules;
@@ -23,7 +29,7 @@ The target platform will provide the release boundary below; architecture, the v
 flowchart LR
     AML["Application Modernization Lab\nsource code and Dockerfiles"]
     CI["CI Build Platform\nbuild, test, scan, publish"]
-    DH["Docker Hub\nindividual online-shop images"]
+    DH["Docker Hub\nindividual workload images"]
     CP["Container Platform\nrelease contract and validation"]
     SRE["SRE Platform\nGitOps, Argo CD, GKE"]
 
@@ -36,8 +42,8 @@ flowchart LR
 
 The two paths into the SRE Platform have different roles:
 
-- Docker Hub is the data path: Kubernetes nodes pull the approved images from `dmitryzhuravlev/online-shop-*`.
-- Container Platform is the release-control path: it identifies the exact image digests that are approved together as one Online Shop release.
+- Docker Hub is the data path: Kubernetes nodes pull the exact approved repository/digest set selected by a reviewed workload inventory.
+- Container Platform is the release-control path: it identifies the exact image digests that are approved together as one workload release.
 
 The diagram describes target relationships. Offline, opt-in Docker Hub metadata, PR checks and Compose rendering are implemented; the active main-protection ruleset requires the three PR checks. Runtime evidence is reported separately; SRE handoff remains planned.
 
@@ -45,14 +51,14 @@ The diagram describes target relationships. Offline, opt-in Docker Hub metadata,
 
 | Component | Owns | Does not own |
 |---|---|---|
-| Application Modernization Lab | Online Shop source code, Dockerfiles, instrumentation | image distribution or runtime deployment |
+| Application Modernization Lab | Workload source code, Dockerfiles, instrumentation | image distribution or runtime deployment |
 | CI Build Platform | per-service build, tests, scans, source/build metadata, Docker Hub publication | release approval or Kubernetes deployment |
 | Container Platform | release manifest, release-policy validation, published-image integration checks | application source, image builds, a long-lived environment, or Kubernetes deployment |
 | SRE Platform | environment-specific GitOps configuration, rollout, rollback, observability, and runtime operation | rebuilding or retagging the approved release |
 
 ## Planned release lifecycle
 
-1. CI Build Platform builds and publishes individual Online Shop images to Docker Hub.
+1. CI Build Platform builds and publishes individual workload images to Docker Hub.
 2. A full release manifest records immutable digests and per-component source/build references under the contract, with explicit legacy gaps and separate third-party dependency rules.
 3. Container Platform validates the manifest and the published image references through pull-request checks.
 4. A release PR may represent approval only after authorized review and all documented mandatory checks pass; merge alone is not validation. Checks and main protection are configured; release authorization remains a separate decision.
@@ -65,7 +71,7 @@ Container Platform does not sit in the network path between GKE and Docker Hub. 
 
 The first MVP will provide:
 
-- a machine-readable Online Shop release manifest;
+- a machine-readable, workload-specific release manifest;
 - immutable Docker Hub digest references for all required services;
 - deterministic release-policy checks;
 - Docker Hub availability verification;
@@ -82,13 +88,15 @@ The MVP intentionally excludes a new registry, a Kubernetes cluster, a long-live
 - [SRE Platform](https://github.com/DimitryZH/sre-platform)
 - [Docker Hub profile](https://hub.docker.com/u/dmitryzhuravlev)
 
-See the [roadmap](docs/roadmap.md) for the planned implementation sequence.
+See the [roadmap](docs/roadmap.md) for the planned implementation sequence. Issue #19 is Milestone 4 work; GitOps handoff remains Milestone 5. The first planned platform release is **v1.0.0 — MVP** after Milestones 5–6 criteria, independently of application versioning. No intermediate platform release is created for this integration.
 
 ## Release Contract artifacts
 
 - [Architecture](docs/architecture.md)
 - [Canonical release contract](docs/release-contract.md)
-- [Version 1 JSON Schema](schemas/release-v1.schema.json)
+- [Version 1 JSON Schema — historical Online Shop](schemas/release-v1.schema.json)
+- [Version 2 JSON Schema — Trail Supply](schemas/release-v2.schema.json)
+- [Pinned Trail Supply intake and current limitations](docs/trail-supply-intake.md)
 - [Non-deployable synthetic example](examples/release-v1.example.json)
 
 The existing Dockerfiles and build/push scripts are empty; root Compose contains legacy local-build placeholders. Use the [generated Compose workflow](docs/compose-rendering.md) for the supported profile. The scaffold is not a working release pipeline.

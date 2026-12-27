@@ -1,0 +1,150 @@
+{
+  "application": "trail-supply",
+  "components": [
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-adservice"
+      ],
+      "class": "first-party",
+      "id": "adservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-cartservice"
+      ],
+      "class": "first-party",
+      "id": "cartservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-checkoutservice"
+      ],
+      "class": "first-party",
+      "id": "checkoutservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-currencyservice"
+      ],
+      "class": "first-party",
+      "id": "currencyservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-emailservice"
+      ],
+      "class": "first-party",
+      "id": "emailservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-frontend"
+      ],
+      "class": "first-party",
+      "id": "frontend",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-loadgenerator"
+      ],
+      "class": "first-party",
+      "id": "loadgenerator",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-paymentservice"
+      ],
+      "class": "first-party",
+      "id": "paymentservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-productcatalogservice"
+      ],
+      "class": "first-party",
+      "id": "productcatalogservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-recommendationservice"
+      ],
+      "class": "first-party",
+      "id": "recommendationservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/trail-supply-shippingservice"
+      ],
+      "class": "first-party",
+      "id": "shippingservice",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    },
+    {
+      "allowedRepositories": [
+        "docker.io/dmitryzhuravlev/online-shop-redis-cart"
+      ],
+      "class": "third-party",
+      "id": "redis-cart",
+      "required": true,
+      "targetPlatforms": [
+        "linux/amd64"
+      ]
+    }
+  ],
+  "intake": {
+    "handoffRevision": "b9f7f5ca943de284cc751441586aa8fb3a47fc99",
+    "indexPath": "docs/evidence/issue-3/partial-frontend-adservice/publication-index.json",
+    "indexSha256": "6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d",
+    "producerRevision": "b6ea0d2f85d5bdf6b57144f3185e53038ce53456",
+    "publicationSetId": "trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2",
+    "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+  },
+  "inventoryVersion": 2,
+  "profile": "aml-trail-supply-v1",
+  "targetPlatforms": [
+    "linux/amd64"
+  ]
+}

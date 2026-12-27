@@ -1,0 +1,11 @@
+{
+  "evidenceHashVersion": 1,
+  "algorithm": "sha256",
+  "files": {
+    "ca-maintenance.json": "0d4d592adf508e95dc171a56c85c25db921a513ce5165726e6ea87d65042087a",
+    "docker-preflight.json": "c901dcf11c7e93eaeedd4d97d38f9574ba2c49988782a0bcf234fb5585f015b7",
+    "github-owner-observation.json": "90522752ee906a522961d37302cd1893b2bc91e8a0b2c4b2a439333a626c6474",
+    "tls-github-redis-preflight.json": "9a9ae56280a4f11c06d825a11c8d4f36e5b9f36cc5a070f3217e34e25084490f"
+  },
+  "scope": "Sanitized consumer follow-up observations; not immutable candidate inputs or a reusable admission"
+}

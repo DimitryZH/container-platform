@@ -1,11 +1,13 @@
 """Offline, digest-pinned Compose rendering; never executes Docker."""
 
 import json
+import copy
 import os
 from importlib.resources import files
 from pathlib import Path
 import tempfile
 
+from . import trail
 from .cli import Parser
 from .validation import Failure, resolve_inventory, strict_json, validate
 
@@ -15,12 +17,12 @@ IDS = frozenset("frontend cartservice checkoutservice paymentservice adservice c
 
 
 def load_profile(name):
-    if name != PROFILE:
+    if name not in (PROFILE, trail.PROFILE):
         raise Failure("profile_unsupported", "Select the supported explicit Compose profile.")
-    profile = strict_json(files("container_platform.profiles").joinpath(PROFILE + ".json").read_bytes())
+    profile = strict_json(files("container_platform.profiles").joinpath(name + ".json").read_bytes())
     services = profile.get("services", {})
-    if (profile.get("profile") != PROFILE or profile.get("platform") != "linux/amd64"
-            or profile.get("inventoryProfile") != "sre-dev-online-shop-v1" or set(services) != IDS):
+    if (profile.get("profile") != name or profile.get("platform") != "linux/amd64"
+            or profile.get("inventoryProfile") != ("aml-trail-supply-v1" if name == trail.PROFILE else "sre-dev-online-shop-v1") or set(services) != IDS):
         raise Failure("profile_mapping_invalid", "Packaged profile mapping is invalid.")
     for service in services.values():
         if not isinstance(service, dict) or set(service) - {"environment", "expose"}:
@@ -46,6 +48,11 @@ def load_profile(name):
 
 
 def model(candidate, inventory, profile, inspection):
+    is_trail = profile["profile"] == trail.PROFILE
+    if is_trail and (inspection or candidate["schemaVersion"] != 2 or candidate["application"]["name"] != "trail-supply"):
+        raise Failure("profile_candidate_mismatch", "Trail Supply requires ordinary v2 eligibility; inspection is unsupported.")
+    if not is_trail and candidate["schemaVersion"] != 1:
+        raise Failure("profile_candidate_mismatch", "Historical profile requires v1.")
     components = {c["id"]: c for c in candidate["components"]}
     if (set(components) != IDS or {c["id"] for c in inventory["components"]} != IDS
             or inventory["profile"] != profile["inventoryProfile"]
@@ -65,6 +72,13 @@ def model(candidate, inventory, profile, inspection):
             service["ports"] = [{"target": 8080, "published": "8080", "host_ip": "127.0.0.1", "protocol": "tcp"}]
         if identity == "redis-cart":
             service["tmpfs"] = ["/data"]
+        if is_trail:
+            service["stop_grace_period"] = "20s"
+            service["logging"] = {"driver": "json-file", "options": {"max-size": "5m", "max-file": "2"}}
+            if identity == "redis-cart":
+                service.update(copy.deepcopy(trail.REDIS_SETTINGS))
+            if identity == "loadgenerator":
+                service["profiles"] = ["load"]
         services[identity] = service
     return {"services": services, "x-container-platform": {
         "releaseId": candidate["releaseId"], "profile": profile["profile"],
@@ -98,6 +112,8 @@ def render(candidate_path, repository, profile_name, output, *, inspection_only=
               "scope": "Offline configuration artifact only; no registry/runtime verification, approval or deployment authorization."}
     try:
         profile = load_profile(profile_name)
+        if profile_name == trail.PROFILE and inspection_only:
+            raise Failure("inspection_profile_unsupported", "Trail Supply has no diagnostic execution exception.")
         # Validate and render the same snapshot even if the caller edits the original file.
         data = Path(candidate_path).read_bytes()
         with tempfile.TemporaryDirectory(prefix="compose-input-") as temporary:
@@ -110,7 +126,7 @@ def render(candidate_path, repository, profile_name, output, *, inspection_only=
                        and checks[-1]["id"] == "candidate.traceability"
                        and checks[-1]["status"] == "fail" and bool(checks[-1]["diagnostics"])
                        and all(d["code"] == "legacy_ineligible" for d in checks[-1]["diagnostics"]))
-        if validation["exitCode"] != 0 and not (inspection_only and legacy_only):
+        if validation["exitCode"] != 0 and not (inspection_only and profile_name == PROFILE and legacy_only):
             report["exitCode"] = validation["exitCode"]
             report["diagnostics"].append("release_validation_failed")
             return report
@@ -119,9 +135,16 @@ def render(candidate_path, repository, profile_name, output, *, inspection_only=
         document = model(candidate, inventory, profile, inspection_only)
         destination = Path(output).absolute()
         protected = [Path(candidate_path), Path(repository) / candidate["inventory"]["path"],
-                     Path(str(files("container_platform.schemas").joinpath("release-v1.schema.json"))),
-                     Path(str(files("container_platform.profiles").joinpath(PROFILE + ".json")))]
-        if destination.is_symlink() or any(destination.resolve() == p.resolve() or (destination.exists() and p.exists() and destination.samefile(p)) for p in protected):
+                     Path(str(files("container_platform.schemas").joinpath("release-v" + str(candidate["schemaVersion"]) + ".schema.json"))),
+                     Path(str(files("container_platform.profiles").joinpath(profile_name + ".json")))]
+        protected.extend(Path(str(files("container_platform.schemas").joinpath(f"release-v{version}.schema.json"))) for version in (1, 2))
+        protected.append(Path(str(files("container_platform.schemas").joinpath("redis-reconciliation-v1.schema.json"))))
+        protected.extend(Path(str(files("container_platform.profiles").joinpath(name + ".json"))) for name in (PROFILE, trail.PROFILE))
+        evidence_roots = [Path(repository) / "docs/evidence/issue-19" / kind for kind in ("producer", "aml", "consumer", "reconciliation")]
+        protected.extend(p for root in evidence_roots for p in root.rglob("*") if p.is_file())
+        protected.append(Path(repository) / "docs/redis-reconciliation-proposal.md")
+        if (destination.is_symlink() or any(destination.resolve().is_relative_to(p.resolve()) for p in evidence_roots)
+                or any(destination.resolve() == p.resolve() or (destination.exists() and p.exists() and destination.samefile(p)) for p in protected)):
             raise Failure("output_is_input", "Output must not replace an input or packaged resource.")
         write_output(destination, (json.dumps(document, indent=2, sort_keys=True, ensure_ascii=True) + "\n").encode(), overwrite)
         report.update(result="render_succeeded", exitCode=0)

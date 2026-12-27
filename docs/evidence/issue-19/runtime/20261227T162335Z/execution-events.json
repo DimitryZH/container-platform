@@ -1,0 +1,135 @@
+{
+  "executionEventsVersion": 1,
+  "events": [
+    {
+      "atUtc": "2026-12-27T16:23:35.613638+00:00",
+      "event": "runtime_invocation_started",
+      "testedRevision": "11ddbafd3a18eeaef22460aa68e37251a6534a30"
+    },
+    {
+      "atUtc": "2026-12-27T16:24:02.231634+00:00",
+      "event": "fresh_admission_completed_recovery_saved",
+      "project": "cp-smoke-0cb93240b70d46f28718d037b40bb536"
+    },
+    {
+      "atUtc": "2026-12-27T16:24:02.232114+00:00",
+      "event": "compose_started",
+      "operation": "pull",
+      "profile": null,
+      "services": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "frontend",
+        "loadgenerator",
+        "paymentservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "redis-cart",
+        "shippingservice"
+      ]
+    },
+    {
+      "atUtc": "2026-12-27T16:24:03.402240+00:00",
+      "event": "compose_finished",
+      "operation": "pull",
+      "profile": null,
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T16:24:03.402959+00:00",
+      "event": "compose_started",
+      "operation": "up",
+      "profile": null,
+      "services": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "frontend",
+        "paymentservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "redis-cart",
+        "shippingservice"
+      ]
+    },
+    {
+      "atUtc": "2026-12-27T16:24:08.456359+00:00",
+      "event": "compose_finished",
+      "operation": "up",
+      "profile": null,
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T16:24:31.596526+00:00",
+      "event": "compose_started",
+      "operation": "up",
+      "profile": null,
+      "services": [
+        "loadgenerator"
+      ]
+    },
+    {
+      "atUtc": "2026-12-27T16:24:32.771633+00:00",
+      "event": "compose_finished",
+      "operation": "up",
+      "profile": null,
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T16:25:04.045650+00:00",
+      "event": "compose_started",
+      "operation": "stop",
+      "profile": null,
+      "services": [
+        "loadgenerator"
+      ]
+    },
+    {
+      "atUtc": "2026-12-27T16:25:04.911657+00:00",
+      "event": "compose_finished",
+      "operation": "stop",
+      "profile": null,
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T16:25:19.525902+00:00",
+      "event": "compose_started",
+      "operation": "down",
+      "profile": "load",
+      "services": []
+    },
+    {
+      "atUtc": "2026-12-27T16:25:23.418000+00:00",
+      "event": "compose_finished",
+      "operation": "down",
+      "profile": "load",
+      "exitCode": 0
+    },
+    {
+      "atUtc": "2026-12-27T16:25:24.171879+00:00",
+      "event": "runtime_invocation_finished",
+      "runtimeOutcome": "success",
+      "exitCode": 0,
+      "cleanup": {
+        "outcome": "success"
+      },
+      "verification": {
+        "cleanupVerificationVersion": 1,
+        "project": "cp-smoke-0cb93240b70d46f28718d037b40bb536",
+        "startedAtUtc": "2026-12-27T16:25:23.817839+00:00",
+        "recoveryPerformed": false,
+        "remaining": {
+          "containers": 0,
+          "networks": 0,
+          "volumes": 0
+        },
+        "finishedAtUtc": "2026-12-27T16:25:24.170813+00:00"
+      }
+    }
+  ]
+}

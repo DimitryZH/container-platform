@@ -48,4 +48,6 @@ jobs:
       - name: Install validator
         run: python -m pip install .
       - name: Discover releases and validate additions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m container_platform.ci --repository . --github-event

@@ -1,5 +1,7 @@
 # Opt-in Online Shop runtime smoke
 
+Current workload: Trail Supply. See [pinned intake, schema v2, Redis eligibility and offline integration status](trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
+
 `container-smoke` / `python -m container_platform.smoke` runs one temporary Compose project. This is integration evidence for a selected image set, not a long-lived environment or SRE deployment. The existing validator and renderer never start Docker.
 
 ## Prerequisites and execution

@@ -1,0 +1,14 @@
+{
+  "runtimeBindingVersion": 1,
+  "testedRevision": "52deb0915ea5e2728ca610063cda589e6438038f",
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "profile": "aml-trail-supply-compose-v1",
+  "sourceFilesMatchTestedCommit": true,
+  "userAuthorized": [
+    "image pull",
+    "local baseline without loadgenerator",
+    "30-second bounded load",
+    "project-scoped cleanup"
+  ],
+  "startedAtUtc": "2026-12-27T15:57:51.545921+00:00"
+}

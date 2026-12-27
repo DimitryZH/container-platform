@@ -1,0 +1,26 @@
+{
+  "scopedCleanupRecoveryVersion": 1,
+  "startedAtUtc": "2026-12-27T16:01:38.864744+00:00",
+  "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80",
+  "originalRunnerOutcomePreserved": true,
+  "before": [
+    {
+      "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80",
+      "service": "loadgenerator",
+      "state": "exited",
+      "exitCode": 0
+    }
+  ],
+  "recoveryCommand": {
+    "profile": "load",
+    "operation": "down --volumes --remove-orphans --timeout 20",
+    "exitCode": 0
+  },
+  "remaining": {
+    "containers": 0,
+    "networks": 0,
+    "volumes": 0
+  },
+  "cleanupVerified": true,
+  "finishedAtUtc": "2026-12-27T16:01:39.576007+00:00"
+}

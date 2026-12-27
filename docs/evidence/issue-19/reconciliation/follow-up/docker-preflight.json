@@ -1,0 +1,148 @@
+{
+  "dockerPreflightVersion": 1,
+  "startedAtUtc": "2026-12-27T15:37:33.644949+00:00",
+  "scope": "Read-only local pre-runtime observations; no runtime admission or resource reservation",
+  "commands": [
+    {
+      "tool": "docker",
+      "operation": [
+        "context",
+        "show"
+      ],
+      "exitCode": 0
+    },
+    {
+      "tool": "docker",
+      "operation": [
+        "context",
+        "inspect"
+      ],
+      "exitCode": 0
+    },
+    {
+      "tool": "docker",
+      "operation": [
+        "info",
+        "--format"
+      ],
+      "exitCode": 0
+    },
+    {
+      "tool": "docker",
+      "operation": [
+        "compose",
+        "version"
+      ],
+      "exitCode": 0
+    },
+    {
+      "tool": "docker",
+      "operation": [
+        "ps",
+        "-a"
+      ],
+      "exitCode": 0
+    },
+    {
+      "tool": "docker",
+      "operation": [
+        "network",
+        "ls"
+      ],
+      "exitCode": 0
+    },
+    {
+      "tool": "docker",
+      "operation": [
+        "volume",
+        "ls"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "docker_disk_usage_query_timeout",
+      "operation": "docker system df",
+      "timeoutSeconds": 15,
+      "effect": "Disk usage/reclaimable summary unavailable; no retry or cleanup performed"
+    }
+  ],
+  "runtimeExecuted": false,
+  "imagePullExecuted": false,
+  "engineReconfigured": false,
+  "context": {
+    "name": "desktop-linux",
+    "transport": "npipe",
+    "nativeLocal": true,
+    "dockerHostOverridePresent": false,
+    "dockerContextOverridePresent": true
+  },
+  "engine": {
+    "ServerVersion": "28.5.1",
+    "OSType": "linux",
+    "Architecture": "x86_64",
+    "NCPU": 12,
+    "MemTotal": 12244434944,
+    "Driver": "overlay2",
+    "Containers": 9,
+    "ContainersRunning": 0,
+    "ContainersPaused": 0,
+    "ContainersStopped": 9,
+    "linuxAmd64": true,
+    "identitySha256": "d1d70a11e177b9d51e9b404bb08b2a6cc1b9a059626e5a8ad28e79fc6fe95b31"
+  },
+  "composeVersion": "2.40.3-desktop.1",
+  "existingResources": {
+    "containers": 9,
+    "runningContainers": 0,
+    "cpSmokeContainers": 0,
+    "dockerBindingsMentioning8080": 0,
+    "cpSmokeNetworks": 0,
+    "cpSmokeVolumes": 0
+  },
+  "frontendPort": {
+    "address": "127.0.0.1",
+    "port": 8080,
+    "exclusiveBindAvailable": true,
+    "reservationRetained": false
+  },
+  "finishedAtUtc": "2026-12-27T15:37:52.742734+00:00",
+  "elapsedSeconds": 19.098,
+  "limitations": [
+    "Point-in-time read-only observations; repeat in actual runtime admission",
+    "No application started; no pull/up/run/down/cleanup/prune or Docker reconfiguration",
+    "CPU/RAM allocation and usage are observations, not workload capacity acceptance",
+    "Initial Docker query interval and later filesystem/host-storage observations have separate timestamps; they are not one atomic admission"
+  ],
+  "engineFilesystem": {
+    "observedAtUtc": "2026-12-27T15:38:59.267933+00:00",
+    "blockSizeBytes": 4096,
+    "totalBytes": 1081101176832,
+    "availableBytes": 959637835776,
+    "basis": "read-only statfs of running dockerd process root /var/lib/docker via procfs; no process entered or container executed",
+    "runningDockerdMatches": 1,
+    "limitation": "Available filesystem blocks are not a reservation or proof of dynamic VHD host capacity",
+    "configuredDockerRootDir": "/var/lib/docker",
+    "engineIdentityRecheckedAtUtc": "2026-12-27T15:42:29.134825+00:00",
+    "kernelIndicatesWsl2": true
+  },
+  "workspaceHostDrive": {
+    "totalBytes": 493984051200,
+    "freeBytes": 58041028608,
+    "basis": "Read-only Get-PSDrive observation after Engine preflight",
+    "limitation": "Workspace drive free space does not establish the Docker VHD backing location or reservation"
+  },
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "assessment": "Engine/context/platform and exclusive frontend bind checks observed; filesystem capacity measured separately; disk-usage summary timed out; runtime admission/acceptance not performed",
+  "backingHostDriveObservation": {
+    "observedAtUtc": "2026-12-27T15:40:58.7623253Z",
+    "basis": "Existing docker_data.vhdx in standard local Docker WSL folder; legacy DataFolder setting points to absent directory",
+    "observedDataVhdDrive": "C:\\",
+    "existingDataVhdFiles": 1,
+    "driveFreeBytes": 58206203904,
+    "driveUsedBytes": 435777945600,
+    "limitation": "Existing local data VHD location; mounted-VHD attachment not independently established and free space is not reserved"
+  },
+  "reportAssembledAtUtc": "2026-12-27T15:42:29.134856+00:00"
+}

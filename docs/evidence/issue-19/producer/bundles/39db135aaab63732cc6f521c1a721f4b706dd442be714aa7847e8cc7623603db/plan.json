@@ -1,0 +1,92 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/adservice",
+      "copySources": [
+        "build.gradle",
+        "gradlew",
+        "gradle",
+        "."
+      ],
+      "dockerfile": "src/adservice/Dockerfile",
+      "dockerfileSha256": "915f3ba180dfc254468f16d187677520302b2b106df9a3b06ee20b9453ea3ebb",
+      "dockerignore": [],
+      "id": "adservice",
+      "inputs": [
+        {
+          "path": "src/adservice/Dockerfile",
+          "sha256": "915f3ba180dfc254468f16d187677520302b2b106df9a3b06ee20b9453ea3ebb"
+        },
+        {
+          "path": "src/adservice/README.md",
+          "sha256": "dc6c9b0743054bc2492b952a2abafc70e812333811594e6f3435d89fc92321f8"
+        },
+        {
+          "path": "src/adservice/build.gradle",
+          "sha256": "7b4391e4d54650318cbe75d666cf42bacc1dcce90f8ff505f2f11f635883db5d"
+        },
+        {
+          "path": "src/adservice/genproto.sh",
+          "sha256": "c59b090f3cd5425b56bbc26e2e73604c63464f4e2750218ed1da5b2837d5ba83"
+        },
+        {
+          "path": "src/adservice/gradle/wrapper/gradle-wrapper.jar",
+          "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
+        },
+        {
+          "path": "src/adservice/gradle/wrapper/gradle-wrapper.properties",
+          "sha256": "7e0821d895908883350587c74476b717016ab416320c44dc82a10def916c6fb5"
+        },
+        {
+          "path": "src/adservice/gradlew",
+          "sha256": "b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409"
+        },
+        {
+          "path": "src/adservice/gradlew.bat",
+          "sha256": "94102713eb8fb22d032397924c0f38ab2da783ba60d07054339f1190a0c4e2cd"
+        },
+        {
+          "path": "src/adservice/settings.gradle",
+          "sha256": "a3ae96ed68d7cc84389e8264e9e13e08c8dff4a7f5747449c1e126c1608b898e"
+        },
+        {
+          "path": "src/adservice/src/main/java/hipstershop/AdService.java",
+          "sha256": "e1e4f03a859cbb3d5d9263fa439db6bfe077cb50b4eaa83921184217f39090f5"
+        },
+        {
+          "path": "src/adservice/src/main/java/hipstershop/AdServiceClient.java",
+          "sha256": "72173ca754b320c9b52ce32c735794748a0ed0c74990fc3d367f7d3081e596e3"
+        },
+        {
+          "path": "src/adservice/src/main/java/hipstershop/Telemetry.java",
+          "sha256": "97ddb4f9bbf6c5e196d80dcebb899ab0aec4216c49e39a733c424b78fb5e4a28"
+        },
+        {
+          "path": "src/adservice/src/main/proto/demo.proto",
+          "sha256": "850feb8b21f5e40adc72d86f85f0c978f460e7d6e0735994ea3dff08228ea57a"
+        },
+        {
+          "path": "src/adservice/src/main/resources/log4j2.xml",
+          "sha256": "c7db1c4965adf5fe3e95fb0488cd7e6fdca93e88fca9d3acc85cd0def1757403"
+        },
+        {
+          "path": "src/adservice/src/test/java/hipstershop/TelemetryTest.java",
+          "sha256": "d5117da72efa0569b347ce3d12510bdf69601561abe2b23f33f154fbad264767"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/adservice",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

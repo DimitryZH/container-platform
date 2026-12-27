@@ -1,0 +1,89 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/cartservice/src",
+      "copySources": [
+        "cartservice.csproj",
+        "."
+      ],
+      "dockerfile": "src/cartservice/src/Dockerfile",
+      "dockerfileSha256": "7ef62fec5bce43ad1400f93845ce46f0aaa332accc3c8fb42c163b3201841331",
+      "dockerignore": [
+        "**/*.sh",
+        "**/*.bat",
+        "**/bin/",
+        "**/obj/",
+        "**/out/",
+        "Dockerfile*"
+      ],
+      "id": "cartservice",
+      "inputs": [
+        {
+          "path": "src/cartservice/src/.dockerignore",
+          "sha256": "6fbd265c6e0bbc1649dd1b16589c5b7a95b832043eaefe6db5f0e3520aebf05e"
+        },
+        {
+          "path": "src/cartservice/src/Program.cs",
+          "sha256": "07339bf25a2fbfe7cd85e612aada87d6f67a0ec5bb51046df1364bf2b8dc921f"
+        },
+        {
+          "path": "src/cartservice/src/Startup.cs",
+          "sha256": "8dafd7042400b2a33c9771dd17345234afc23b48d8d3ae170eef8fda1d8e7b58"
+        },
+        {
+          "path": "src/cartservice/src/Telemetry.cs",
+          "sha256": "d97cb24bfad02dd372ae194804f12bd9373d94ad2b1ca536f2afee5fe0198da1"
+        },
+        {
+          "path": "src/cartservice/src/appsettings.json",
+          "sha256": "29a497efc52b5c669e04588bb717f0fdf422bf59e7ce34a0a9dbd787075b2ed0"
+        },
+        {
+          "path": "src/cartservice/src/cartservice.csproj",
+          "sha256": "76590b5b3b3cdaa03e3ea1d448e2c0f027954b408a390b486f73f0a13523b0b9"
+        },
+        {
+          "path": "src/cartservice/src/cartstore/AlloyDBCartStore.cs",
+          "sha256": "926aeae1bdb0713a713d82b38a0faaa71f6e58f53685a6ccf9439d8eb90f2e55"
+        },
+        {
+          "path": "src/cartservice/src/cartstore/ICartStore.cs",
+          "sha256": "a40beae831f84fc6d5426048f8bbe27805c661bb7ffdcf4249ddabc7c08f1d51"
+        },
+        {
+          "path": "src/cartservice/src/cartstore/RedisCartStore.cs",
+          "sha256": "c59d8f401250d892663f26d5670d9b51fb5e4c6703f02c07bb94e3b50ebc0b1e"
+        },
+        {
+          "path": "src/cartservice/src/cartstore/SpannerCartStore.cs",
+          "sha256": "a1b074c8de30da8b129b97e7265ba09565d3b781ad184d39976f3e7266791eba"
+        },
+        {
+          "path": "src/cartservice/src/protos/Cart.proto",
+          "sha256": "4063800d81cf560f9756cc16b66ec38b6b5f6f5898061ac34d714f573f7b9a42"
+        },
+        {
+          "path": "src/cartservice/src/services/CartService.cs",
+          "sha256": "6a65fa637f6c73f3e2224a3619f1853fa7fe4f7e30c9ba0425305090d9bc49bf"
+        },
+        {
+          "path": "src/cartservice/src/services/HealthCheckService.cs",
+          "sha256": "0e6bf204fd251c953f151b8e86789ec5371d26b95c73be26111fc0253a6ab6aa"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/cartservice",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

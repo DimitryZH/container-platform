@@ -38,6 +38,19 @@ def check(repository, wheel_directory):
         resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.schemas').joinpath('release-v1.schema.json').read_text(encoding='utf-8'), end='')"], outside, env)
         if resource != (repo / "schemas/release-v1.schema.json").read_text(encoding="utf-8"):
             raise RuntimeError("Packaged schema differs from the canonical source.")
+        resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.schemas').joinpath('release-v2.schema.json').read_text(encoding='utf-8'), end='')"], outside, env)
+        if resource != (repo / "schemas/release-v2.schema.json").read_text(encoding="utf-8"):
+            raise RuntimeError("Packaged v2 schema differs from the canonical source.")
+        resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.schemas').joinpath('redis-reconciliation-v1.schema.json').read_text(encoding='utf-8'), end='')"], outside, env)
+        if resource != (repo / "schemas/redis-reconciliation-v1.schema.json").read_text(encoding="utf-8"):
+            raise RuntimeError("Packaged reconciliation schema differs from the canonical source.")
+        run([python, "-c", "from container_platform.dependency import verify; from pathlib import Path; import sys; verify(lambda p: (Path(sys.argv[1])/p).read_bytes())", str(repo)], outside, env)
+        intake = json.loads(run([python, "-m", "container_platform.intake", "--repository", str(repo)], outside, env))
+        if intake["exitCode"] != 0 or intake["components"] != 11:
+            raise RuntimeError("Installed immutable intake verification failed.")
+        resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.profiles').joinpath('aml-trail-supply-compose-v1.json').read_text(encoding='utf-8'), end='')"], outside, env)
+        if resource != (repo / "src/container_platform/profiles/aml-trail-supply-compose-v1.json").read_text(encoding="utf-8"):
+            raise RuntimeError("Packaged Trail Supply profile differs from its source.")
         reports = []
         for command in ([python, "-m", "container_platform"], [console]):
             output = run([*command, str(repo / "releases/baseline-2026-10-18.json"), "--repository", str(repo), "--format", "json"], outside, env, expected=1)
@@ -71,6 +84,10 @@ def check(repository, wheel_directory):
                                      "--repository", str(repo), "--profile", profile], outside, env, expected=2))
             if report["diagnostics"] != ["runtime_opt_in_required"] or report["runtimeOutcome"] != "not_started":
                 raise RuntimeError("Installed smoke interface must require explicit runtime opt-in.")
+            report = json.loads(run([*command, "absent.json", "--repository", str(repo),
+                                     "--profile", "aml-trail-supply-compose-v1"], outside, env, expected=2))
+            if report["diagnostics"] != ["runtime_opt_in_required"]:
+                raise RuntimeError("Trail Supply must require explicit runtime opt-in.")
 
 
 def main():

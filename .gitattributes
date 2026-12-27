@@ -1,0 +1,7 @@
+# Imported producer/AML evidence is byte-addressed. Never normalize these files.
+docs/evidence/issue-19/producer/** -text
+docs/evidence/issue-19/aml/** -text
+docs/evidence/issue-19/consumer/** -text
+docs/evidence/issue-19/reconciliation/** -text
+docs/evidence/issue-19/runtime/** -text
+docs/redis-reconciliation-proposal.md -text

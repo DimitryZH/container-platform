@@ -123,7 +123,7 @@ def run_candidate(repo, data):
         try:
             completed = subprocess.run(
                 [sys.executable, "-m", "container_platform", str(path), "--repository", str(repo), "--registry", "--format", "json"],
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False, shell=False, timeout=240,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False, shell=False, timeout=360,
             )
         except (OSError, subprocess.TimeoutExpired):
             raise Failure("candidate_execution_failed", "Release CLI could not complete.", execution=True) from None

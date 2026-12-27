@@ -12,14 +12,15 @@ import tempfile
 import time
 import uuid
 
+from . import trail
 from .cli import Parser
 from .compose import IDS, PROFILE, render
 from .smoke_transport import Docker, Session, SmokeError, remaining
 from .validation import Failure, strict_json
 
 
-LIMITS = {"total": 1200, "prerequisites": 30, "pull": 600, "startup": 120,
-          "readiness": 180, "smoke": 60, "diagnostics": 20, "cleanup": 120}
+LIMITS = {"total": 1200, "prerequisites": 30, "admission": 330, "pull": 600, "startup": 120,
+          "readiness": 180, "smoke": 60, "load": 75, "diagnostics": 20, "cleanup": 120}
 EXIT = {"success": 0, "validation_failed": 1, "application_failure": 1,
         "execution_error": 2, "timeout": 3, "interrupted": 130}
 PRODUCT = "0PUK6V6EV0"
@@ -54,7 +55,7 @@ def port_available():
         raise SmokeError("frontend_port_unavailable") from None
 
 
-def prerequisites(docker, images, deadline):
+def prerequisites(docker, images, deadline, *, trail_profile=False, bind_engine=False):
     server = decoded(checked(docker.raw(["version", "--format", "{{json .Server}}"], deadline), "docker_engine_unavailable"))
     if not isinstance(server, dict) or server.get("Os") != "linux" or server.get("Arch") not in ("amd64", "x86_64"):
         raise SmokeError("runtime_platform_unsupported")
@@ -65,7 +66,7 @@ def prerequisites(docker, images, deadline):
     checked(docker.raw(["compose", "version", "--short"], deadline), "compose_unavailable")
     if any(resources(docker, deadline).values()):
         raise SmokeError("project_name_collision")
-    config = decoded(checked(docker.compose(["config", "--format", "json"], deadline), "compose_config_failed"))
+    config = decoded(checked(docker.compose((["--profile", "load"] if trail_profile else []) + ["config", "--format", "json"], deadline), "compose_config_failed"))
     services = config.get("services", {}) if isinstance(config, dict) else {}
     if not isinstance(services, dict) or set(services) != IDS:
         raise SmokeError("runtime_model_mismatch")
@@ -78,6 +79,13 @@ def prerequisites(docker, images, deadline):
     if len(ports) != 1 or ports[0].get("host_ip") != "127.0.0.1" or str(ports[0].get("published")) != "8080" or ports[0].get("target") != 8080:
         raise SmokeError("runtime_model_mismatch")
     port_available()
+    context = {"endpoint": endpoint, "server": server, "composeSha256": hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()}
+    if bind_engine:
+        engine = decoded(checked(docker.raw(["info", "--format", "{{json .ID}}"], deadline), "docker_engine_identity_unavailable"))
+        require(isinstance(engine, str) and 0 < len(engine) <= 128, "docker_engine_identity_unavailable")
+        context["engineId"] = engine
+        context["transportEnvironment"] = {key: docker.env.get(key) for key in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH")}
+    return context
 
 
 def service_state(docker, images, deadline):
@@ -87,7 +95,7 @@ def service_state(docker, images, deadline):
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
         raise SmokeError("docker_output_invalid")
     names = [r.get("Service") for r in rows]
-    if len(names) != len(set(names)) or set(names) - IDS:
+    if len(names) != len(set(names)) or set(names) - set(images):
         raise SmokeError("unexpected_project_services", "application_failure")
     states = []
     for row in rows:
@@ -97,7 +105,7 @@ def service_state(docker, images, deadline):
         if state in ("exited", "dead", "removing"):
             raise SmokeError("service_not_running", "application_failure")
         states.append({"service": name, "state": state if state in ("running", "created", "restarting", "paused") else "unknown"})
-    return states, len(rows) == 12 and all(r.get("State") == "running" for r in rows)
+    return states, len(rows) == len(images) and all(r.get("State") == "running" for r in rows)
 
 
 class Page(HTMLParser):
@@ -165,11 +173,13 @@ def smoke_flow(session, deadline, results):
 def run(candidate_path, repository, profile, *, execute=False, inspection_only=False,
         docker_factory=Docker, session_factory=Session, clock=time.monotonic, sleep=time.sleep,
         project_ready=None):
+    is_trail = profile == trail.PROFILE
+    from . import trail_smoke
     start = clock()
     total_deadline = start + LIMITS["total"]
     work_deadline = total_deadline - LIMITS["cleanup"] - LIMITS["diagnostics"]
     report = {"smokeReportVersion": 1, "runtimeOutcome": "not_started", "exitCode": 2,
-              "inspectionOnly": inspection_only, "profile": profile if profile == PROFILE else None, "candidate": None,
+              "inspectionOnly": inspection_only, "profile": profile if profile in (PROFILE, trail.PROFILE) else None, "candidate": None,
               "validation": None, "checks": [], "smokeAssertions": [], "services": [],
               "diagnostics": [], "cleanup": {"outcome": "not_required"}, "limitsSeconds": dict(LIMITS),
               "scope": "Temporary runtime smoke only; release eligibility is separate. No approval or deployment authorization."}
@@ -184,6 +194,7 @@ def run(candidate_path, repository, profile, *, execute=False, inspection_only=F
         "docker network ls -q --filter " + label + " | ForEach-Object { docker network rm $_ }; "
         "docker volume ls -q --filter " + label + " | ForEach-Object { docker volume rm $_ }")
     mutated, docker = False, None
+    baseline_images, configs = {}, {}
     active = None
 
     def stage(name, operation):
@@ -225,19 +236,52 @@ def run(candidate_path, repository, profile, *, execute=False, inspection_only=F
             report["checks"].append({"id": "render", "status": "pass"})
             (directory / "empty.env").write_bytes(b"")
             docker = docker_factory(project, directory, clock)
-            stage("prerequisites", lambda deadline: prerequisites(docker, images, deadline))
+            baseline_images = {k: v for k, v in images.items() if not is_trail or k != "loadgenerator"}
+            if is_trail:
+                from .intake import verify
+                from .validation import resolve_inventory
+                index = verify(lambda p: resolve_inventory(repository, {"revision": candidate["inventory"]["revision"], "path": p}, evidence=True))
+                configs = trail.expected_configs(index)
+            runtime_context = {}
+            reconciled = bool(candidate.get("dependencies", {}).get("redis-cart", {}).get("reconciliation"))
+            def preconditions(deadline):
+                runtime_context.update(prerequisites(docker, images, deadline, trail_profile=is_trail, bind_engine=reconciled) or {})
+            stage("prerequisites", preconditions)
+            if candidate.get("dependencies", {}).get("redis-cart", {}).get("reconciliation"):
+                from .dependency import Admission
+                from .redis_check import observe
+                def admit(deadline):
+                    # Existing verifiers bound network work to 90s + 180s. Start
+                    # neither unless the stage/global deadline preserves that
+                    # entire bound plus room for the final context check.
+                    if remaining(deadline, clock) < 300:
+                        raise SmokeError("dependency_admission_budget_insufficient", "timeout")
+                    context = {"mode": "runtime", "project": project, "profile": profile, "engine": runtime_context,
+                               "dependency": candidate["dependencies"]["redis-cart"]["reconciliation"], "inventory": candidate["inventory"]}
+                    admission = Admission(data, context)
+                    remaining(deadline, clock)
+                    current = observe()
+                    report["redisAdmissionObservation"] = current
+                    if current["exitCode"]:
+                        raise SmokeError("dependency_registry_admission_failed")
+                    # Inputs/context must still match immediately before the first mutation.
+                    refreshed = prerequisites(docker, images, deadline, trail_profile=is_trail, bind_engine=True)
+                    context = dict(context, engine=refreshed)
+                    remaining(deadline, clock)
+                    report["dependencyAdmission"] = admission.consume(snapshot.read_bytes(), context, admission.attempt)
+                stage("admission", admit)
             if project_ready is not None:
                 # Persist exact cleanup identity only after confirming no name collision,
                 # and before any image pull or startup can be interrupted.
                 project_ready(project, directory)
-            stage("pull", lambda deadline: checked(docker.compose(["pull", "--policy", "always"], deadline), "image_pull_failed"))
+            stage("pull", lambda deadline: checked(docker.compose(["pull", "--policy", "always"] + (sorted(images) if is_trail else []), deadline), "image_pull_failed"))
             mutated = True  # A failed/interrupted up can already have created resources.
-            stage("startup", lambda deadline: checked(docker.compose(["up", "--detach", "--no-build", "--pull", "never"], deadline), "compose_startup_failed"))
+            stage("startup", lambda deadline: checked(docker.compose(["up", "--detach", "--no-build", "--pull", "never"] + (sorted(baseline_images) if is_trail else []), deadline), "compose_startup_failed"))
             session = session_factory(clock)
 
             def ready(deadline):
                 while True:
-                    states, running = service_state(docker, images, deadline)
+                    states, running = service_state(docker, baseline_images, deadline)
                     report["services"] = states
                     if running:
                         try:
@@ -250,10 +294,19 @@ def run(candidate_path, repository, profile, *, execute=False, inspection_only=F
                     sleep(min(2, remaining(deadline, clock)))
 
             stage("readiness", ready)
-            stage("smoke", lambda deadline: smoke_flow(session, deadline, report["smokeAssertions"]))
-            states, running = service_state(docker, images, min(work_deadline, clock() + 10))
+            if is_trail:
+                report["identityObservations"] = []
+                trail_smoke.identities(docker, baseline_images, configs, min(work_deadline, clock() + 20), observations=report["identityObservations"])
+            stage("smoke", lambda deadline: (trail_smoke.flow if is_trail else smoke_flow)(session, deadline, report["smokeAssertions"]))
+            states, running = service_state(docker, baseline_images, min(work_deadline, clock() + 10))
             report["services"] = states
             require(running, "services_not_running_after_smoke")
+            if is_trail:
+                trail_smoke.identities(docker, baseline_images, configs, min(work_deadline, clock() + 20), observations=report["identityObservations"])
+                report["loadObservations"] = []
+                stage("load", lambda deadline: trail_smoke.load(docker, images, configs, deadline, clock, sleep, report["loadObservations"]))
+                trail_smoke.identities(docker, baseline_images, configs, min(work_deadline, clock() + 20), observations=report["identityObservations"])
+                report["loadStage"] = {"durationSeconds": 30, "users": 2, "rate": 1, "termination": "verified"}
             report.update(runtimeOutcome="success", exitCode=0)
         except KeyboardInterrupt:
             report.update(runtimeOutcome="interrupted", exitCode=130)
@@ -261,7 +314,10 @@ def run(candidate_path, repository, profile, *, execute=False, inspection_only=F
         except SmokeError as failure:
             report.update(runtimeOutcome=failure.outcome, exitCode=EXIT[failure.outcome])
             report["diagnostics"].append(failure.code)
-        except (OSError, Failure):
+        except Failure as failure:
+            report.update(runtimeOutcome="execution_error", exitCode=2)
+            report["diagnostics"].append(failure.code)
+        except OSError:
             report.update(runtimeOutcome="execution_error", exitCode=2)
             report["diagnostics"].append("runtime_input_or_io_failed")
         finally:
@@ -271,13 +327,17 @@ def run(candidate_path, repository, profile, *, execute=False, inspection_only=F
                 # Preserve primary outcome; diagnostics/cleanup never erase it.
                 try:
                     deadline = min(total_deadline - LIMITS["cleanup"], clock() + LIMITS["diagnostics"])
-                    states, _ = service_state(docker, report["candidate"]["images"], deadline)
-                    report["services"] = states
+                    if is_trail:
+                        report["boundedDiagnostics"] = trail_smoke.diagnostics(docker, images, deadline)
+                    else:
+                        states, _ = service_state(docker, report["candidate"]["images"], deadline)
+                        report["services"] = states
                 except (SmokeError, KeyboardInterrupt, OSError):
                     report["diagnostics"].append("diagnostics_unavailable")
                 try:
                     deadline = min(total_deadline, clock() + LIMITS["cleanup"])
-                    checked(docker.compose(["down", "--volumes", "--remove-orphans", "--timeout", "10"], deadline), "cleanup_command_failed")
+                    cleanup_args = (["--profile", "load"] if is_trail else []) + ["down", "--volumes", "--remove-orphans", "--timeout", "20" if is_trail else "10"]
+                    checked(docker.compose(cleanup_args, deadline), "cleanup_command_failed")
                     if any(resources(docker, deadline).values()):
                         raise SmokeError("cleanup_resources_remaining")
                     report["cleanup"] = {"outcome": "success"}

@@ -1,0 +1,551 @@
+{
+  "boundedDiagnostics": [
+    {
+      "categories": [
+        "application"
+      ],
+      "service": "adservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application",
+        "dependency"
+      ],
+      "service": "cartservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application",
+        "configuration",
+        "dependency",
+        "startup"
+      ],
+      "service": "checkoutservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application"
+      ],
+      "service": "currencyservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application",
+        "startup"
+      ],
+      "service": "emailservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application",
+        "dependency"
+      ],
+      "service": "frontend",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "dependency"
+      ],
+      "service": "loadgenerator",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application",
+        "startup"
+      ],
+      "service": "paymentservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application"
+      ],
+      "service": "productcatalogservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application",
+        "dependency"
+      ],
+      "service": "recommendationservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [],
+      "service": "redis-cart",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    },
+    {
+      "categories": [
+        "application",
+        "startup"
+      ],
+      "service": "shippingservice",
+      "severityCounts": {
+        "ERROR": 0,
+        "FATAL": 0,
+        "WARN": 0
+      }
+    }
+  ],
+  "candidate": {
+    "images": {
+      "adservice": "docker.io/dmitryzhuravlev/trail-supply-adservice@sha256:d40f8f1ca5c1ff0ad323b83880ab77547a74ec6d65476f2900067c645fc6b694",
+      "cartservice": "docker.io/dmitryzhuravlev/trail-supply-cartservice@sha256:8b8fc5def79cdde8e4700effb718fc12ff492b1de6b1889fc3b4f3333def5bc9",
+      "checkoutservice": "docker.io/dmitryzhuravlev/trail-supply-checkoutservice@sha256:13c84726d8b121a348ec0968ccef821609236f90d9b16ccd584a6e41c9cd1bfc",
+      "currencyservice": "docker.io/dmitryzhuravlev/trail-supply-currencyservice@sha256:9fa27399bd04650c6d191755eb2559689e244e6e6190f838ada176c923a2dca5",
+      "emailservice": "docker.io/dmitryzhuravlev/trail-supply-emailservice@sha256:74bfc1df44d93814f88092349909488ecdde236c5b12cb05086d807fbd08e58c",
+      "frontend": "docker.io/dmitryzhuravlev/trail-supply-frontend@sha256:217f9928bc9c0adf00d608c523b3f871b58a6219d69996f92c75690e52af0987",
+      "loadgenerator": "docker.io/dmitryzhuravlev/trail-supply-loadgenerator@sha256:d3d8c78244240eb9f377ae1624e240e6164b93e1586baf3fc1f765fa51b20972",
+      "paymentservice": "docker.io/dmitryzhuravlev/trail-supply-paymentservice@sha256:7c8b533a5f406a6e2ab3b7d8c3e3ec076d4f2838734621d0d7e1ffc822a58c25",
+      "productcatalogservice": "docker.io/dmitryzhuravlev/trail-supply-productcatalogservice@sha256:a83115675bfb956c80beb99168ed96534700ea5946e6fc0971ece5abcbc24563",
+      "recommendationservice": "docker.io/dmitryzhuravlev/trail-supply-recommendationservice@sha256:dd19c657a22aaa30e2cb1dbacf7975980520fcc9b168400e7b433d788c71946d",
+      "redis-cart": "docker.io/dmitryzhuravlev/online-shop-redis-cart@sha256:1cf73a2f04808e55a8bd2f5706c2aa0ebb0f71938f93deb7af79f48311cd5cb9",
+      "shippingservice": "docker.io/dmitryzhuravlev/trail-supply-shippingservice@sha256:3ec0245e06af3f527a2568c4a5444c928436dc9a477360f59df51fdd87f53abc"
+    },
+    "inventory": {
+      "path": "inventories/trail-supply-v1.json",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e"
+    },
+    "releaseId": "trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214",
+    "sha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05"
+  },
+  "checks": [
+    {
+      "id": "render",
+      "status": "pass"
+    },
+    {
+      "id": "prerequisites",
+      "status": "pass"
+    },
+    {
+      "id": "admission",
+      "status": "pass"
+    },
+    {
+      "id": "pull",
+      "status": "pass"
+    },
+    {
+      "id": "startup",
+      "status": "pass"
+    },
+    {
+      "id": "readiness",
+      "status": "pass"
+    },
+    {
+      "id": "smoke",
+      "status": "pass"
+    },
+    {
+      "id": "load",
+      "status": "pass"
+    }
+  ],
+  "cleanup": {
+    "outcome": "failed",
+    "reason": "cleanup_resources_remaining"
+  },
+  "dependencyAdmission": {
+    "attemptId": "49b32668af1941878f57faea0d80ff68",
+    "authorizationObservedAtUtc": "2026-12-27T15:59:22.326468+00:00",
+    "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+    "contextSha256": "e24fa1ef9ad717eb03a61023926e7db92f0cf1a6c4253a8bf3cf102e7cb511d1",
+    "freshnessRule": "issue-19-event-bound-v1",
+    "limitation": "No guarantee against revocation after observation; not release or runtime approval."
+  },
+  "diagnostics": [],
+  "elapsedSeconds": 112.582,
+  "exitCode": 2,
+  "identityObservations": [
+    {
+      "configDigest": "sha256:ee1f7490b863eed9f2731d2da701c5fb856665a99f8f68ec5e2e2712fbaf3926",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "adservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:53ecdc8c280f9706b5969413b7609a9859f3d85792f00e5a8d52e75e81514f07",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "cartservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:95f16e3691126bbd48a7d62336ab53649a826ab6977f9894304614bdcf3e91a3",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "checkoutservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:783d64b6cbabd020b3ef7bf2161703a358d12bed41f61cce304621bf7ad9c808",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "currencyservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:5fe3dc13bc79ac5d0ed4f6a9e86dae39382027323ac10d131981864dccde42a9",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "emailservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:83d298f0b5d8642b90acc9e9103292064a8e0d26311c836246fb8cdccd4c778d",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "frontend",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:e65527f2f86045978072ba3f2a60550a1eeaf534c1a3221c25bab73061d49b92",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "paymentservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:c5bf2a98dee5dfda5d80d7f1e8d59852e88e6a4e9be808289462a33f039bf8f1",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "productcatalogservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:e7f4faa358cad735f7742e446e7dbb031e9212d697032853d1d2ef894368a7db",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "recommendationservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:98c6ca8f397f86e469be752c3e7ed5eb8b17f2479840cb69a2e413037038e9f4",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "redis-cart",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:9e6a32d7bed55b147fc380d36e25c3146e2cc2b231b76e7cf7a98dfe765034be",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "shippingservice",
+      "state": "running"
+    }
+  ],
+  "independentResourceCheck": {
+    "containers": 1,
+    "networks": 0,
+    "volumes": 0
+  },
+  "inspectionOnly": false,
+  "invocationFinishedAtUtc": "2026-12-27T16:00:51.235024+00:00",
+  "invocationStartedAtUtc": "2026-12-27T15:58:57.684584+00:00",
+  "limitsSeconds": {
+    "admission": 330,
+    "cleanup": 120,
+    "diagnostics": 20,
+    "load": 75,
+    "prerequisites": 30,
+    "pull": 600,
+    "readiness": 180,
+    "smoke": 60,
+    "startup": 120,
+    "total": 1200
+  },
+  "loadObservations": [
+    {
+      "configDigest": "sha256:ee1f7490b863eed9f2731d2da701c5fb856665a99f8f68ec5e2e2712fbaf3926",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "adservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:53ecdc8c280f9706b5969413b7609a9859f3d85792f00e5a8d52e75e81514f07",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "cartservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:95f16e3691126bbd48a7d62336ab53649a826ab6977f9894304614bdcf3e91a3",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "checkoutservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:783d64b6cbabd020b3ef7bf2161703a358d12bed41f61cce304621bf7ad9c808",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "currencyservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:5fe3dc13bc79ac5d0ed4f6a9e86dae39382027323ac10d131981864dccde42a9",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "emailservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:83d298f0b5d8642b90acc9e9103292064a8e0d26311c836246fb8cdccd4c778d",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "frontend",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:ba9b8bcaa412e053efa2c723ac66997e90a3abe1efb9bc3fd4e6838654af96b4",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "loadgenerator",
+      "state": "exited"
+    },
+    {
+      "configDigest": "sha256:e65527f2f86045978072ba3f2a60550a1eeaf534c1a3221c25bab73061d49b92",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "paymentservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:c5bf2a98dee5dfda5d80d7f1e8d59852e88e6a4e9be808289462a33f039bf8f1",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "productcatalogservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:e7f4faa358cad735f7742e446e7dbb031e9212d697032853d1d2ef894368a7db",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "recommendationservice",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:98c6ca8f397f86e469be752c3e7ed5eb8b17f2479840cb69a2e413037038e9f4",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "redis-cart",
+      "state": "running"
+    },
+    {
+      "configDigest": "sha256:9e6a32d7bed55b147fc380d36e25c3146e2cc2b231b76e7cf7a98dfe765034be",
+      "oomKilled": false,
+      "restartCount": 0,
+      "service": "shippingservice",
+      "state": "running"
+    }
+  ],
+  "loadStage": {
+    "durationSeconds": 30,
+    "rate": 1,
+    "termination": "verified",
+    "users": 2
+  },
+  "manualCleanupPowerShell": "docker ps -aq --filter label=com.docker.compose.project=cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80 | ForEach-Object { docker rm -f -v $_ }; docker network ls -q --filter label=com.docker.compose.project=cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80 | ForEach-Object { docker network rm $_ }; docker volume ls -q --filter label=com.docker.compose.project=cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80 | ForEach-Object { docker volume rm $_ }",
+  "profile": "aml-trail-supply-compose-v1",
+  "project": "cp-smoke-c8eb3b813ce34b98b0686e5c8a463a80",
+  "recoveryCleanup": {
+    "exitCode": 0
+  },
+  "redisAdmissionObservation": {
+    "canonicalRepository": "docker.io/dmitryzhuravlev/online-shop-redis-cart",
+    "config": "sha256:98c6ca8f397f86e469be752c3e7ed5eb8b17f2479840cb69a2e413037038e9f4",
+    "eligibility": false,
+    "exitCode": 0,
+    "manifest": "sha256:1cf73a2f04808e55a8bd2f5706c2aa0ebb0f71938f93deb7af79f48311cd5cb9",
+    "platform": "linux/amd64",
+    "predicateMeaning": "true=verified; false=not established by this observation",
+    "predicates": {
+      "availability": true,
+      "equality": true,
+      "integrity": true,
+      "platform": true
+    },
+    "publicationStatus": "pending",
+    "redisObservationVersion": 1,
+    "remaining": [
+      "Pinned AML publicationStatus=pending",
+      "No reviewed publication-status reconciliation",
+      "No verified publisher signature or SDP attestation"
+    ],
+    "scope": "Manifest/config metadata only; no layers, pull, provenance signature or release approval.",
+    "upstreamRepository": "docker.io/library/redis"
+  },
+  "runtimeOutcome": "success",
+  "scope": "Temporary runtime smoke only; release eligibility is separate. No approval or deployment authorization.",
+  "services": [
+    {
+      "service": "adservice",
+      "state": "running"
+    },
+    {
+      "service": "cartservice",
+      "state": "running"
+    },
+    {
+      "service": "checkoutservice",
+      "state": "running"
+    },
+    {
+      "service": "currencyservice",
+      "state": "running"
+    },
+    {
+      "service": "emailservice",
+      "state": "running"
+    },
+    {
+      "service": "frontend",
+      "state": "running"
+    },
+    {
+      "service": "paymentservice",
+      "state": "running"
+    },
+    {
+      "service": "productcatalogservice",
+      "state": "running"
+    },
+    {
+      "service": "recommendationservice",
+      "state": "running"
+    },
+    {
+      "service": "redis-cart",
+      "state": "running"
+    },
+    {
+      "service": "shippingservice",
+      "state": "running"
+    }
+  ],
+  "smokeAssertions": [
+    "trail_catalog_pass",
+    "trail_product_pass",
+    "trail_cart_usd_pass",
+    "trail_cart_remove_pass",
+    "trail_currency_display_pass",
+    "trail_checkout_display_pass"
+  ],
+  "smokeReportVersion": 1,
+  "testedRevision": "52deb0915ea5e2728ca610063cda589e6438038f",
+  "validation": {
+    "checks": [
+      {
+        "diagnostics": [],
+        "id": "candidate.parse",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "candidate.schema",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "candidate.purpose",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "inventory.resolve",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "inventory.parse",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "inventory.policy",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "candidate.inventory",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "candidate.traceability",
+        "status": "pass"
+      }
+    ],
+    "dependencyAuthorization": {
+      "asObservedAtUtc": "2026-12-27T14:08:30.572Z",
+      "currentAuthorization": "not checked offline",
+      "currentAvailability": "not established offline",
+      "effectiveEquality": "historically confirmed",
+      "effectivePublication": "historically confirmed",
+      "originalPublicationStatus": "pending",
+      "scope": "historical publication/equality only"
+    },
+    "diagnostics": [],
+    "exitCode": 0,
+    "outputSchemaVersion": 1,
+    "result": "offline_rules_passed",
+    "scope": "Offline rules only. Registry availability, verified provenance, integration compatibility, inventory approval, release approval and deployment authorization are not evaluated."
+  }
+}

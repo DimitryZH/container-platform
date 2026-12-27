@@ -1,0 +1,90 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SKAFFOLD_GO_GCFLAGS": "",
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/shippingservice",
+      "copySources": [
+        "go.mod",
+        "go.sum",
+        "."
+      ],
+      "dockerfile": "src/shippingservice/Dockerfile",
+      "dockerfileSha256": "47c73ae842bb230b714c63ed3a8918c526d22fa8131cb361fdcc7380c62317e2",
+      "dockerignore": [
+        "vendor/"
+      ],
+      "id": "shippingservice",
+      "inputs": [
+        {
+          "path": "src/shippingservice/.dockerignore",
+          "sha256": "e15b1b0e0f10012abb6f06891455da689a7a4ff323b70ce46144d8611b7d4d8a"
+        },
+        {
+          "path": "src/shippingservice/Dockerfile",
+          "sha256": "47c73ae842bb230b714c63ed3a8918c526d22fa8131cb361fdcc7380c62317e2"
+        },
+        {
+          "path": "src/shippingservice/README.md",
+          "sha256": "0924e707f06f7e983ea78ce9cedb8dea22b94c42729cc4a786a263d0f3fec6b6"
+        },
+        {
+          "path": "src/shippingservice/genproto.sh",
+          "sha256": "58792dfd448deaf95a81401276556bcd7b17d695a35aebd3bfaf8cd13e66ddc8"
+        },
+        {
+          "path": "src/shippingservice/genproto/demo.pb.go",
+          "sha256": "799971d468d1e66e0d7fce8930ce74f8f1c894bf8425c50cad44c2a9b40cd9af"
+        },
+        {
+          "path": "src/shippingservice/genproto/demo_grpc.pb.go",
+          "sha256": "70bb93b42e93399bf30d9971b6568244d0fa2eb1cb4757f967354810601dc916"
+        },
+        {
+          "path": "src/shippingservice/go.mod",
+          "sha256": "2b445dd3ec0d0ca634bfc3da1bd717b0b543863b6203c7dbf2e7469fbf74c553"
+        },
+        {
+          "path": "src/shippingservice/go.sum",
+          "sha256": "c3419abb0fd010d478c98a03aa269d283327146dfa2cf042009816e4842e0eb1"
+        },
+        {
+          "path": "src/shippingservice/main.go",
+          "sha256": "548a785e43909e5dbb0b99cbff836929f77e622db0b7e76c2681b611c9ff4c5d"
+        },
+        {
+          "path": "src/shippingservice/quote.go",
+          "sha256": "3f6c7fd19d3ce777d7926575c4a312a94fefb2bb50a7efadf391d94fd436f74f"
+        },
+        {
+          "path": "src/shippingservice/shippingservice_test.go",
+          "sha256": "9b269bf1102dc2b88990d2a297a0d85b9446f83781e860f9dabdb0f05dd6b9bd"
+        },
+        {
+          "path": "src/shippingservice/telemetry.go",
+          "sha256": "c3eca95f9db5f4f42bc2e36950a53cf060306d72343fccfdad500c66b4ee36db"
+        },
+        {
+          "path": "src/shippingservice/telemetry_test.go",
+          "sha256": "fea5856f37999244ee22e1b01acaa1717f851ffbc52bb7a9d9f13010248789cc"
+        },
+        {
+          "path": "src/shippingservice/tracker.go",
+          "sha256": "5e2a3ccd85ff77a53eb23172870c983990360c443a7a5a825b03ed7c78022fd8"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/shippingservice",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scoped Redis reconciliation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reconciliationVersion",
+    "freshnessRule",
+    "repository",
+    "reviewId",
+    "reviewedHead",
+    "mergedRevision",
+    "consumerEvidenceRevision",
+    "inputs"
+  ],
+  "properties": {
+    "reconciliationVersion": {
+      "const": 1
+    },
+    "freshnessRule": {
+      "const": "issue-19-event-bound-v1"
+    },
+    "repository": {
+      "const": "DimitryZH/application-modernization-lab"
+    },
+    "reviewId": {
+      "const": 6519129574
+    },
+    "reviewedHead": {
+      "const": "a24245820a7632f17fbab9787238629137ed34c1"
+    },
+    "mergedRevision": {
+      "const": "6187b9473b148a275d715d4e0966216a13ebff09"
+    },
+    "consumerEvidenceRevision": {
+      "const": "6f7b4c6c665e70413cff4fbd882ab70671cc9745"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "docs/evidence/issue-19/reconciliation/aml/redis.publication-confirmation-v1.json",
+        "docs/evidence/issue-19/reconciliation/aml/REDIS-PUBLICATION-CONFIRMATION.md",
+        "docs/evidence/issue-19/aml/redis.source-v2.json",
+        "docs/evidence/issue-19/aml/redis.runtime.json",
+        "docs/evidence/issue-19/consumer/redis-verification.json",
+        "docs/evidence/issue-19/consumer/capture-source.py.txt",
+        "docs/redis-reconciliation-proposal.md",
+        "docs/evidence/issue-19/reconciliation/owner-decision.json"
+      ],
+      "properties": {
+        "docs/evidence/issue-19/reconciliation/aml/redis.publication-confirmation-v1.json": {
+          "const": "80aba81c54908ddea2c4168f7f844da6fcc4385c91781af006d7f24addb03378"
+        },
+        "docs/evidence/issue-19/reconciliation/aml/REDIS-PUBLICATION-CONFIRMATION.md": {
+          "const": "de930da0378c69a1b3967e24e8576aebc9e03a3095316b3a6aa7903de7f0c2c8"
+        },
+        "docs/evidence/issue-19/aml/redis.source-v2.json": {
+          "const": "050c315a444a936eacc31da9b5409810f3be8bfd1a986fcd0faae16d0653c37a"
+        },
+        "docs/evidence/issue-19/aml/redis.runtime.json": {
+          "const": "12324ccfae81d46eaead0f17f7fa2453e9b293fd647382252b60bcd2a0e41682"
+        },
+        "docs/evidence/issue-19/consumer/redis-verification.json": {
+          "const": "ccc05caa55242ec2f940e88d61b50c95c2ee6ff93a3514c34b54c000fa279de4"
+        },
+        "docs/evidence/issue-19/consumer/capture-source.py.txt": {
+          "const": "b9d992be1631621ac89c217432835b415852a74eee69ac9312a51baffb0c2df0"
+        },
+        "docs/redis-reconciliation-proposal.md": {
+          "const": "ad29b9aa74bff20c6bfdaf246fd39f84651b7d1076494b9491bd9c561558238b"
+        },
+        "docs/evidence/issue-19/reconciliation/owner-decision.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

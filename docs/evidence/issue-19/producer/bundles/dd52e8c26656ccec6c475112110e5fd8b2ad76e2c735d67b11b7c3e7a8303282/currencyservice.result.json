@@ -1,0 +1,63 @@
+{
+  "build": {
+    "attempt": 1,
+    "repository": "DimitryZH/ci-build-platform",
+    "runId": 51363020753,
+    "toolingRevision": "d714ce25396829447ce46ca6739741123e763bbd",
+    "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51363020753",
+    "workflowRef": "DimitryZH/ci-build-platform/.github/workflows/trail-supply.yml@refs/heads/main",
+    "workflowRevision": "d714ce25396829447ce46ca6739741123e763bbd"
+  },
+  "buildContext": "src/currencyservice",
+  "buildOutput": {
+    "configDigest": "sha256:783d64b6cbabd020b3ef7bf2161703a358d12bed41f61cce304621bf7ad9c808",
+    "configFile": "currencyservice.export-config.json",
+    "manifestDigest": "sha256:9fa27399bd04650c6d191755eb2559689e244e6e6190f838ada176c923a2dca5",
+    "manifestFile": "currencyservice.export-manifest.json",
+    "metadataConfigDigestPresent": true
+  },
+  "buildResultVersion": 1,
+  "componentId": "currencyservice",
+  "contract": {
+    "path": "workloads/trail-supply/build.contract.json",
+    "sha256": "f73de875dc32dfa4ac2b85068877192290fc9f21cd940f6f0693f3c3127f3bc6",
+    "version": 1
+  },
+  "dockerfile": "src/currencyservice/Dockerfile",
+  "effectiveArguments": {
+    "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+  },
+  "fullPlanSha256": "ab58fe8b61a73959f70a11de18d855df5ccb9e9970943aa116900893982335c8",
+  "handoffRevision": "b9f7f5ca943de284cc751441586aa8fb3a47fc99",
+  "image": {
+    "configDigest": "sha256:783d64b6cbabd020b3ef7bf2161703a358d12bed41f61cce304621bf7ad9c808",
+    "indexDigest": null,
+    "localImageId": "sha256:9fa27399bd04650c6d191755eb2559689e244e6e6190f838ada176c923a2dca5",
+    "manifestDigest": "sha256:9fa27399bd04650c6d191755eb2559689e244e6e6190f838ada176c923a2dca5",
+    "pulledImageId": "sha256:9fa27399bd04650c6d191755eb2559689e244e6e6190f838ada176c923a2dca5",
+    "repository": "docker.io/dmitryzhuravlev/trail-supply-currencyservice",
+    "tag": "sha-e6a3be1aedebbca3573e7811bda8ceeb7f986c29-q51363020753a1-b51363020753a1"
+  },
+  "planSha256": "563d105e215fe4882f60b8205f4724b8c0a5982e2146fda795011d85715ac5c2",
+  "platform": "linux/amd64",
+  "profile": "trail-supply-v1.0.0-components",
+  "registryManifest": {
+    "path": "currencyservice.registry-manifest.json",
+    "sha256": "9fa27399bd04650c6d191755eb2559689e244e6e6190f838ada176c923a2dca5"
+  },
+  "request": {
+    "attempt": 1,
+    "repository": "DimitryZH/ci-build-platform",
+    "runId": 51363020753,
+    "toolingRevision": "d714ce25396829447ce46ca6739741123e763bbd",
+    "url": "https://github.com/DimitryZH/ci-build-platform/actions/runs/51363020753",
+    "workflowRef": "DimitryZH/ci-build-platform/.github/workflows/trail-supply.yml@refs/heads/main",
+    "workflowRevision": "d714ce25396829447ce46ca6739741123e763bbd"
+  },
+  "sourceRepository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "sourceVersion": "1.0.0",
+  "status": "published-and-verified",
+  "target": null,
+  "workloadPath": "workloads/trail-supply"
+}

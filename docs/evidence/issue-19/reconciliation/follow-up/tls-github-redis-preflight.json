@@ -1,0 +1,80 @@
+{
+  "localPreflightVersion": 1,
+  "startedAtUtc": "2026-12-27T15:28:30.979587+00:00",
+  "implementationRevision": "1249bc27970aacd44b8358b423926b13927f7881",
+  "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+  "candidateReference": {
+    "revision": "1249bc27970aacd44b8358b423926b13927f7881",
+    "path": "releases/trail-supply-redis-reconciled-v2.json"
+  },
+  "transport": "unchanged Python default verified TLS; existing direct GitHub/registry adapters",
+  "tls": [
+    {
+      "host": "api.github.com",
+      "verified": true,
+      "protocol": "TLSv1.3",
+      "leafNotAfter": "Mar 26 00:16:15 2027 GMT",
+      "leafSha256": "876a280bf6aea1f7e9ecdaedab7c9fe5a77fab64e24134e1b126efa204a5bb26"
+    },
+    {
+      "host": "auth.docker.io",
+      "verified": true,
+      "protocol": "TLSv1.3",
+      "leafNotAfter": "Mar  4 19:05:06 2027 GMT",
+      "leafSha256": "704995c28be15827ba37660a14032a490fc4f121549d85207e22db77553a49f8"
+    },
+    {
+      "host": "registry-1.docker.io",
+      "verified": true,
+      "protocol": "TLSv1.3",
+      "leafNotAfter": "Mar 10 23:59:59 2027 GMT",
+      "leafSha256": "aaabbb8bdfd56b6ee192aefdd989dd35d11c9a337c7822ae00dd3fd068fadf48"
+    }
+  ],
+  "runtimeExecuted": false,
+  "imagePullExecuted": false,
+  "exitCode": 0,
+  "offlineValidation": {
+    "result": "offline_rules_passed",
+    "exitCode": 0
+  },
+  "redisMetadataObservation": {
+    "redisObservationVersion": 1,
+    "manifest": "sha256:1cf73a2f04808e55a8bd2f5706c2aa0ebb0f71938f93deb7af79f48311cd5cb9",
+    "config": "sha256:98c6ca8f397f86e469be752c3e7ed5eb8b17f2479840cb69a2e413037038e9f4",
+    "platform": "linux/amd64",
+    "canonicalRepository": "docker.io/dmitryzhuravlev/online-shop-redis-cart",
+    "upstreamRepository": "docker.io/library/redis",
+    "publicationStatus": "pending",
+    "predicates": {
+      "availability": true,
+      "integrity": true,
+      "platform": true,
+      "equality": true
+    },
+    "predicateMeaning": "true=verified; false=not established by this observation",
+    "eligibility": false,
+    "scope": "Manifest/config metadata only; no layers, pull, provenance signature or release approval.",
+    "remaining": [
+      "Pinned AML publicationStatus=pending",
+      "No reviewed publication-status reconciliation",
+      "No verified publisher signature or SDP attestation"
+    ],
+    "exitCode": 0
+  },
+  "githubPreflight": {
+    "attemptId": "4d9a7b579fc1497aa1cb137ba6c51ef2",
+    "candidateSha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05",
+    "contextSha256": "db59b4947cc665cc5f88e76d4a6cf44854ecf931113347f0692da01ea28a372d",
+    "authorizationObservedAtUtc": "2026-12-27T15:28:46.929159+00:00",
+    "freshnessRule": "issue-19-event-bound-v1",
+    "limitation": "No guarantee against revocation after observation; not release or runtime approval."
+  },
+  "finishedAtUtc": "2026-12-27T15:28:47.838208+00:00",
+  "elapsedSeconds": 16.859,
+  "limitations": [
+    "Read-only observation only; not a runtime admission or reusable authorization",
+    "Redis helper retains its original standalone pending/eligibility fields; scoped reconciliation is validated separately",
+    "No layers, image pull, runtime, release approval or deployment authorization"
+  ]
+}

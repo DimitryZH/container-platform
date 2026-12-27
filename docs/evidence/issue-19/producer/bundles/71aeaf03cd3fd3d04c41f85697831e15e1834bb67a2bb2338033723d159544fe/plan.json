@@ -1,0 +1,340 @@
+{
+  "components": [
+    {
+      "buildArguments": {
+        "SKAFFOLD_GO_GCFLAGS": "",
+        "SOURCE_REVISION": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+      },
+      "buildContext": "src/frontend",
+      "copySources": [
+        "go.mod",
+        "go.sum",
+        ".",
+        "templates",
+        "static"
+      ],
+      "dockerfile": "src/frontend/Dockerfile",
+      "dockerfileSha256": "e8e6ab9d4b52adfb20567df769ec5ee793715900e732d786a4f85fa84bb2ea88",
+      "dockerignore": [
+        "vendor/"
+      ],
+      "id": "frontend",
+      "inputs": [
+        {
+          "path": "src/frontend/.dockerignore",
+          "sha256": "e15b1b0e0f10012abb6f06891455da689a7a4ff323b70ce46144d8611b7d4d8a"
+        },
+        {
+          "path": "src/frontend/.gitkeep",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "src/frontend/Dockerfile",
+          "sha256": "e8e6ab9d4b52adfb20567df769ec5ee793715900e732d786a4f85fa84bb2ea88"
+        },
+        {
+          "path": "src/frontend/README.md",
+          "sha256": "0a7715b67678e8ba5653e10a78dd379c399dda9f31e2c26fb145b4d6981f4d5c"
+        },
+        {
+          "path": "src/frontend/deployment_details.go",
+          "sha256": "7e034f458b92198237f01f29a2129829456b06a009065149a36595dc7f6f0969"
+        },
+        {
+          "path": "src/frontend/genproto.sh",
+          "sha256": "854723fde6c8b3674f49134890b30788cad972a3f7ee32f36c631b4bc5cb881f"
+        },
+        {
+          "path": "src/frontend/genproto/demo.pb.go",
+          "sha256": "799971d468d1e66e0d7fce8930ce74f8f1c894bf8425c50cad44c2a9b40cd9af"
+        },
+        {
+          "path": "src/frontend/genproto/demo_grpc.pb.go",
+          "sha256": "70bb93b42e93399bf30d9971b6568244d0fa2eb1cb4757f967354810601dc916"
+        },
+        {
+          "path": "src/frontend/go.mod",
+          "sha256": "6aa65d8bdb87f2b54d9eb7e0a76a0c914f063e487b2733ddfc79186b007726ae"
+        },
+        {
+          "path": "src/frontend/go.sum",
+          "sha256": "e9e006043c492dad4b493e608b60527471a951808a5bd9e0ed76572d34874d9a"
+        },
+        {
+          "path": "src/frontend/handlers.go",
+          "sha256": "63e9c23a341f5e66d50dc5490841b03203977c997371d0bf48940f2fbbe0c9c3"
+        },
+        {
+          "path": "src/frontend/main.go",
+          "sha256": "e816286f96c059ac25f30bd8131e800c762b2270f51cbdd7ffe1d823aced87d9"
+        },
+        {
+          "path": "src/frontend/middleware.go",
+          "sha256": "31ba12b7ca49f4d4a7666da9bcd770d8c8260e52b90023a5c26e774cc9a0361e"
+        },
+        {
+          "path": "src/frontend/money/money.go",
+          "sha256": "0fbc88a9b0ed94a94f22e853850b15f693c3a13b2ac1add443e2ccd70db0e83c"
+        },
+        {
+          "path": "src/frontend/money/money_test.go",
+          "sha256": "e28ed8c745887282862aee796d5266007855b28bf67871b1f37a5eb10fe02fdb"
+        },
+        {
+          "path": "src/frontend/packaging_info.go",
+          "sha256": "06e4dae41bd1169ddefcca47486a02a586df2cf4ef9ae30d8dbf6aebb6747116"
+        },
+        {
+          "path": "src/frontend/rpc.go",
+          "sha256": "656d019a11d885bdeb02574d5cc9f7c941beab23de976474f6e0e3b2e96ba56d"
+        },
+        {
+          "path": "src/frontend/static/branding/trail-supply-icon.png",
+          "sha256": "6f443bc356a5c5806513f46bdc787e47516b917f726538e3cb677c56e5328c74"
+        },
+        {
+          "path": "src/frontend/static/branding/trail-supply-logo.png",
+          "sha256": "9fe346af23593c671df201632ebcf53f6e86718d92393c411ca2dd2af0101219"
+        },
+        {
+          "path": "src/frontend/static/favicon-cymbal.ico",
+          "sha256": "f7ebfa829ea118ed7bf1650eee7f07da8ca72a3eea48ef55a1118e08605c8faf"
+        },
+        {
+          "path": "src/frontend/static/favicon.ico",
+          "sha256": "2bf3262a6f9f3d8a4a4ba824181b968320b4788a5c9675a4f4eedb53c0b3193e"
+        },
+        {
+          "path": "src/frontend/static/icons/Cymbal_NavLogo.svg",
+          "sha256": "641f4a2561aa55a772baba08923ce09ebaa5fcb8d17034797785ad9a7abb6342"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_Advert2.svg",
+          "sha256": "b9bd89869e9cb8f748f1d952024c9c750961c338fd3c1d6070cf784fec4409c3"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_CartIcon.svg",
+          "sha256": "1ec485f472c27bb577df95f51f5629a88fb980aa52196c0954abf14e22dbc823"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_CheckOutIcon.svg",
+          "sha256": "6eea0b1d9d47bc6ba7765247dcf1a0230f794f8a5a529ebcadb3a96a1259e98d"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_CurrencyIcon.svg",
+          "sha256": "57a699d912c160b15062cf4c3be18d5bd9458215a8ac5828662ce5a710d00343"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_DownArrow.svg",
+          "sha256": "5fe6a77411991068deda6f3fe05e047dbda51beacbb5ade1b7f610dd02563646"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_FacebookIcon.svg",
+          "sha256": "9aeee538054e67d6e85765039c6d850136b343592e8059be73190427c619c60a"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_GooglePlayIcon.svg",
+          "sha256": "1d3d9c2badfc003bbe879fb5a42c3c1b2bf75c3c96e207da16e707edc819d65c"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_HelpIcon.svg",
+          "sha256": "9066f8af3e5c4011d883ed66f96da6b97fbaf45fa664a9043b7b40654d5d856b"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_HeroLogo.svg",
+          "sha256": "097b93b3a1ab408c367e5a525121ae6a1ba53b42b5e30a257cc9ea87d9e9ba5a"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_HeroLogoMaroon.svg",
+          "sha256": "d71c20858feca58090fe5604e66425705c6f672e2bf36e31d7043a6d599ea6b0"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_InstagramIcon.svg",
+          "sha256": "8595ce8efebc4eeb6956f06c5d0487904894b10d8594e98da617bf3293035fa8"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_KitchenwareOffer.svg",
+          "sha256": "8c129ed2635679d76076a199f2102810b69d754b352533b0739cc7aec993a93c"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_NavLogo.svg",
+          "sha256": "e3047ee6a4621aff5d2d4284cc263c046de808ad8a953d751c87ffbe94dd32fb"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_PinterestIcon.svg",
+          "sha256": "707aa1ea30981a31a5ac0566f0dd6950eb53b3d722507a2d21dc04903bc790f8"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_ProfileIcon.svg",
+          "sha256": "13f10e5ad70ba89ae751d26f6c8b1683e8c889ce9613a79c49bfcc4e4096665c"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_SearchIcon.svg",
+          "sha256": "848e39b2ceecc9257037aa64f7d735676a565c51577ebd452932884ac80ae41a"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_TwitterIcon.svg",
+          "sha256": "5a363c655888ca0bae33fc162ef8f738175f16c5df640fdaf67691ca0fc68e63"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_UpDownControl.svg",
+          "sha256": "8209202982500705a97416a3e8997e57d44ae55d210c4fa6cd4db49a09a47a6c"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_WandIcon.svg",
+          "sha256": "63065183e5d1ccc97cbe22ca43b0c983e8d402ab55db1a0cda94cb649e3135c6"
+        },
+        {
+          "path": "src/frontend/static/icons/Hipster_YoutubeIcon.svg",
+          "sha256": "eb1ef8e04ae5322c67d87f6088cce9849d2e27ae8b2c11fd11d5eb479b7b8dba"
+        },
+        {
+          "path": "src/frontend/static/images/credits.txt",
+          "sha256": "baef2840f66014b3c1363ba291e533b448b0858f225ac5e816b74c37976beef3"
+        },
+        {
+          "path": "src/frontend/static/images/hero/mountain-campsite.jpg",
+          "sha256": "fddc2b1ce7727ed5b631453585cc5d67c05aa6a1a80018007f216543e95cc487"
+        },
+        {
+          "path": "src/frontend/static/images/lifestyle/camping-at-dusk.jpg",
+          "sha256": "c2db35e3c7b8b7082494a298fde5ffc071e8fe656479c386d3113ced1aed2613"
+        },
+        {
+          "path": "src/frontend/static/images/lifestyle/forest-trail.jpg",
+          "sha256": "1920543a9ce494634c1692802f0f9cb192e464d21205da96e3bd4bea100c8ce2"
+        },
+        {
+          "path": "src/frontend/static/images/lifestyle/hiking-mountain-view.jpg",
+          "sha256": "d4202f81d0f82707c7505bfe3b32b669aed5ae0615a25f8f4aa58cd6e4a8107f"
+        },
+        {
+          "path": "src/frontend/static/images/lifestyle/outdoor-essentials.jpg",
+          "sha256": "f5360ef7e2a85630b356e9a08c5ccf9888d9d87cb54896ce0d606c9ec1b1a5f4"
+        },
+        {
+          "path": "src/frontend/static/img/products/alpine-2p-tent.jpg",
+          "sha256": "edc9ec851d95668118a3ddd94490a6676623beb035976576b7f087d13f74a510"
+        },
+        {
+          "path": "src/frontend/static/img/products/basecamp-sleeping-bag.jpg",
+          "sha256": "711ea5a06d889ad475ead89b14fd9eabe75448aa8c4be5c71e32a11bd0fb7649"
+        },
+        {
+          "path": "src/frontend/static/img/products/expedition-camp-stove.jpg",
+          "sha256": "eb0181ead10f52cc559828ac0c8bce55d52bac2e5124ab6910e8a85a939c1f8b"
+        },
+        {
+          "path": "src/frontend/static/img/products/pathfinder-headlamp.jpg",
+          "sha256": "5d79320a257eff58618fd63ecda45748ff9b3aca85ba371b54e24bc49d20aa40"
+        },
+        {
+          "path": "src/frontend/static/img/products/restpoint-sleeping-pad.jpg",
+          "sha256": "28a0193450d420536e3fdb03381ccb56caeed4d2e2f6c4b2899ac9c27e72e31a"
+        },
+        {
+          "path": "src/frontend/static/img/products/ridge-insulated-bottle.jpg",
+          "sha256": "63cea729606a5fc81a0cd0b43e154d56d112d4033ff371abc55baccd7cdfa592"
+        },
+        {
+          "path": "src/frontend/static/img/products/summit-45l-backpack.jpg",
+          "sha256": "e8eec0db04f0641cb70f7aadd0861f9764f840276400f5a6d9fd4780d4796914"
+        },
+        {
+          "path": "src/frontend/static/img/products/trail-lantern.jpg",
+          "sha256": "c9471bcb2a168b1c9e72a60b719ba43137eb70c8a42fa2088ed5998051b3dec4"
+        },
+        {
+          "path": "src/frontend/static/img/products/traverse-trekking-poles.jpg",
+          "sha256": "575b24f471ae517ea1fbe1830b11c10da9069d121a8fae8f912560a22b2bffa8"
+        },
+        {
+          "path": "src/frontend/static/styles/bot.css",
+          "sha256": "b5be6e8e24324ae539522caa5becb9b2dfedcd8a84c1cd0d6777a40185cfef3d"
+        },
+        {
+          "path": "src/frontend/static/styles/cart.css",
+          "sha256": "495502ffc2947d881473209675641a719c1a194dd4c0dd44322c332699ae2da3"
+        },
+        {
+          "path": "src/frontend/static/styles/order.css",
+          "sha256": "c4fafa4566b6bd66541e240d5455f5d9b0ba38b4173fe57715edebcbe3288683"
+        },
+        {
+          "path": "src/frontend/static/styles/styles.css",
+          "sha256": "73abeebfb398e1b4380b5209213e5e3948bfd105436285b21c90645846b998dd"
+        },
+        {
+          "path": "src/frontend/telemetry.go",
+          "sha256": "2e8de2280bb85f4038161750019d4286c32dc743ee165c4c725db54ce0cb8fe5"
+        },
+        {
+          "path": "src/frontend/telemetry_test.go",
+          "sha256": "a004fe8355278d7ea27d01f5a378e8cff6269619c8856518ed0399d98029a317"
+        },
+        {
+          "path": "src/frontend/templates/ad.html",
+          "sha256": "2df1a1ba36369aa51122ee36b9858d67919413d16b868d1ce2ab3559029eba05"
+        },
+        {
+          "path": "src/frontend/templates/assistant.html",
+          "sha256": "6654164400820aef315cc7a33182370e0b24a8e061744155e43e9acbcb6c3a69"
+        },
+        {
+          "path": "src/frontend/templates/cart.html",
+          "sha256": "bada1399e725311304da4af26747c46f6c3145fd5d5dbe5e444081b28c07f368"
+        },
+        {
+          "path": "src/frontend/templates/error.html",
+          "sha256": "15db08ad1c00c777fda871572c223f0ead2b240690fdde81f8affc1d0a7ffbc3"
+        },
+        {
+          "path": "src/frontend/templates/footer.html",
+          "sha256": "233421ff5b43bb4914389c284bb5c2bdd7ae014b843a9ea33f83bff210cdf804"
+        },
+        {
+          "path": "src/frontend/templates/header.html",
+          "sha256": "122e1cc6ba524ade4ffb904cd0791918853a9d14269666eccaea9b4aa34bf52a"
+        },
+        {
+          "path": "src/frontend/templates/home.html",
+          "sha256": "dd68abb596e5fca063058f0c7d31337614c70df8336645bdd161c6c6171c5994"
+        },
+        {
+          "path": "src/frontend/templates/order.html",
+          "sha256": "14e52792c2fdf2809d137cf8716fe902d957257187a210e465f70fc5fe20a0c1"
+        },
+        {
+          "path": "src/frontend/templates/product.html",
+          "sha256": "1c199f72388ec9988da7913a0adbcb7df8e43ea2f905e35405569941b342016c"
+        },
+        {
+          "path": "src/frontend/templates/recommendations.html",
+          "sha256": "4c0a38b51f8355a8c40aac096801cda445eda648877962cbdbec207c7bc2b583"
+        },
+        {
+          "path": "src/frontend/templates_test.go",
+          "sha256": "2bcdc9e5b1186335cf974eb7742c29dc6256a6b9b8285ad3a32c832e9a16d59a"
+        },
+        {
+          "path": "src/frontend/validator/validator.go",
+          "sha256": "d642033b0f742c2477ee9a6dbdadf3b43006f4eecc259152164b6d0f7d8014c1"
+        },
+        {
+          "path": "src/frontend/validator/validator_test.go",
+          "sha256": "fcd04ea0f21cd70947dc9139b5799b9a28ced1d45b3052f2359641e777e1a0a0"
+        }
+      ],
+      "preparation": [],
+      "sourcePath": "src/frontend",
+      "target": null
+    }
+  ],
+  "contractVersion": 1,
+  "planVersion": 1,
+  "platform": "linux/amd64",
+  "repository": "https://github.com/DimitryZH/application-modernization-lab",
+  "sourceRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "toolingRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+  "workloadPath": "workloads/trail-supply"
+}
