@@ -1,0 +1,173 @@
+"""Explicit one-off evidence capture, not a packaged backend or TLS fallback.
+
+Run only for an authorized read-only observation. This text attachment preserves
+the procedure used to create the adjacent sanitized record. No image layers,
+Docker Engine, system trust changes, candidate changes or runtime are involved.
+"""
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import time
+from urllib.parse import urlsplit
+
+from container_platform import registry as hub
+from container_platform.validation import git_read, resolve_inventory, strict_json
+
+
+def utc():
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+class SchannelCapture(hub.Transport):
+    """Explicit native Windows trust for this capture; never an automatic retry backend."""
+
+    def __init__(self):
+        # No OpenSSL opener: this explicit capture uses only Schannel.
+        if any(os.environ.get(key) for key in ("CURL_CA_BUNDLE", "SSL_CERT_FILE", "SSL_CERT_DIR")):
+            raise RuntimeError("CA overrides are not supported by this native-trust capture.")
+        self.environment = {k: v for k, v in os.environ.items() if k != "SSLKEYLOGFILE"}
+        version = subprocess.check_output(["curl.exe", "--disable", "--version"], timeout=5).decode("utf-8")
+        if "Schannel" not in version.splitlines()[0]:
+            raise RuntimeError("This capture requires the Windows Schannel curl build.")
+        self.version = version.splitlines()[0]
+        self.requests, self.payloads = [], {}
+
+    def exchange(self, url, headers, limit, budget):
+        # Parent Transport.get retains origin/challenge/redirect/retry/budget guards.
+        timeout = min(hub.TIMEOUT, budget.remaining())
+        config = "url = " + json.dumps(url) + "\n"
+        config += "".join("header = " + json.dumps(k + ": " + v) + "\n" for k, v in headers.items())
+        started = time.monotonic()
+        result = subprocess.run([
+            "curl.exe", "--disable", "--noproxy", "*", "--http1.1", "--silent", "--show-error",
+            "--include", "--connect-timeout", "5", "--max-time", str(timeout),
+            "--max-filesize", str(limit), "--config", "-",
+        ], input=config.encode("utf-8"), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            timeout=timeout + 2, check=False, env=self.environment)
+        # Authorization is sent only via stdin, never process arguments or saved output.
+        if result.returncode:
+            code = ("registry_tls_error" if result.returncode in (35, 51, 58, 60, 77, 83, 90, 91)
+                    else "registry_timeout" if result.returncode == 28
+                    else "registry_response_too_large" if result.returncode == 63
+                    else "registry_network_error")
+            raise hub.RegistryFailure(code)
+        if len(result.stdout) > limit + 128 * 1024:
+            raise hub.RegistryFailure("registry_response_too_large")
+        head, separator, body = result.stdout.partition(b"\r\n\r\n")
+        if not separator:
+            raise hub.RegistryFailure("registry_malformed_response")
+        lines = head.decode("iso-8859-1").split("\r\n")
+        status, parsed = int(lines[0].split()[1]), {}
+        for line in lines[1:]:
+            if ":" not in line:
+                raise hub.RegistryFailure("registry_malformed_response")
+            key, value = line.split(":", 1)
+            key, value = key.lower(), value.strip()
+            if key in parsed and key in ("content-type", "content-encoding", "docker-content-digest", "content-length", "www-authenticate", "location"):
+                raise hub.RegistryFailure("registry_malformed_response")
+            parsed[key] = value
+        if parsed.get("content-encoding", "identity") != "identity" or len(body) > limit:
+            raise hub.RegistryFailure("registry_malformed_response")
+        if status == 200 and "content-length" in parsed and int(parsed["content-length"]) != len(body):
+            raise hub.RegistryFailure("registry_malformed_response")
+        host = urlsplit(url).hostname
+        self.requests.append({"host": host, "httpStatus": status, "finishedAtUtc": utc(),
+                              "elapsedSeconds": round(time.monotonic() - started, 3)})
+        if status == 200 and host != "auth.docker.io":
+            self.payloads["sha256:" + hashlib.sha256(body).hexdigest()] = body
+        return hub.Response(status, parsed, body if status == 200 else b"")
+
+
+def capture(repository, output):
+    start, started = time.monotonic(), utc()
+    revision = git_read(repository, "rev-parse", "HEAD").stdout.decode("ascii").strip()
+    inputs, contracts = [], {}
+    expected = {"redis.source-v2.json": "050c315a444a936eacc31da9b5409810f3be8bfd1a986fcd0faae16d0653c37a",
+                "redis.runtime.json": "12324ccfae81d46eaead0f17f7fa2453e9b293fd647382252b60bcd2a0e41682"}
+    for name, digest in expected.items():
+        path = "docs/evidence/issue-19/aml/" + name
+        data = resolve_inventory(repository, {"revision": revision, "path": path}, evidence=True)
+        actual = hashlib.sha256(data).hexdigest()
+        if actual != digest:
+            raise RuntimeError("Pinned input hash mismatch; no registry request made.")
+        inputs.append({"containerRevision": revision, "path": path, "sha256": actual})
+        contracts[name] = strict_json(data)
+    source, runtime = contracts["redis.source-v2.json"], contracts["redis.runtime.json"]
+    manifest_digest, config_digest = source["canonical"]["manifestDigest"], runtime["configDigest"]
+    assert source["upstream"]["manifestDigest"] == manifest_digest
+    assert source["upstream"]["configDigest"] == config_digest
+    assert source["platform"] == runtime["platform"] == "linux/amd64"
+    transport, run, repositories = SchannelCapture(), hub.RunBudget(), []
+    for role in ("canonical", "upstream"):
+        repository_name = source[role]["repository"]
+        row = {"role": role, "repository": repository_name, "reference": repository_name + "@" + manifest_digest,
+               "availability": "unverified", "integrity": "unverified", "platform": "unverified"}
+        try:
+            client = hub.HubClient(repository_name, transport, hub.ComponentBudget(run))
+            manifest, media_type = client.object(manifest_digest, "manifest")
+            row["availability"] = "manifest_available"
+            if media_type not in hub.MANIFESTS:
+                raise hub.RegistryFailure("registry_kind_mismatch")
+            config_descriptor = hub.descriptor(manifest.get("config"), hub.CONFIGS)
+            if config_descriptor["digest"] != config_digest:
+                raise hub.RegistryFailure("registry_digest_mismatch")
+            hub.check_manifest(client, manifest, "linux/amd64")
+            row.update(availability="manifest_and_config_available", integrity="verified_exact_bytes", platform="linux/amd64")
+            row["manifest"] = {"expectedDigest": manifest_digest, "observedDigest": manifest_digest,
+                               "sizeBytes": len(transport.payloads[manifest_digest]), "mediaType": media_type}
+            row["config"] = {"expectedDigest": config_digest, "observedDigest": config_digest,
+                             "sizeBytes": len(transport.payloads[config_digest]), "mediaType": config_descriptor["mediaType"]}
+            row["manifest"]["observedDigest"] = "sha256:" + hashlib.sha256(transport.payloads[manifest_digest]).hexdigest()
+            row["config"]["observedDigest"] = "sha256:" + hashlib.sha256(transport.payloads[config_digest]).hexdigest()
+        except hub.RegistryFailure as error:
+            row["diagnostic"] = error.code
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            row["diagnostic"] = "bounded_transport_execution_error"
+        repositories.append(row)
+    verified = all(row["integrity"] == "verified_exact_bytes" for row in repositories)
+    record = {"consumerRedisVerificationVersion": 1, "startedAtUtc": started, "finishedAtUtc": utc(),
+              "elapsedSeconds": round(time.monotonic() - start, 3), "implementationRevision": revision,
+              "recorderPath": "docs/evidence/issue-19/consumer/capture-source.py.txt",
+              "recorderSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              "pythonVersion": platform.python_version(), "inputs": inputs,
+              "amlHandoffRevision": "b9f7f5ca943de284cc751441586aa8fb3a47fc99",
+              "transport": {"backend": "Windows Schannel", "curlVersion": transport.version,
+                            "certificateVerification": True, "hostnameVerification": True,
+                            "trustSource": "Windows native CA store; unchanged",
+                            "revocation": "Schannel defaults; no relaxation flags",
+                            "proxy": "disabled", "curlrc": "disabled", "credentials": "anonymous scoped bearer tokens in memory only",
+                            "selection": "explicit diagnostic capture; no fallback or packaged transport change"},
+              "bounds": {"ioSeconds": hub.TIMEOUT, "componentSeconds": hub.COMPONENT_SECONDS,
+                         "runSeconds": hub.RUN_SECONDS, "manifestBytes": hub.MAX_BYTES["manifest"],
+                         "configBytes": hub.MAX_BYTES["config"], "componentRequests": hub.MAX_COMPONENT_REQUESTS,
+                         "runRequests": hub.MAX_RUN_REQUESTS, "configRedirectHops": 2},
+              "repositories": repositories, "equality": {"manifest": verified, "config": verified,
+                "basis": "Both repositories returned bytes matching the same pinned manifest/config SHA-256; no JSON reserialization"},
+              "requests": transport.requests, "metadataVerificationPassed": verified,
+              "pinnedPublicationStatus": source["publicationStatus"], "ordinaryEligibility": False,
+              "limitations": ["Point-in-time metadata observation, not publisher approval or future retention",
+                              "No image layers, image pull, tag/index resolution, runtime or telemetry verification",
+                              "No provenance payload/signature, publisher identity or SDP attestation verification",
+                              "Does not reconcile or overwrite pinned publicationStatus=pending",
+                              "Candidate/equality predicates and production TLS policy are unchanged"],
+              "sanitization": "No tokens, headers, signed URLs, raw image config/environment, machine paths or credentials retained"}
+    destination = Path(output)
+    with destination.open("xb") as stream:
+        stream.write((json.dumps(record, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+    print(json.dumps({"record": destination.as_posix(), "recordSha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
+                      "metadataVerificationPassed": verified, "startedAtUtc": started, "finishedAtUtc": record["finishedAtUtc"]}))
+    return 0 if verified else 1
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repository", required=True)
+    parser.add_argument("--output", required=True)
+    arguments = parser.parse_args()
+    raise SystemExit(capture(arguments.repository, arguments.output))

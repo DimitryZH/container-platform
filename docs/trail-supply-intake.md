@@ -94,6 +94,13 @@ TLS fallback, image pull, mirror publication or status update was performed.
 Source/Dockerfile/Official Images references and unsigned provenance are recorded
 by AML; their presence is not an independent signature verification.
 
+A fresh [consumer verification record](evidence/issue-19/consumer/redis-verification.json)
+now confirms point-in-time canonical/upstream manifest/config equality through
+explicit verified Schannel capture. The failed Python observation above remains
+historical. See the [Redis reconciliation and TLS provisioning proposal](redis-reconciliation-proposal.md)
+for owner decisions, exact scope and the unchanged ordinary eligibility blockers.
+This record changes neither pinned `publicationStatus=pending` nor the candidate.
+
 ## Ephemeral Redis storage equivalence
 
 The reviewed model keeps one serving Redis instance, UID/GID 1000:1000,
