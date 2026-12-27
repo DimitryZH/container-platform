@@ -138,8 +138,11 @@ def render(candidate_path, repository, profile_name, output, *, inspection_only=
                      Path(str(files("container_platform.schemas").joinpath("release-v" + str(candidate["schemaVersion"]) + ".schema.json"))),
                      Path(str(files("container_platform.profiles").joinpath(profile_name + ".json")))]
         protected.extend(Path(str(files("container_platform.schemas").joinpath(f"release-v{version}.schema.json"))) for version in (1, 2))
+        protected.append(Path(str(files("container_platform.schemas").joinpath("redis-reconciliation-v1.schema.json"))))
         protected.extend(Path(str(files("container_platform.profiles").joinpath(name + ".json"))) for name in (PROFILE, trail.PROFILE))
-        evidence_roots = [Path(repository) / "docs/evidence/issue-19" / kind for kind in ("producer", "aml")]
+        evidence_roots = [Path(repository) / "docs/evidence/issue-19" / kind for kind in ("producer", "aml", "consumer", "reconciliation")]
+        protected.extend(p for root in evidence_roots for p in root.rglob("*") if p.is_file())
+        protected.append(Path(repository) / "docs/redis-reconciliation-proposal.md")
         if (destination.is_symlink() or any(destination.resolve().is_relative_to(p.resolve()) for p in evidence_roots)
                 or any(destination.resolve() == p.resolve() or (destination.exists() and p.exists() and destination.samefile(p)) for p in protected)):
             raise Failure("output_is_input", "Output must not replace an input or packaged resource.")

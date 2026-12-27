@@ -3,6 +3,12 @@
 Related to #19. Current work belongs to Milestone 4. No runtime acceptance,
 release approval, GKE acceptance or issue completion is claimed.
 
+The additive [Redis reconciliation](redis-reconciliation.md) now introduces a
+separate immutable dependency input and verified scoped owner-decision snapshot.
+Historical statements below about pending Redis describe the preserved original
+branch/candidate. The new branch computes historical effective predicates; fresh
+online admission and runtime/release/deployment decisions remain separate.
+
 ## Immutable inputs
 
 Application `trail-supply/v1.0.0` resolves to

@@ -19,7 +19,7 @@ from .smoke_transport import Docker, Session, SmokeError, remaining
 from .validation import Failure, strict_json
 
 
-LIMITS = {"total": 1200, "prerequisites": 30, "pull": 600, "startup": 120,
+LIMITS = {"total": 1200, "prerequisites": 30, "admission": 330, "pull": 600, "startup": 120,
           "readiness": 180, "smoke": 60, "load": 75, "diagnostics": 20, "cleanup": 120}
 EXIT = {"success": 0, "validation_failed": 1, "application_failure": 1,
         "execution_error": 2, "timeout": 3, "interrupted": 130}
@@ -55,7 +55,7 @@ def port_available():
         raise SmokeError("frontend_port_unavailable") from None
 
 
-def prerequisites(docker, images, deadline, *, trail_profile=False):
+def prerequisites(docker, images, deadline, *, trail_profile=False, bind_engine=False):
     server = decoded(checked(docker.raw(["version", "--format", "{{json .Server}}"], deadline), "docker_engine_unavailable"))
     if not isinstance(server, dict) or server.get("Os") != "linux" or server.get("Arch") not in ("amd64", "x86_64"):
         raise SmokeError("runtime_platform_unsupported")
@@ -79,6 +79,13 @@ def prerequisites(docker, images, deadline, *, trail_profile=False):
     if len(ports) != 1 or ports[0].get("host_ip") != "127.0.0.1" or str(ports[0].get("published")) != "8080" or ports[0].get("target") != 8080:
         raise SmokeError("runtime_model_mismatch")
     port_available()
+    context = {"endpoint": endpoint, "server": server, "composeSha256": hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()}
+    if bind_engine:
+        engine = decoded(checked(docker.raw(["info", "--format", "{{json .ID}}"], deadline), "docker_engine_identity_unavailable"))
+        require(isinstance(engine, str) and 0 < len(engine) <= 128, "docker_engine_identity_unavailable")
+        context["engineId"] = engine
+        context["transportEnvironment"] = {key: docker.env.get(key) for key in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_TLS_VERIFY", "DOCKER_CERT_PATH")}
+    return context
 
 
 def service_state(docker, images, deadline):
@@ -235,7 +242,34 @@ def run(candidate_path, repository, profile, *, execute=False, inspection_only=F
                 from .validation import resolve_inventory
                 index = verify(lambda p: resolve_inventory(repository, {"revision": candidate["inventory"]["revision"], "path": p}, evidence=True))
                 configs = trail.expected_configs(index)
-            stage("prerequisites", lambda deadline: prerequisites(docker, images, deadline, trail_profile=is_trail))
+            runtime_context = {}
+            reconciled = bool(candidate.get("dependencies", {}).get("redis-cart", {}).get("reconciliation"))
+            def preconditions(deadline):
+                runtime_context.update(prerequisites(docker, images, deadline, trail_profile=is_trail, bind_engine=reconciled) or {})
+            stage("prerequisites", preconditions)
+            if candidate.get("dependencies", {}).get("redis-cart", {}).get("reconciliation"):
+                from .dependency import Admission
+                from .redis_check import observe
+                def admit(deadline):
+                    # Existing verifiers bound network work to 90s + 180s. Start
+                    # neither unless the stage/global deadline preserves that
+                    # entire bound plus room for the final context check.
+                    if remaining(deadline, clock) < 300:
+                        raise SmokeError("dependency_admission_budget_insufficient", "timeout")
+                    context = {"mode": "runtime", "project": project, "profile": profile, "engine": runtime_context,
+                               "dependency": candidate["dependencies"]["redis-cart"]["reconciliation"], "inventory": candidate["inventory"]}
+                    admission = Admission(data, context)
+                    remaining(deadline, clock)
+                    current = observe()
+                    report["redisAdmissionObservation"] = current
+                    if current["exitCode"]:
+                        raise SmokeError("dependency_registry_admission_failed")
+                    # Inputs/context must still match immediately before the first mutation.
+                    refreshed = prerequisites(docker, images, deadline, trail_profile=is_trail, bind_engine=True)
+                    context = dict(context, engine=refreshed)
+                    remaining(deadline, clock)
+                    report["dependencyAdmission"] = admission.consume(snapshot.read_bytes(), context, admission.attempt)
+                stage("admission", admit)
             if project_ready is not None:
                 # Persist exact cleanup identity only after confirming no name collision,
                 # and before any image pull or startup can be interrupted.
@@ -280,7 +314,10 @@ def run(candidate_path, repository, profile, *, execute=False, inspection_only=F
         except SmokeError as failure:
             report.update(runtimeOutcome=failure.outcome, exitCode=EXIT[failure.outcome])
             report["diagnostics"].append(failure.code)
-        except (OSError, Failure):
+        except Failure as failure:
+            report.update(runtimeOutcome="execution_error", exitCode=2)
+            report["diagnostics"].append(failure.code)
+        except OSError:
             report.update(runtimeOutcome="execution_error", exitCode=2)
             report["diagnostics"].append("runtime_input_or_io_failed")
         finally:

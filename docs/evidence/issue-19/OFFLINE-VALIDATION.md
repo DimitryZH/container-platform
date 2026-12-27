@@ -77,3 +77,31 @@ serializable failure reports and interruption/timeout cleanup.
 Redis eligibility, TLS transport/policy, pinned producer/AML evidence and the
 diagnostic candidate were not changed. No Docker, application or load execution
 was performed for these fixes. PR #20 remains Draft; issue #19 is not complete.
+
+## Additive Redis reconciliation follow-up
+
+The separately approved [reconciliation implementation](../../redis-reconciliation.md)
+adds an immutable AML dependency input and owner-decision snapshot. Earlier
+observations above retain their historical meaning. Original pending contracts,
+consumer capture/proposal and producer evidence remain unchanged; the preserved
+diagnostic candidate still returns the same two Redis failures.
+
+The additive v2 candidate computes historical publication/equality predicates
+only after immutable intake verification. Offline eligibility does not claim
+current authorization, availability, runtime acceptance or release approval.
+Fresh authorization checks are mandatory in the existing online Release check
+and future runtime admission. Local default Python GitHub HTTPS fails closed with
+`dependency_api_tls` (certificate expired, verify code 10); the separately named
+trusted connector observation does not introduce a packaged transport fallback.
+
+Regression tests use fake GitHub/registry/Engine adapters and cover identity,
+hash/reference/platform and authority/PR/review/HEAD/merge mismatches, missing or
+changed decisions, COMMENTED explicit acceptance, dismissal/withdrawal/ambiguity,
+pagination/changed observations, sanitized API failures, invocation replay and
+context changes. Installed-wheel checks include the new closed reconciliation
+schema and verifier outside the checkout. No live runtime or load was executed.
+
+Final reviewed-wheel validation passed on local Python 3.13: 135 offline tests
+(one Windows symlink-privilege skip), packaged v1/v2/reconciliation schemas,
+installed verifier, module/console interfaces and profile/no-runtime regressions.
+`git diff --cached --check` passed. New-head CI is observed separately after push.

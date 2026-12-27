@@ -41,6 +41,10 @@ def check(repository, wheel_directory):
         resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.schemas').joinpath('release-v2.schema.json').read_text(encoding='utf-8'), end='')"], outside, env)
         if resource != (repo / "schemas/release-v2.schema.json").read_text(encoding="utf-8"):
             raise RuntimeError("Packaged v2 schema differs from the canonical source.")
+        resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.schemas').joinpath('redis-reconciliation-v1.schema.json').read_text(encoding='utf-8'), end='')"], outside, env)
+        if resource != (repo / "schemas/redis-reconciliation-v1.schema.json").read_text(encoding="utf-8"):
+            raise RuntimeError("Packaged reconciliation schema differs from the canonical source.")
+        run([python, "-c", "from container_platform.dependency import verify; from pathlib import Path; import sys; verify(lambda p: (Path(sys.argv[1])/p).read_bytes())", str(repo)], outside, env)
         intake = json.loads(run([python, "-m", "container_platform.intake", "--repository", str(repo)], outside, env))
         if intake["exitCode"] != 0 or intake["components"] != 11:
             raise RuntimeError("Installed immutable intake verification failed.")

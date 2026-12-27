@@ -1,5 +1,10 @@
 # Offline release validation
 
+Trail Supply schema v2 additionally supports [scoped Redis reconciliation](redis-reconciliation.md).
+Offline snapshot validation reports authorization as observed at its captured
+time; it does not perform a current authorization or registry check. The opt-in
+online Release check and future runtime admission require fresh GitHub checking.
+
 Current workload: Trail Supply. See [pinned intake, schema v2, Redis eligibility and offline integration status](trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
 
 The Python CLI checks release contract v1 against its immutable inventory using local files and Git objects only. Python **3.11 or newer** and Git are required. Windows PowerShell and Linux are supported; Bash is not required. Installation may download Python dependencies; offline evaluation itself performs no network retrieval. [Docker Hub metadata verification](registry-verification.md) is available only with explicit `--registry` opt-in.

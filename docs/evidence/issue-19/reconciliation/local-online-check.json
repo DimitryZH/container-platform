@@ -1,0 +1,12 @@
+{
+  "onlineDependencyCheckVersion": 1,
+  "startedAtUtc": "2026-12-27T14:16:27.546552+00:00",
+  "transport": "python-default-tls-direct-https",
+  "diagnostics": [
+    "dependency_api_tls"
+  ],
+  "runtimeExecuted": false,
+  "tlsPolicyChanged": false,
+  "exitCode": 2,
+  "finishedAtUtc": "2026-12-27T14:16:27.732139+00:00"
+}

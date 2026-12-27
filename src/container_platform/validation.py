@@ -163,7 +163,7 @@ def resolve_inventory(repository, reference, *, evidence=False):
     # Defense in depth; never pass unchecked revision/path operands to Git.
     pattern = r"(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.json"
     if evidence:
-        pattern = r"docs/evidence/issue-19/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+(?:[.-][a-zA-Z0-9_-]+)*\.json"
+        pattern = r"(?:docs/evidence/issue-19/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+(?:[.-][a-zA-Z0-9_-]+)*\.(?:json|md|py\.txt)|docs/redis-reconciliation-proposal\.md)"
     if not re.fullmatch(r"[0-9a-f]{40}", revision) or not re.fullmatch(pattern, path):
         raise Failure("inventory_reference_invalid", "Inventory revision/path violate release contract v1.")
     if git_read(repository, "rev-parse", "--git-dir").returncode:
@@ -284,13 +284,17 @@ def consistency_errors(candidate, inventory):
 def intake_errors(candidate, inventory, repository):
     from .intake import derive
     try:
-        expected, expected_inventory = derive(lambda path: resolve_inventory(repository, {"revision": candidate["inventory"]["revision"], "path": path}, evidence=True), candidate["inventory"]["revision"])
+        reconciled = "reconciliation" in candidate["dependencies"]["redis-cart"]
+        expected, expected_inventory = derive(lambda path: resolve_inventory(repository, {"revision": candidate["inventory"]["revision"], "path": path}, evidence=True), candidate["inventory"]["revision"], reconcile=reconciled)
         if (candidate["intake"] != expected["intake"] or inventory != expected_inventory
                 or sorted(candidate["components"], key=lambda c: c["id"]) != sorted(expected["components"], key=lambda c: c["id"])
                 or candidate["dependencies"] != expected["dependencies"]
-                or candidate["application"] != expected["application"]):
+                or candidate["application"] != expected["application"]
+                or (reconciled and candidate["releaseId"] != expected["releaseId"])):
             raise Failure("intake_mismatch", "Candidate/inventory must match immutable producer and AML evidence.")
-    except (Failure, KeyError, TypeError, ValueError, OSError):
+    except Failure as failure:
+        return [diagnostic(failure.code, str(failure))]
+    except (KeyError, TypeError, ValueError, OSError):
         return [diagnostic("intake_mismatch", "Immutable intake evidence or derived identity does not match.")]
     return []
 
@@ -304,6 +308,9 @@ def traceability_errors(candidate):
     ]
     if candidate.get("schemaVersion") == 2:
         dependency = candidate["dependencies"]["redis-cart"]
+        if "reconciliation" in dependency:
+            # Effective predicates are available only after immutable intake verification.
+            return errors
         if dependency["publicationStatus"] != "published":
             errors.append(diagnostic("dependency_publication_pending", "Pinned AML canonical mirror publication remains pending."))
         if dependency["equality"] != "verified":
@@ -364,6 +371,17 @@ def validate(candidate_path, repository, *, registry=False):
             return result
     if registry:
         # Imported/constructed only after all shared prerequisites have passed.
+        if candidate.get("dependencies", {}).get("redis-cart", {}).get("reconciliation"):
+            from .dependency import Admission
+            try:
+                admission = Admission(data, {"mode": "release-check", "inventory": candidate["inventory"],
+                                             "dependency": candidate["dependencies"]["redis-cart"]["reconciliation"]})
+                result["dependencyAdmission"] = admission.consume(data, {"mode": "release-check", "inventory": candidate["inventory"],
+                    "dependency": candidate["dependencies"]["redis-cart"]["reconciliation"]}, admission.attempt)
+            except Failure as failure:
+                result["checks"][-1].update(status="fail", diagnostics=[diagnostic(failure.code, str(failure))])
+                result.update(result="execution_error", exitCode=2)
+                return result
         from .registry import inspect_components
 
         components, errors, execution_error = inspect_components(candidate)
@@ -371,6 +389,13 @@ def validate(candidate_path, repository, *, registry=False):
         if execution_error:
             result.update(result="execution_error", exitCode=2)
             return result
+    if candidate.get("dependencies", {}).get("redis-cart", {}).get("reconciliation"):
+        from .dependency import BASE, verify
+        _, snapshot = verify(lambda path: resolve_inventory(repository, {"revision": candidate["inventory"]["revision"], "path": path}, evidence=True))
+        result["dependencyAuthorization"] = {"scope": "historical publication/equality only", "asObservedAtUtc": snapshot["finishedAtUtc"],
+            "currentAuthorization": "observed in this invocation" if registry else "not checked offline",
+            "currentAvailability": "see registry.artifacts; upstream reserved for runtime admission" if registry else "not established offline",
+            "originalPublicationStatus": "pending", "effectivePublication": "historically confirmed", "effectiveEquality": "historically confirmed"}
     if all(check["status"] == "pass" for check in result["checks"]):
         result.update(result="selected_rules_passed" if registry else "offline_rules_passed", exitCode=0)
     return result

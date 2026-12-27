@@ -401,31 +401,71 @@
       ],
       "properties": {
         "redis-cart": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "publicationStatus",
-            "equality",
-            "configDigest"
-          ],
-          "properties": {
-            "publicationStatus": {
-              "enum": [
-                "pending",
-                "published"
-              ]
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "publicationStatus",
+                "equality",
+                "configDigest"
+              ],
+              "properties": {
+                "publicationStatus": {
+                  "enum": [
+                    "pending",
+                    "published"
+                  ]
+                },
+                "equality": {
+                  "enum": [
+                    "unverified",
+                    "verified"
+                  ]
+                },
+                "configDigest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              }
             },
-            "equality": {
-              "enum": [
-                "unverified",
-                "verified"
-              ]
-            },
-            "configDigest": {
-              "type": "string",
-              "pattern": "^sha256:[0-9a-f]{64}$"
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "configDigest",
+                "reconciliation"
+              ],
+              "properties": {
+                "configDigest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "reconciliation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "revision",
+                    "path",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "revision": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "path": {
+                      "const": "docs/evidence/issue-19/reconciliation/reconciliation.json"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              }
             }
-          }
+          ]
         }
       }
     }

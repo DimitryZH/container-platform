@@ -117,7 +117,7 @@ def verify(read):
     return index
 
 
-def derive(read, inventory_revision):
+def derive(read, inventory_revision, *, reconcile=False):
     require(isinstance(inventory_revision, str) and re.fullmatch(r"[0-9a-f]{40}", inventory_revision))
     index = verify(read)
     redis_bytes = read(EVIDENCE + "/aml/redis.source-v2.json")
@@ -150,6 +150,15 @@ def derive(read, inventory_revision):
                  "inventory": {"revision": inventory_revision, "path": "inventories/trail-supply-v1.json"},
                  "intake": dict(LINK), "dependencies": {"redis-cart": {"publicationStatus": redis["publicationStatus"],
                    "equality": "unverified", "configDigest": runtime["configDigest"]}}, "components": components}
+    if reconcile:
+        from . import dependency
+        dependency.verify(read)
+        raw = read(dependency.BASE + "reconciliation.json")
+        reference = {"revision": inventory_revision, "path": dependency.BASE + "reconciliation.json", "sha256": dependency.digest(raw)}
+        candidate["dependencies"]["redis-cart"] = {"configDigest": runtime["configDigest"], "reconciliation": reference}
+        identity = dependency.digest(dependency.canonical({"inventory": candidate["inventory"], "intake": candidate["intake"], "dependency": reference}))
+        candidate["releaseId"] = "trail-supply-1.0.0-reconciled-" + identity[:32]
+        candidate["notice"] = "Historical Redis publication/equality authorization as observed in immutable snapshot; online admission, runtime acceptance and release approval remain separate."
     return candidate, inventory
 
 
@@ -158,14 +167,23 @@ def main(argv=None):
     parser.add_argument("--repository", required=True)
     parser.add_argument("--format", choices=("report", "candidate", "inventory"), default="report")
     parser.add_argument("--inventory-revision")
+    parser.add_argument("--reconcile", action="store_true", help="Derive reviewed additive Redis reconciliation from immutable inputs")
     args = parser.parse_args(argv)
     try:
         read = lambda p: (Path(args.repository) / p).read_bytes()
+        if args.reconcile:
+            from .validation import resolve_inventory
+            require(isinstance(args.inventory_revision, str) and re.fullmatch(r"[0-9a-f]{40}", args.inventory_revision))
+            read = lambda p: resolve_inventory(args.repository, {"revision": args.inventory_revision, "path": p}, evidence=True)
         if args.format == "report":
             index = verify(read)
             report = {"intakeReportVersion": 1, "exitCode": 0, "components": len(index["results"]), "intake": LINK}
+            if args.reconcile:
+                from .dependency import verify as reconcile_inputs
+                _, snapshot = reconcile_inputs(read)
+                report["authorizationAsObservedAtUtc"] = snapshot["finishedAtUtc"]
         else:
-            candidate, inventory = derive(read, args.inventory_revision)
+            candidate, inventory = derive(read, args.inventory_revision, reconcile=args.reconcile)
             report = candidate if args.format == "candidate" else inventory
     except (Failure, OSError, KeyError, TypeError, ValueError):
         report = {"intakeReportVersion": 1, "exitCode": 1, "diagnostics": ["intake_mismatch"]}
