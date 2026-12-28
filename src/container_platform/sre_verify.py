@@ -112,7 +112,8 @@ def inspect_templates(inputs):
                         expanded[key] = archive.extractfile(member).read()
             except (tarfile.TarError, OSError):
                 raise Failure("sre_dependency_invalid", "Vendored dependency cannot be inspected.") from None
-    forbidden = re.compile(rb'\b(lookup|getHostByName|now|randAlphaNum|randAlpha|randAscii|randNumeric|randBytes|uuidv4|genCA|genSelfSignedCert|genSignedCert|env|expandenv|tpl)\b')
+    # Include implicit clock/random users, not just the obvious now/rand* calls.
+    forbidden = re.compile(rb'\b(lookup|getHostByName|now|ago|durationRound|date|dateInZone|date_in_zone|htmlDate|htmlDateInZone|randInt|randAlphaNum|randAlpha|randAscii|randNumeric|randBytes|shuffle|uuidv4|genPrivateKey|genCA|genCAWithKey|genSelfSignedCert|genSelfSignedCertWithKey|genSignedCert|genSignedCertWithKey|encryptAES|bcrypt|htpasswd|env|expandenv|tpl)\b')
     for name, raw in expanded.items():
         if "/templates/" in "/" + name:
             for expression in re.findall(rb"{{.*?}}", raw, re.S):
@@ -291,6 +292,20 @@ def verify_resources(effective, resources, values, profile, sre):
         for key, expected in settings["environment"].items():
             expect(env.get(key) == expected, "runtime_endpoint_mismatch" if key.endswith("_ADDR") else "runtime_environment_mismatch",
                    "Set the reviewed runtime profile value for " + key + "; aliases must not rename telemetry identities.", path + ".env." + key)
+        if component == "cartservice":
+            # The reviewed image uses the default ASP.NET host. Other listener
+            # settings can override HTTP_PORTS even when its expected value exists.
+            for key in env:
+                normalized = key.upper().replace("__", ":")
+                for prefix in ("ASPNETCORE_", "DOTNET_"):
+                    if normalized.startswith(prefix):
+                        normalized = normalized[len(prefix):]
+                        break
+                override = normalized in ("URLS", "HTTP_PORTS", "HTTPS_PORTS") or normalized.startswith("KESTREL:")
+                expect(not override or key == "ASPNETCORE_HTTP_PORTS", "runtime_endpoint_override",
+                       "Cart supports only the reviewed ASPNETCORE_HTTP_PORTS listener; remove URL/port/Kestrel overrides.", path + ".env." + key)
+            expect(not container.get("command") and not container.get("args"), "runtime_endpoint_override",
+                   "Keep the reviewed cart image entrypoint and arguments; custom host/listener arguments are unsupported.", path)
         labels = resource.get("spec", {}).get("template", {}).get("metadata", {}).get("labels", {})
         if settings["active"] and "port" in settings:
             service = objects.get(("Service", name), {}).get("spec", {})

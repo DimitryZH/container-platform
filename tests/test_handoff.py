@@ -239,6 +239,29 @@ class HelmTests(unittest.TestCase):
                               (b'{"redis":{"command":["redis-server"]}}', "redis_runtime_mismatch")]:
             e,r,_=self.render(overlays=[overlay]);self.assertIn(code,self.codes(resources=r,effective=e))
 
+    def test_cart_listener_overrides_from_real_helm_rendering(self):
+        # Synthetic chart behavior, not acceptance of an SRE runtime deployment.
+        for key in ("ASPNETCORE_URLS", "DOTNET_URLS", "URLS", "urls",
+                    "HTTP_PORTS", "DOTNET_HTTP_PORTS", "ASPNETCORE_HTTPS_PORTS",
+                    "Kestrel__Endpoints__Grpc__Url", "ASPNETCORE_Kestrel__Endpoints__Grpc__Url"):
+            with self.subTest(key=key):
+                overlay = canonical({"cart": {"environment": {key: "http://+:9999"}}})
+                effective, resources, _ = self.render(overlays=[overlay])
+                config = next(r for r in resources if r["kind"] == "ConfigMap" and r["metadata"]["name"] == "cart-config")
+                self.assertEqual(config["data"]["ASPNETCORE_HTTP_PORTS"], "7070")
+                self.assertEqual(config["data"][key], "http://+:9999")
+                self.assertIn("runtime_endpoint_override", self.codes(resources=resources, effective=effective))
+
+    def test_cart_direct_env_and_host_argument_overrides(self):
+        for field, value in (("env", [{"name": "ASPNETCORE_URLS", "value": "http://+:9999"}]),
+                             ("args", ["--urls", "http://+:9999"]),
+                             ("command", ["dotnet", "cartservice.dll", "--urls=http://+:9999"])):
+            with self.subTest(field=field):
+                resources = copy.deepcopy(self.resources)
+                cart = next(r for r in resources if r["kind"] == "Deployment" and r["metadata"]["name"] == "cart")
+                cart["spec"]["template"]["spec"]["containers"][0][field] = value
+                self.assertIn("runtime_endpoint_override", self.codes(resources=resources))
+
     def test_chart_and_input_hashes_and_argo_overrides(self):
         d=copy.deepcopy(self.d);d["sre"]["chartInputsSha256"]="0"*64
         self.assertEqual(verify(d,self.repo,self.values,self.profile,helm=HELM)["diagnostics"][0]["code"],"sre_chart_hash_mismatch")
@@ -266,8 +289,32 @@ class ParsingTests(unittest.TestCase):
             failure(self,"sre_yaml_invalid",documents,raw)
 
     def test_dynamic_templates_rejected(self):
-        for token in (b"lookup",b"now",b"randAlphaNum",b"getHostByName",b"tpl"):
-            failure(self,"sre_template_unsupported",inspect_templates,{"templates/a.yaml":b"{{ "+token+b" }}"})
+        expressions = (b"lookup", b"now", b"randAlphaNum", b"getHostByName", b"tpl",
+                       b"randInt 0 100000", b'ago (toDate "2006-01-02" "2020-01-01")',
+                       b'durationRound (toDate "2006-01-02" "2020-01-01")',
+                       b'date "2006" nil', b'dateInZone "2006" nil "UTC"',
+                       b'date_in_zone "2006" nil "UTC"', b'htmlDate nil', b'htmlDateInZone nil "UTC"',
+                       b'shuffle "abc"', b'genPrivateKey "rsa"', b'genCAWithKey "ca" 365 "key"',
+                       b'genSelfSignedCertWithKey "cn" nil nil 365 "key"',
+                       b'genSignedCertWithKey "cn" nil nil 365 .ca "key"',
+                       b'encryptAES "key" "value"', b'bcrypt "value"', b'htpasswd "user" "password"')
+        for expression in expressions:
+            raw = b"{{ " + expression + b" }}"
+            for vendored in (False, True):
+                with self.subTest(expression=expression, vendored=vendored):
+                    if vendored:
+                        output = io.BytesIO()
+                        with tarfile.open(fileobj=output, mode="w:gz") as archive:
+                            member = tarfile.TarInfo("service/templates/a.yaml")
+                            member.size = len(raw)
+                            archive.addfile(member, io.BytesIO(raw))
+                        inputs = {"charts/service.tgz": output.getvalue()}
+                    else:
+                        inputs = {"templates/a.yaml": raw}
+                    failure(self, "sre_template_unsupported", inspect_templates, inputs)
+
+    def test_explicit_date_transformation_remains_supported(self):
+        self.assertEqual(inspect_templates({"templates/a.yaml": b'{{ toDate "2006-01-02" "2020-01-01" | unixEpoch }}'}), {})
 
 
 if __name__ == "__main__":

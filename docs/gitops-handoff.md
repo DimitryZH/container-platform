@@ -197,6 +197,16 @@ local Helm; without it they explicitly skip, while a missing-prerequisite test
 checks blocked behavior. A skipped Helm suite is not sufficient Helm evidence.
 Tests and the package never download Helm implicitly.
 
+The corrective verifier also rejects implicit clock/random Helm functions such as
+`ago`, `randInt`, certificate/key generation, password hashing and random encryption,
+including vendored templates. The cart image must retain its reviewed entrypoint
+and `ASPNETCORE_HTTP_PORTS`; alternative URL/port/Kestrel environment settings and
+custom command/args are unsupported even when the expected port variable remains.
+These are verifier restrictions, not changes to the runtime profile or SRE inputs.
+See the separate [P2 correction observation](evidence/issue-21/p2-correction/README.md)
+for real-candidate rerendering and the limited applicability of the historical
+owner release decision to this stricter verifier.
+
 Container's existing tests/package CI job explicitly installs Helm v3.17.3 into
 runner scratch space before tests, checking the pinned official Linux-amd64 archive
 SHA-256. This visible prerequisite setup is separate from network-free verification.
