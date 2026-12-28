@@ -133,7 +133,7 @@ Add `--registry` to inspect immutable manifest/config bytes and declared platfor
 
 [Offline handoff preparation and Helm verification](docs/gitops-handoff.md) binds the exact issue-21 release to pinned SRE chart/values inputs. The [owner-approved offline observation](docs/evidence/issue-21/approved-sre-f7cc97a/README.md) records full verify exit 0: release/SRE PASS and the real owner decision verified-as-observed. Historical incompatible and approval_missing reports remain unchanged. PR #22 is ready for final owner review, not deployment or GitOps activation; generate alone still returns sre_not_evaluated.
 
-The [corrective verifier observation](docs/evidence/issue-21/p2-correction/README.md) records stricter Helm determinism and cart listener checks against the same candidate. The historical release decision does not approve the corrected verifier implementation; final owner code review remains required.
+The [latest corrective verifier observation](docs/evidence/issue-21/lexical-correction/README.md) records lexical Helm action inspection and verification of the same candidate. The bounded guard does not prove arbitrary charts deterministic. The historical release decision does not approve the corrected verifier implementation; final owner code review remains required.
 
 ## Optional runtime smoke
 

@@ -1,0 +1,9 @@
+test_deterministic_quoted_raw_escaped_comments_and_trim_render (test_handoff_lexical.LexicalHelmTests.test_deterministic_quoted_raw_escaped_comments_and_trim_render) ... ok
+test_delimiter_bypasses_rejected_before_any_helm_execution (test_handoff_lexical.LexicalTests.test_delimiter_bypasses_rejected_before_any_helm_execution) ... ok
+test_only_unquoted_identifier_tokens_are_checked (test_handoff_lexical.LexicalTests.test_only_unquoted_identifier_tokens_are_checked) ... ok
+test_unfinished_and_unsupported_lexical_structures_fail_closed (test_handoff_lexical.LexicalTests.test_unfinished_and_unsupported_lexical_structures_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 16.136s
+
+OK

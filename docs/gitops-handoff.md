@@ -207,6 +207,21 @@ See the separate [P2 correction observation](evidence/issue-21/p2-correction/REA
 for real-candidate rerendering and the limited applicability of the historical
 owner release decision to this stricter verifier.
 
+Template actions are now scanned lexically before the function-token checks,
+including double-quoted strings/Go escapes, raw backtick strings, standalone
+Go-template comments and trim markers. Quoted delimiters cannot end an action.
+Unfinished or unsupported lexical structures produce
+`sre_template_lexical_invalid`; forbidden function tokens still produce
+`sre_template_unsupported`, before any Helm process starts. String/comment
+contents are not executable tokens. Rune literals, inline comments and Unicode
+identifiers are unsupported; identifier checks remain conservative for field and
+variable names. Helm checks the full template grammar after this guard.
+
+This is a bounded lexical/function guard for the pinned Helm/profile, not a Go
+interpreter, sandbox or proof of determinism for arbitrary Helm charts. Repeated
+matching renders are observations only. Changes to Helm/functions or supported
+inputs need separate assessment. See the [lexical correction evidence](evidence/issue-21/lexical-correction/README.md).
+
 Container's existing tests/package CI job explicitly installs Helm v3.17.3 into
 runner scratch space before tests, checking the pinned official Linux-amd64 archive
 SHA-256. This visible prerequisite setup is separate from network-free verification.

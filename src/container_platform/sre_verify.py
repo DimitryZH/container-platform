@@ -90,6 +90,117 @@ def input_hashes(inputs):
     return {p: digest(raw) for p, raw in sorted(inputs.items())}
 
 
+def template_tokens(raw, name):
+    """Lex the supported action syntax, never evaluate a Go template/pipeline."""
+    def invalid():
+        raise Failure("sre_template_lexical_invalid", "Unsupported or unfinished template lexical structure: " + name)
+
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeError:
+        invalid()
+    whitespace = " \t\r\n"
+    cursor = 0
+    while True:
+        start = text.find("{{", cursor)
+        if start < 0:
+            return
+        i = start + 2
+        if text[i:i + 1] == "-" and i + 1 < len(text) and text[i + 1] in whitespace:
+            i += 1
+        while i < len(text) and text[i] in whitespace:
+            i += 1
+        # Go comments are standalone actions. Delimiters/quotes inside are text.
+        if text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            if end < 0:
+                invalid()
+            i = end + 2
+            while i < len(text) and text[i] in whitespace:
+                i += 1
+            if text.startswith("-}}", i) and text[i - 1] in whitespace:
+                i += 1
+            if not text.startswith("}}", i):
+                invalid()
+            cursor = i + 2
+            continue
+        tokens, depth, content = [], 0, False
+        while i < len(text):
+            if text.startswith("-}}", i) and text[i - 1] in whitespace:
+                i += 1
+            if text.startswith("}}", i):
+                if depth or not content:
+                    invalid()
+                cursor = i + 2
+                break
+            char = text[i]
+            if char in whitespace:
+                i += 1
+                continue
+            content = True
+            if char == '`':
+                end = text.find('`', i + 1)
+                if end < 0 or '\0' in text[i + 1:end]:
+                    invalid()
+                i = end + 1
+            elif char == '"':
+                i += 1
+                while i < len(text) and text[i] != '"':
+                    if text[i] in "\r\n\0":
+                        invalid()
+                    if text[i] != "\\":
+                        i += 1
+                        continue
+                    i += 1
+                    if i >= len(text):
+                        invalid()
+                    escape = text[i]
+                    if escape in 'abfnrtv\\"':
+                        i += 1
+                        continue
+                    width = {"x": 2, "u": 4, "U": 8}.get(escape)
+                    if width:
+                        i += 1
+                        digits = text[i:i + width]
+                        if len(digits) != width or any(c not in "0123456789abcdefABCDEF" for c in digits):
+                            invalid()
+                        value = int(digits, 16)
+                        if escape != "x" and (value > 0x10ffff or 0xd800 <= value <= 0xdfff):
+                            invalid()
+                    else:
+                        width = 3
+                        digits = text[i:i + width]
+                        if len(digits) != width or any(c not in "01234567" for c in digits) or int(digits, 8) > 255:
+                            invalid()
+                    i += width
+                if i >= len(text):
+                    invalid()
+                i += 1
+            elif char.isascii() and (char.isalpha() or char == "_"):
+                end = i + 1
+                while end < len(text) and text[end].isascii() and (text[end].isalnum() or text[end] == "_"):
+                    end += 1
+                tokens.append(text[i:end])
+                i = end
+            elif char in "0123456789.$|,+-=():":
+                if char == "(":
+                    depth += 1
+                elif char == ")":
+                    depth -= 1
+                    if depth < 0:
+                        invalid()
+                if char == ":" and not text.startswith(":=", i):
+                    invalid()
+                i += 1
+            else:
+                # Rune literals, inline comments, Unicode identifiers and unknown
+                # syntax are unsupported; Helm still checks the full grammar.
+                invalid()
+        else:
+            invalid()
+        yield tokens
+
+
 def inspect_templates(inputs):
     expanded = dict(inputs)
     for name, raw in inputs.items():
@@ -113,11 +224,11 @@ def inspect_templates(inputs):
             except (tarfile.TarError, OSError):
                 raise Failure("sre_dependency_invalid", "Vendored dependency cannot be inspected.") from None
     # Include implicit clock/random users, not just the obvious now/rand* calls.
-    forbidden = re.compile(rb'\b(lookup|getHostByName|now|ago|durationRound|date|dateInZone|date_in_zone|htmlDate|htmlDateInZone|randInt|randAlphaNum|randAlpha|randAscii|randNumeric|randBytes|shuffle|uuidv4|genPrivateKey|genCA|genCAWithKey|genSelfSignedCert|genSelfSignedCertWithKey|genSignedCert|genSignedCertWithKey|encryptAES|bcrypt|htpasswd|env|expandenv|tpl)\b')
+    forbidden = set("lookup getHostByName now ago durationRound date dateInZone date_in_zone htmlDate htmlDateInZone randInt randAlphaNum randAlpha randAscii randNumeric randBytes shuffle uuidv4 genPrivateKey genCA genCAWithKey genSelfSignedCert genSelfSignedCertWithKey genSignedCert genSignedCertWithKey encryptAES bcrypt htpasswd env expandenv tpl".split())
     for name, raw in expanded.items():
         if "/templates/" in "/" + name:
-            for expression in re.findall(rb"{{.*?}}", raw, re.S):
-                if forbidden.search(expression):
+            for tokens in template_tokens(raw, name):
+                if forbidden.intersection(tokens):
                     raise Failure("sre_template_unsupported", "Dynamic/network/time/random template operation is unsupported: " + name)
     return {p: digest(raw) for p, raw in sorted(expanded.items()) if p not in inputs}
 
