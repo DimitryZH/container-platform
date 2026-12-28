@@ -1,0 +1,32 @@
+{
+  "applicationManifestsHashEqual": true,
+  "chartFilesExactlyEqual": true,
+  "checksStatusesAndDiagnosticsExactlyEqual": true,
+  "comparisonVersion": 1,
+  "diagnosticCounts": {
+    "approval_missing": 1,
+    "baseline_activation_mismatch": 2,
+    "digest_not_consumed": 12,
+    "fault_fixture_active": 2,
+    "loadgenerator_active": 1,
+    "platform_constraint_missing": 12,
+    "redis_runtime_mismatch": 7,
+    "runtime_endpoint_mismatch": 1,
+    "runtime_environment_mismatch": 71,
+    "unexpected_image": 1,
+    "unexpected_workload": 1
+  },
+  "effectiveValuesHashEqual": true,
+  "imageValuesHashEqual": true,
+  "originalReport": "docs/evidence/issue-21/baseline-binding-report.json",
+  "originalVerifierRevision": "468527053cd9ac6e128ce09af7972059d9de2037",
+  "result": "blocked",
+  "sreRevision": "d21d2c2bc9ae01504f6973a01168bb747cb0e5f9",
+  "vendoredMembersExactlyEqual": true,
+  "verifierFiles": {
+    "handoff.py": "9cf4b5914ec8b88e9a23eaefd3cc8b35e1f577a92acc0603addf988530259ab8",
+    "release_approval.py": "7c27d36d703993e55fb0e29c7abd37188f12939574a50ab625a357ec298f42bc",
+    "sre_verify.py": "18f37050f49f4aabdcd5dfa77e3aa29b8718e71292444a1c03f88bbe6d8fc1e0"
+  },
+  "wheelSha256": "ffe9e404fddb2c9d1fd895e38af48eff493558300d77fc1cff6139eb4a17a864"
+}

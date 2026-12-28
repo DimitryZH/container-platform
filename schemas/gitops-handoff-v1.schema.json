@@ -157,7 +157,10 @@
           "pattern": "^[a-f0-9]{40}$"
         },
         "chart": {
-          "const": "charts/platform"
+          "enum": [
+            "charts/platform",
+            "preparation/trail-supply/charts/platform"
+          ]
         },
         "chartInputsSha256": {
           "type": "string",

@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 import yaml
 
 from .dependency import canonical, digest
-from .handoff import checked_input, diag, read_git, safe_path
+from .handoff import chart_path, checked_input, diag, read_git, safe_path
 from .validation import Failure, git_read
 
 INSPECTION = b'''apiVersion: v1
@@ -58,7 +58,19 @@ def documents(raw):
 
 
 def chart_inputs(repository, revision, chart):
-    safe_path(chart)
+    chart_path(chart)
+    if not re.fullmatch(r"[a-f0-9]{40}", revision):
+        raise Failure("handoff_revision_invalid", "A full commit SHA is required.")
+    commit = git_read(repository, "cat-file", "-t", revision)
+    if commit.returncode or commit.stdout != b"commit\n":
+        raise Failure("handoff_commit_unavailable", "Pinned chart revision must be a locally available commit; no fetch attempted.")
+    root = git_read(repository, "ls-tree", "-z", revision, "--", chart)
+    if root.returncode or not root.stdout:
+        raise Failure("sre_chart_unavailable", "Selected chart subtree is unavailable; no fallback or fetch attempted.")
+    metadata, actual = root.stdout.rstrip(b"\0").split(b"\t", 1)
+    mode, kind, _ = metadata.split()
+    if actual != chart.encode("ascii") or mode != b"040000" or kind != b"tree":
+        raise Failure("sre_chart_not_directory", "Selected chart must be a regular Git tree, not a symlink, file or submodule.")
     result = git_read(repository, "ls-tree", "-rz", revision, "--", chart + "/")
     if result.returncode or not result.stdout:
         raise Failure("sre_chart_unavailable", "Pinned chart objects are unavailable locally; no fetch attempted.")
@@ -81,6 +93,7 @@ def input_hashes(inputs):
 def inspect_templates(inputs):
     expanded = dict(inputs)
     for name, raw in inputs.items():
+        safe_path(name)
         if name.endswith(".tgz"):
             try:
                 with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
@@ -340,12 +353,15 @@ def verify(descriptor, repository, values, profile, *, helm="helm"):
     result = {"id": "sre", "status": "blocked", "diagnostics": []}
     try:
         sre = descriptor["sre"]
+        chart_path(sre["chart"])
         application = documents(checked_input(repository, sre["revision"], sre["argoApplication"]))
         if len(application) != 1 or application[0].get("kind") != "Application":
             raise Failure("sre_argo_inputs_unsupported", "Expected one pinned Argo Application.")
         spec = application[0].get("spec", {})
         sources = spec.get("sources", [])
-        chart_sources = [s for s in sources if s.get("path") == sre["chart"]]
+        chart_sources = [s for s in sources if "path" in s]
+        if len(chart_sources) == 1 and chart_sources[0]["path"] != sre["chart"]:
+            raise Failure("sre_argo_chart_mismatch", "Application source.path must exactly match the selected descriptor sre.chart; no active-chart fallback is allowed.")
         values_sources = [s for s in sources if s.get("ref") == "values"]
         if (len(sources) != 2 or len(chart_sources) != 1 or len(values_sources) != 1 or "source" in spec
                 or any(s.get("repoURL") != sre["repository"] or s.get("plugin") for s in sources)
@@ -362,6 +378,7 @@ def verify(descriptor, repository, values, profile, *, helm="helm"):
         value_inputs = [checked_input(repository, sre["revision"], ref) for ref in sre["values"]]
         effective, resources, provenance = helm_render(inputs, value_inputs, values, descriptor["renderer"], sre, helm)
         result["rendering"] = provenance
+        result["rendering"]["chart"] = sre["chart"]
         result["rendering"]["observedArgoSourceRevisions"] = [s.get("targetRevision") for s in sources]
         result["rendering"]["argoApplicationSha256"] = sre["argoApplication"]["sha256"]
         result["renderedResources"] = sorted(r.get("kind", "?") + "/" + r.get("metadata", {}).get("name", "?") for r in resources)

@@ -18,6 +18,7 @@ MANIFEST_HASH = "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e0
 RELEASE_ID = "trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214"
 SET_ID = "trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2"
 PROFILE = "trail-supply-sre-dev-v1"
+CHART_PATHS = ("charts/platform", "preparation/trail-supply/charts/platform")
 
 
 def safe_path(path):
@@ -25,6 +26,13 @@ def safe_path(path):
             or any(p in ("", ".", "..") for p in path.split("/"))):
         raise Failure("handoff_path_invalid", "Only safe repository-relative regular file paths are supported.")
     return PurePosixPath(path)
+
+
+def chart_path(path):
+    safe_path(path)
+    if path not in CHART_PATHS:
+        raise Failure("handoff_chart_unsupported", "This profile supports only charts/platform or preparation/trail-supply/charts/platform.")
+    return path
 
 
 def read_git(repository, revision, path):
@@ -96,6 +104,7 @@ def release_inputs(descriptor, repository):
 def evaluate(descriptor_path, repository, *, sre_repository=None, helm="helm"):
     descriptor = strict_json(Path(descriptor_path).read_bytes())
     schema_check(descriptor, "gitops-handoff-v1.schema.json")
+    chart_path(descriptor["sre"]["chart"])
     values, identities, profile = release_inputs(descriptor, repository)
     report = {"handoffReportVersion": 1, "operation": "verify" if sre_repository else "generate",
               "verifierFiles": {name: digest(files("container_platform").joinpath(name).read_bytes())

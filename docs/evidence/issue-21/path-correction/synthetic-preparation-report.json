@@ -1,0 +1,106 @@
+{
+  "evidenceKind": "synthetic-verifier-behavior-only",
+  "repositoryProvenance": "Temporary local Git repository constructed by tests/test_handoff_paths.py, not an upstream SRE revision",
+  "result": {
+    "diagnostics": [],
+    "id": "sre",
+    "renderedResources": [
+      "ConfigMap/adservice-config",
+      "ConfigMap/cart-config",
+      "ConfigMap/checkout-config",
+      "ConfigMap/currencyservice-config",
+      "ConfigMap/emailservice-config",
+      "ConfigMap/frontend-config",
+      "ConfigMap/loadgenerator-config",
+      "ConfigMap/payment-config",
+      "ConfigMap/preparation-path-marker",
+      "ConfigMap/productcatalogservice-config",
+      "ConfigMap/recommendationservice-config",
+      "ConfigMap/redis-config",
+      "ConfigMap/shippingservice-config",
+      "Deployment/adservice",
+      "Deployment/cart",
+      "Deployment/checkout",
+      "Deployment/currencyservice",
+      "Deployment/emailservice",
+      "Deployment/payment",
+      "Deployment/productcatalogservice",
+      "Deployment/recommendationservice",
+      "Deployment/redis",
+      "Deployment/shippingservice",
+      "Rollout/frontend",
+      "Service/adservice",
+      "Service/cart",
+      "Service/checkout",
+      "Service/currencyservice",
+      "Service/emailservice",
+      "Service/frontend",
+      "Service/loadgenerator",
+      "Service/payment",
+      "Service/productcatalogservice",
+      "Service/recommendationservice",
+      "Service/redis",
+      "Service/shippingservice"
+    ],
+    "rendering": {
+      "applicationManifestsSha256": "8c50e86d5350c114b50ef91eb7167de733bc94c98ec916c96be0347535a5152d",
+      "argoApplicationSha256": "ed14e9939bef0fe4b0697e16284c2c6f35f512cf0ab5c41c70cc4c9a17546b3a",
+      "chart": "preparation/trail-supply/charts/platform",
+      "chartFiles": {
+        "Chart.yaml": "b3f14c0abd74c096973709e03bded77c1f785ead8e402a9aceaf3c007483f6f7",
+        "charts/synthetic-service-0.1.0.tgz": "daa6fbb5cf72013abb50f600f102920faaf367ce2f94a59d2dc9c5312d51ecc6",
+        "templates/frontend-rollout.yaml": "6b8ddb5766f861bb268b650dae377836c92fec0e18e896df8d9e1a203df1c2d3",
+        "templates/preparation-marker.yaml": "0d4041fbf6118b63c0bfcaae6824d6dfbf8aeaf88f237eabbff4cb9740d540c4",
+        "values.yaml": "69325f0de6ba8e947990634b70bf1f3edd2b2de90b1ef189dfdae1c2d2dfbab5"
+      },
+      "effectiveValuesSha256": "a92f24b086787bf094afea024d4eb6f74e1cca0e18e2d1b8757c7d3878bcaa56",
+      "generatedValuesSha256": "19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44",
+      "helmVersion": "v3.17.3",
+      "inspection": {
+        "applicationChartUnmodified": true,
+        "streamSha256": "3612b2dcbc0f0fb894004aa70fcb0f7c33f799d608b85ceb5022edc1a2bd2087",
+        "templateSha256": "dce38efd13219477f14f9ef632d3acd018c82d2241bcd40ed17eae67942def9c",
+        "transformation": "add templates/container-handoff-values.yaml in separate scratch chart only"
+      },
+      "observedArgoSourceRevisions": [
+        "synthetic",
+        "synthetic"
+      ],
+      "orderedValuesSha256": [
+        "093a7c11bea76536d9fde21fe34d25886056c1b89a6d370c3f6db8eb2a7bb02d",
+        "e7d783f5fde8d3e05c1ce77985463b9e018b3ccfd5592a1ffc71de7f28c37490"
+      ],
+      "vendoredMembers": {
+        "charts/synthetic-service-0.1.0.tgz/synthetic-service/Chart.yaml": "f222c0d00dc75a934a09492a39f2c8e28359ef5e7ec829a7ee3941878f917fea",
+        "charts/synthetic-service-0.1.0.tgz/synthetic-service/templates/_helpers.tpl": "efe1e20b8d41e8ea54a4b76bf72d87d7be2b7ff4510e0ab80dc0178fd29999a7",
+        "charts/synthetic-service-0.1.0.tgz/synthetic-service/templates/deployment.yaml": "83e833bb69a6d9323fdb03dd8e194a4e6e1b371ac82b78c09f4169c3e7d89c61",
+        "charts/synthetic-service-0.1.0.tgz/synthetic-service/templates/service.yaml": "454b161659b7f374ee6b64216979431fb4270b339fdd1c3e63b5d5d02cdf80b7",
+        "charts/synthetic-service-0.1.0.tgz/synthetic-service/values.yaml": "3e75b133da01a43186b0053d517392c080ecc629675914e2351c8558615f2048"
+      }
+    },
+    "status": "pass"
+  },
+  "scope": "Not SRE acceptance or profile agreement; no release or deployment approval",
+  "syntheticDescriptorInputs": {
+    "argoApplication": {
+      "path": "preparation/trail-supply/argocd/application.json",
+      "sha256": "ed14e9939bef0fe4b0697e16284c2c6f35f512cf0ab5c41c70cc4c9a17546b3a"
+    },
+    "chart": "preparation/trail-supply/charts/platform",
+    "chartInputsSha256": "af6f580b34eddefa9d8ead500dcdecf35745084af31d6d358503d4b2e0fd7f18",
+    "namespace": "online-shop-dev",
+    "releaseName": "online-shop-dev",
+    "repository": "https://github.com/DimitryZH/sre-platform",
+    "revision": "8b680fa248721702ee8af69549d8da9cdfd0c5df",
+    "values": [
+      {
+        "path": "preparation/trail-supply/values/first.json",
+        "sha256": "093a7c11bea76536d9fde21fe34d25886056c1b89a6d370c3f6db8eb2a7bb02d"
+      },
+      {
+        "path": "preparation/trail-supply/values/runtime.json",
+        "sha256": "e7d783f5fde8d3e05c1ce77985463b9e018b3ccfd5592a1ffc71de7f28c37490"
+      }
+    ]
+  }
+}

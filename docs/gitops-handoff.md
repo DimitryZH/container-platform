@@ -32,6 +32,23 @@ defaults are fixed by that Helm version; additional capabilities are explicit
 rendering inputs, not observed cluster capabilities.
 
 This first profile intentionally supports only the issue-21 canonical release.
+
+For `trail-supply-sre-dev-v1`, `sre.chart` supports exactly these repository-relative
+paths: `charts/platform` and `preparation/trail-supply/charts/platform`. Both schema
+and runtime validation enforce this list in addition to safe-path, regular Git
+tree/blob and archive checks. Generate accepts either binding; verify requires
+the pinned Application's sole chart `source.path` to match it exactly. Chart file
+hashes, vendored dependencies and scratch rendering use only the selected subtree.
+An absent preparation subtree never falls back to the active chart. Absolute,
+traversal, alternate or normalized-lookalike paths remain unsupported. Ordered
+values and the prohibition on hidden Helm overrides are unchanged.
+
+Preparation-path support is a representation fix for SRE issue #34, not agreement
+with the proposed runtime profile or SRE acceptance. SRE must finish profile
+assessment before adaptation, then provide reviewed immutable candidate inputs.
+The [corrective verification evidence](evidence/issue-21/path-correction/README.md)
+records real preparation rendering tests and exact preservation of baseline diagnostics.
+
 Existing validation resolves its original inventory, producer graph and scoped
 Redis reconciliation at recorded commits, preserving all eleven producing
 associations. The profile contains aliases/runtime expectations, not image
