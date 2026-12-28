@@ -1,11 +1,13 @@
 # GitOps release handoff (issue #21)
 
-Milestone 5 is **in progress**. The original SRE baseline remains a historical
-incompatible observation. The [merged SRE preparation candidate](evidence/issue-21/merged-sre-f7cc97a/README.md)
-at `f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4` is independently verified offline-compatible
-by installed verifier `44420428f554215205de926cbb9477e5b4ee1d94`. Release and SRE checks
-pass; the overall handoff remains blocked solely by absent owner application
-release approval. No deployment or platform release/tag is authorized.
+Milestone 5 is **in progress / ready for final owner review**. The original SRE
+baseline and earlier approval_missing reports remain historical observations.
+The [approved offline handoff](evidence/issue-21/approved-sre-f7cc97a/README.md)
+binds the real owner review to merged SRE preparation
+`f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4`. Installed verifier
+`44420428f554215205de926cbb9477e5b4ee1d94` returns full verify exit 0:
+release/SRE PASS and approval verified-as-observed. This is not current deployment
+authorization, runtime acceptance or permission for a platform release/tag.
 
 ## Interfaces and immutable inputs
 
@@ -22,6 +24,13 @@ use `docs/evidence/issue-21/merged-sre-f7cc97a/descriptor.json` and new output p
 It binds only runtime.yaml then selection.yaml; generated image values are added
 last by the tool, never duplicated in descriptor values. See the evidence runbook
 for pinned-wheel provenance, source/archive/input audit and exact reproduction.
+
+For the owner-approved snapshot, use
+`docs/evidence/issue-21/approved-sre-f7cc97a/descriptor.json`. Its approval reference
+resolves to the prior snapshot commit, avoiding self-reference. Full verify returns
+exit 0. Generate still returns exit 1 / sre_not_evaluated, even with approval PASS,
+because that command deliberately does not verify SRE configuration. No command
+semantics or approval policy were relaxed to obtain a different generator exit.
 
 Output directories must be new. Outputs are `image-values.json` (JSON-compatible
 Helm values) and sanitized deterministic `binding-report.json`. Exit 1 means
@@ -112,15 +121,19 @@ limited to 256Mi. Extra mounts/devices and lifecycle overrides are not accepted.
 
 Static checks do **not** prove tmpfs mount flags, filesystem ownership or Kubernetes
 runtime equivalence. Those require separate SRE owner review and later authorized
-runtime acceptance. The profile remains a proposal until SRE agreement. SRE owns
+runtime acceptance. The merged SRE assessment agrees with static settings subject
+to its explicit runtime/storage qualifications. SRE owns
 probes/resources/scheduling adaptation, ingress/session isolation, telemetry
 pipelines, Redis equivalence, rollout authorization and acceptance.
 
 ## Separate release approval
 
-No real approval snapshot is created in this iteration. The implementation prompt,
-implementation review, PR #20 merge, CI, Redis decision and local runtime PASS are
-not application release approval. The sole supported authority is the repository
+[Formal owner review 6535975513](https://github.com/DimitryZH/container-platform/pull/22#pullrequestreview-6535975513)
+at `6ae94d581dcd804f39c1f2c7f44cb3287721a4dd` supplies the separate application
+release decision. Its [actual API-backed snapshot](evidence/issue-21/approval-6535975513/README.md)
+was checked against complete available PR history. The implementation prompt,
+implementation review, PR #20 merge, CI, Redis decision and local runtime PASS
+remain insufficient substitutes. The sole supported authority is the repository
 user owner, stable GitHub ID `146372946`, verified against repository metadata.
 Delegation and organization authority are unsupported and rejected.
 
@@ -160,17 +173,15 @@ Release approval permits GitOps review preparation. Implementation approval conc
 the tool. SRE deployment authorization concerns environment activation. These are
 three separate decisions. No platform release/tag is required.
 
-For this merged-candidate observation, prepare the actual review text only after
-committing Container evidence. Bind the formal review to that full Container PR
-HEAD (the existing `reviewedImplementationRevision` field), retain the descriptor's
-exact release JSON, and include the unchanged verifier/profile revision plus the
-merged SRE revision, dev preparation scope and immutable new evidence paths/hashes
-in substantive review prose. The existing format permits that prose; no approval
-policy or JSON fields are changed. The full reviewed body is subsequently bound
-by its exact hash. Do not put a future/self-referential commit into a descriptor
-or commit the owner's decision on their behalf. A separately prepared local draft
-is not approval. Snapshot collection and final offline verification follow only
-after the real owner supplies a formal review URL/ID.
+The actual review binds the prior evidence HEAD, exact release JSON and substantive
+prose covering unchanged verifier/profile provenance, merged SRE inputs, dev
+preparation scope and runtime/new offline evidence hashes. The exact API body,
+not the earlier local draft, is stored and hashed. No policy or JSON format changed.
+The owner authorized two linked commits: snapshot/API evidence first, then the
+approved descriptor/reports/docs referencing that existing snapshot commit SHA.
+This satisfies the pinned verifier's immutable Git resolver without self-reference
+or published history rewriting. The owner submitted the decision; the assistant
+only observed and verified it. Old missing-approval artifacts are unchanged.
 
 ## Tests, evidence and next handoff
 
@@ -191,9 +202,10 @@ runner scratch space before tests, checking the pinned official Linux-amd64 arch
 SHA-256. This visible prerequisite setup is separate from network-free verification.
 SRE workflows are unchanged. Local package checks use the operator-installed Helm.
 
-Next SRE work: adapt both image paths and the vendored package, activation,
-endpoints/platform/security, Redis isolation/equivalence and telemetry boundaries;
-provide a reviewed immutable compatible SHA. Keep preparation outside active paths:
+The isolated SRE adaptation is merged and independently verified at its immutable
+SHA. Final owner review/merge of Container PR #22 remains an owner action. Later
+SRE runtime/equivalence review, fresh admission and environment authorization are
+separate from offline handoff. Keep preparation outside active paths:
 dev automated prune/self-heal can deploy an active configuration merge. No new SRE
 GitHub Actions are part of this work.
 

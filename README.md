@@ -131,7 +131,7 @@ Add `--registry` to inspect immutable manifest/config bytes and declared platfor
 
 ## GitOps release handoff (in progress)
 
-[Offline handoff preparation and Helm verification](docs/gitops-handoff.md) binds the exact issue-21 release to pinned SRE chart/values inputs. `container-handoff generate/verify` derives image values and reports approval/configuration checks independently. The historical baseline remains incompatible; the [merged SRE preparation candidate](docs/evidence/issue-21/merged-sre-f7cc97a/README.md) is independently verified offline-compatible. Overall handoff remains blocked by absent owner release approval; offline compatibility does not authorize deployment.
+[Offline handoff preparation and Helm verification](docs/gitops-handoff.md) binds the exact issue-21 release to pinned SRE chart/values inputs. The [owner-approved offline observation](docs/evidence/issue-21/approved-sre-f7cc97a/README.md) records full verify exit 0: release/SRE PASS and the real owner decision verified-as-observed. Historical incompatible and approval_missing reports remain unchanged. PR #22 is ready for final owner review, not deployment or GitOps activation; generate alone still returns sre_not_evaluated.
 
 ## Optional runtime smoke
 
