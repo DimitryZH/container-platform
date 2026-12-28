@@ -111,6 +111,8 @@ Merge is protected by repeatable release checks, and the approved image set can 
 
 ## Milestone 5 — GitOps Release Handoff
 
+**Status: in progress / ready for final owner review — [issue #21](https://github.com/DimitryZH/container-platform/issues/21).** The [approved offline handoff](evidence/issue-21/approved-sre-f7cc97a/README.md) records release/SRE PASS and the real owner decision verified-as-observed against merged SRE `f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4`, with full verify exit 0. Historical incompatible and approval_missing observations are preserved. Container PR #22 remains Draft for final owner review/merge and manual issue closure; Milestone 5/MVP completion, current admission, SRE deployment/runtime acceptance and platform release/tag are not declared automatically.
+
 **Goal:** Connect an approved Container Platform release to SRE Platform deployment without bypassing GitOps review.
 
 ### Scope

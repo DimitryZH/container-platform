@@ -1,0 +1,67 @@
+{
+  "containerStartHead": "44420428f554215205de926cbb9477e5b4ee1d94",
+  "currentAuthorization": "not checked offline",
+  "deploymentAuthorization": "not granted",
+  "generation": {
+    "approval": "blocked",
+    "exitCode": 1,
+    "release": "pass",
+    "sre": "not-evaluated"
+  },
+  "gitVersion": "git version 2.42.0.windows.2",
+  "helmBuildObserved": "v3.17.3+ge4da497",
+  "helmReleaseVersion": "v3.17.3",
+  "implementationChangesSincePin": [],
+  "limitations": [
+    "SRE implementation review and merge are not application release approval",
+    "Redis ownership/mount flags/aggregate memory sufficiency/shutdown and namespace/session isolation require separate owner/runtime review",
+    "Probes/resources and Rollout behavior remain unvalidated at runtime; manual pauses are not verified SLO progressive delivery",
+    "Fresh authority/availability and environment authorization remain separate; no deployment or platform release/tag authorized"
+  ],
+  "localFullSuiteRepeated": false,
+  "observationVersion": 1,
+  "observedAtUtc": "2026-12-28T16:25:36.139043Z",
+  "platform": "Windows",
+  "pythonDependencies": {
+    "PyYAML": "6.0.5",
+    "container-platform": "0.1.0",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0"
+  },
+  "pythonVersion": "3.13.3",
+  "reason": "No implementation/profile/schema changes since pinned verifier; exact installed-wheel provenance, fresh actual Helm reproduction and targeted evidence/package-interface checks are used instead. Existing 162-test/CI observations remain historical.",
+  "remoteMainObserved": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+  "renderedResourceCount": 33,
+  "renderer": {
+    "apiVersions": [
+      "argoproj.io/v1alpha1",
+      "argoproj.io/v1alpha1/Rollout",
+      "monitoring.coreos.com/v1"
+    ],
+    "helmVersion": "v3.17.3",
+    "kubeVersion": "1.31.0"
+  },
+  "sreImplementationReview": {
+    "authorId": 146372946,
+    "reviewId": 6532775453,
+    "scope": "SRE offline implementation only; explicitly not application release approval, deployment, runtime equivalence or activation",
+    "url": "https://github.com/DimitryZH/sre-platform/pull/35#pullrequestreview-6532775453"
+  },
+  "sreMergeRevision": "f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4",
+  "srePullRequest": {
+    "merged": true,
+    "reviewedHead": "02b21f641daeb3818ec0a73ff4be1f4739e86e9c",
+    "url": "https://github.com/DimitryZH/sre-platform/pull/35"
+  },
+  "verification": {
+    "approval": "blocked",
+    "diagnostics": [
+      "approval_missing"
+    ],
+    "exitCode": 1,
+    "release": "pass",
+    "sre": "pass",
+    "sreDiagnostics": []
+  },
+  "verifierRevision": "44420428f554215205de926cbb9477e5b4ee1d94"
+}

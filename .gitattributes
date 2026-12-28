@@ -5,3 +5,10 @@ docs/evidence/issue-19/consumer/** -text
 docs/evidence/issue-19/reconciliation/** -text
 docs/evidence/issue-19/runtime/** -text
 docs/redis-reconciliation-proposal.md -text
+# Issue-21 descriptors, profiles and fixtures have exact-byte bindings.
+docs/evidence/issue-21/** -text whitespace=cr-at-eol
+src/container_platform/profiles/trail-supply-sre-dev-v1.json -text whitespace=cr-at-eol
+tests/fixtures/gitops/** -text whitespace=cr-at-eol
+src/container_platform/handoff.py -text whitespace=cr-at-eol
+src/container_platform/sre_verify.py -text whitespace=cr-at-eol
+src/container_platform/release_approval.py -text whitespace=cr-at-eol

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "approvalSnapshotVersion": {
+      "const": 1
+    },
+    "repository": {
+      "const": "DimitryZH/container-platform"
+    },
+    "ownerId": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ownerType": {
+      "const": "User"
+    },
+    "prNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "observedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$"
+    },
+    "reviewedImplementationRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "collectionsComplete": {
+      "type": "boolean"
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "commitId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bodySha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "state": {
+          "enum": [
+            "COMMENTED",
+            "APPROVED",
+            "DISMISSED",
+            "CHANGES_REQUESTED"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "authorId",
+        "commitId",
+        "body",
+        "bodySha256",
+        "state"
+      ]
+    },
+    "dismissedReviewIds": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
+    },
+    "subsequentOwnerDecisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "authorId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "replacesReviewId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "enum": [
+              "withdrawn",
+              "superseded"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bodySha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "authorId",
+          "replacesReviewId",
+          "action",
+          "url",
+          "bodySha256"
+        ]
+      }
+    }
+  },
+  "required": [
+    "approvalSnapshotVersion",
+    "repository",
+    "ownerId",
+    "ownerType",
+    "prNumber",
+    "observedAt",
+    "reviewedImplementationRevision",
+    "collectionsComplete",
+    "review",
+    "dismissedReviewIds",
+    "subsequentOwnerDecisions"
+  ]
+}

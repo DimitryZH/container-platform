@@ -1,0 +1,35 @@
+{
+  "diagnosticCounts": {
+    "approval_missing": 1,
+    "baseline_activation_mismatch": 2,
+    "digest_not_consumed": 12,
+    "fault_fixture_active": 2,
+    "loadgenerator_active": 1,
+    "platform_constraint_missing": 12,
+    "redis_runtime_mismatch": 7,
+    "runtime_endpoint_mismatch": 1,
+    "runtime_environment_mismatch": 71,
+    "unexpected_image": 1,
+    "unexpected_workload": 1
+  },
+  "evidenceKind": "real-pinned-SRE-offline-rendering",
+  "helmBuildObserved": "v3.17.3+ge4da497",
+  "helmReleaseVersion": "v3.17.3",
+  "limitations": [
+    "Static rendering only; no Kubernetes runtime, mount-equivalence or current authorization claim.",
+    "Prior source inspection and this new rendering are separate observations.",
+    "No real owner release decision exists."
+  ],
+  "observationVersion": 1,
+  "pythonVersion": "3.13",
+  "releaseApprovalPresent": false,
+  "result": "blocked",
+  "runtimeExecuted": false,
+  "syntheticCompatibilityClaim": false,
+  "verifierFiles": {
+    "handoff.py": "99c92eb346bae22181acc4d703ae3c1c15a01f8c07e7693ca8b29325a4804205",
+    "release_approval.py": "7c27d36d703993e55fb0e29c7abd37188f12939574a50ab625a357ec298f42bc",
+    "sre_verify.py": "66c13a5e1958a17aa01d82c1544297b5af2a454e451f525aca9631887f62d703"
+  },
+  "wheelSha256": "3226c135e73cbc754fdbdbe14316474ab1e9adb208d3e294bb141f8478337b36"
+}

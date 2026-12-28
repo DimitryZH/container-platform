@@ -1,0 +1,35 @@
+{
+  "baselineDiagnosticsExactlyPreserved": true,
+  "focused": {
+    "command": "python -m unittest test_handoff_paths test_handoff.HelmTests -v",
+    "result": "pass",
+    "skips": 0,
+    "tests": 15
+  },
+  "fullInstalledWheel": {
+    "command": "python scripts/check_package.py --repository . --wheel-directory build/issue21-path-wheel",
+    "result": "pass",
+    "skipReason": "Existing Windows symlink creation test; no Helm rendering skips",
+    "skips": 1,
+    "tests": 162
+  },
+  "helmBuildObserved": "v3.17.3+ge4da497",
+  "helmReleaseVersion": "v3.17.3",
+  "platform": "Windows",
+  "pythonVersion": "3.13.3",
+  "result": "pass",
+  "supportedChartPaths": [
+    "charts/platform",
+    "preparation/trail-supply/charts/platform"
+  ],
+  "syntheticScope": "Preparation path and verifier behavior only; not SRE profile agreement or acceptance",
+  "unchanged": [
+    "canonical release and image identities",
+    "runtime profile/expectations",
+    "approval policy and records",
+    "original baseline evidence",
+    "SRE repository and active GitOps inputs"
+  ],
+  "validationVersion": 1,
+  "wheelSha256": "ffe9e404fddb2c9d1fd895e38af48eff493558300d77fc1cff6139eb4a17a864"
+}

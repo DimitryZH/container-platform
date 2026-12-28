@@ -1,0 +1,30 @@
+{
+  "apiVersion": "argoproj.io/v1alpha1",
+  "kind": "Application",
+  "metadata": {
+    "name": "synthetic-only"
+  },
+  "spec": {
+    "destination": {
+      "namespace": "online-shop-dev"
+    },
+    "sources": [
+      {
+        "repoURL": "https://github.com/DimitryZH/sre-platform",
+        "targetRevision": "synthetic",
+        "path": "charts/platform",
+        "helm": {
+          "releaseName": "online-shop-dev",
+          "valueFiles": [
+            "$values/environments/dev/values/platform.yaml"
+          ]
+        }
+      },
+      {
+        "repoURL": "https://github.com/DimitryZH/sre-platform",
+        "targetRevision": "synthetic",
+        "ref": "values"
+      }
+    ]
+  }
+}

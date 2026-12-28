@@ -1,0 +1,29 @@
+{
+  "algorithm": "sha256",
+  "deterministicArtifacts": [
+    "descriptor.json",
+    "generation/image-values.json",
+    "generation/binding-report.json",
+    "verification/image-values.json",
+    "verification/binding-report.json"
+  ],
+  "documentation": [
+    "README.md"
+  ],
+  "evidenceHashesVersion": 1,
+  "files": {
+    "README.md": "bcd4a95c7243e5ff86cc947f6662b3a877d47780b96bd3a634f0cb69bc7a94d6",
+    "descriptor.json": "2a28525df358f340502263fcf1457cd1a7f5456fce82ffc5502dcd55ee7ce4f1",
+    "generation/binding-report.json": "8cb267fbc7fd832d7b5843cb8f02d25eb0573b99f9e4a1dd7b5edca8c677827b",
+    "generation/image-values.json": "19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44",
+    "observation.json": "aeb78403be839085e371b4bff3cbac79eea512dacd0a57babac765714a88f415",
+    "provenance.json": "08c6df15395c0b0d52eb0c7f078be2847c2fca1e0672e38e2f3302b14f8c8e7b",
+    "verification/binding-report.json": "b366ab4d8ebf1aeadcb1349d82342f5685c4cf3516f5bc393fa25e88ff33f22e",
+    "verification/image-values.json": "19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44"
+  },
+  "observationMetadata": [
+    "provenance.json",
+    "observation.json"
+  ],
+  "scope": "Owner-approved offline handoff as observed; not current deployment/environment authorization"
+}

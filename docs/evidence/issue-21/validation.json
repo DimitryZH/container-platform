@@ -1,0 +1,23 @@
+{
+  "additionalChecks": [
+    "real SRE baseline from installed wheel returned blocked with independent approval/configuration diagnostics",
+    "evidence/verifier hashes and documentation links",
+    "unchanged original release schemas v1/v2, historical release/inventory/evidence inputs",
+    "Container CI YAML and explicit checksum-pinned Helm setup",
+    "git diff --cached --check"
+  ],
+  "firstAttempt": "New synthetic Git fixture setup inherited ambient Git configuration; isolated Git environment fixed the test. Complete package check repeated successfully.",
+  "helmBuildObserved": "v3.17.3+ge4da497",
+  "helmReleaseVersion": "v3.17.3",
+  "packageCommand": "python scripts/check_package.py --repository . --wheel-directory build/issue21-wheel",
+  "packageResult": "Automated tests and installed-wheel checks passed; baseline remains legacy-ineligible.",
+  "platform": "Windows",
+  "pythonVersion": "3.13.3",
+  "result": "pass",
+  "scope": "offline installed-wheel regression/package checks; no release or deployment approval",
+  "skipReason": "Windows symlink creation unavailable; Helm tests executed",
+  "skipped": 1,
+  "testCount": 155,
+  "validationVersion": 1,
+  "wheelSha256": "3226c135e73cbc754fdbdbe14316474ab1e9adb208d3e294bb141f8478337b36"
+}
