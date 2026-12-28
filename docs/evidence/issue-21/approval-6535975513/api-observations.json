@@ -1,0 +1,269 @@
+{
+  "observationVersion": 1,
+  "transport": "GitHub connector verified HTTPS GET only",
+  "startedAtUtc": "2026-12-28 20:22:55 UTC",
+  "finishedAtUtc": "2026-12-28 20:22:59 UTC",
+  "repository": {
+    "fullName": "DimitryZH/container-platform",
+    "ownerId": 146372946,
+    "ownerType": "User"
+  },
+  "pullRequest": {
+    "number": 22,
+    "url": "https://github.com/DimitryZH/container-platform/pull/22",
+    "head": "6ae94d581dcd804f39c1f2c7f44cb3287721a4dd",
+    "headRepository": "DimitryZH/container-platform",
+    "baseRepository": "DimitryZH/container-platform",
+    "state": "open",
+    "merged": false,
+    "draft": true
+  },
+  "selectedReview": {
+    "id": 6535975513,
+    "body": "Owner application release decision for Container Platform PR #22\n\nI approve this exact application release for GitOps review only.\n\nI have reviewed Container PR #22 at 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd. Its verifier implementation and mapping/runtime profile are byte-identical to pinned revision 44420428f554215205de926cbb9477e5b4ee1d94. The profile is trail-supply-sre-dev-v1, path src/container_platform/profiles/trail-supply-sre-dev-v1.json, SHA-256 644c5b20b4e91c2b4839e11566d9cd33153193065ba4ca193b1d414abb9e481b.\n\nThis decision permits the exact canonical application release bound below to enter GitOps review for the dev preparation configuration only, against SRE merge f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4. The chart is preparation/trail-supply/charts/platform; the non-activated Application is preparation/trail-supply/application.yaml. Ordered values are preparation/trail-supply/values/runtime.yaml, then preparation/trail-supply/values/selection.yaml; Container-generated image values are added last. Target releaseName/namespace is online-shop-dev. The qualified SRE profile assessment at preparation/trail-supply/docs/profile-assessment.md in that merge is part of my review. SRE PR #35 implementation acceptance is not this application release decision.\n\nReviewed runtime acceptance is pinned to Container revision 03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24: docs/evidence/issue-19/runtime/20261227T162335Z/runtime-report.json, SHA-256 12c61464d6ba4afc52d75b30e1114a2cae7219a5747e081ff7da60e8cfe6a74a; its evidence-hashes.json SHA-256 is 617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522. This remains a bounded local acceptance observation with its recorded limitations.\n\nReviewed independent Container offline evidence is pinned to 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd, directory docs/evidence/issue-21/merged-sre-f7cc97a/:\n- evidence-hashes.json SHA-256 19591442b6842164fa192fa0f784b07e2a992ac5b614277525672bb6253b8ecc; this manifest binds the exact audit, provenance, outputs and observation files.\n- descriptor.json SHA-256 e6661b12de45d59aef0ada373f7e6779ca0827f7d14348f940147866966bd770.\n- verification/binding-report.json SHA-256 1299b836702c8c7e9dbfa6876c12529c85c9a69f082aa897464232d0ae4bdc20.\n- generation/image-values.json SHA-256 19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44.\n\nThe new offline observation demonstrates release and SRE configuration PASS with zero SRE diagnostics; its overall exit 1 remains expected because this separate owner release decision had not yet been collected. All eleven producing associations, original source/handoff, Redis third-party identity and scoped reconciliation remain unchanged.\n\n```json\n{\n  \"scope\": \"gitops-review-only\",\n  \"release\": {\n    \"evidence\": [\n      {\n        \"path\": \"docs/evidence/issue-19/producer/publication-index.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/reconciliation/reconciliation.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/runtime/20261227T162335Z/evidence-hashes.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522\"\n      },\n      {\n        \"path\": \"docs/trail-supply-cleanup-rerun.md\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"28f460be6758dcce2c1d1fa263e12589f970a327ac302bf064284220c6e4ea01\"\n      }\n    ],\n    \"path\": \"releases/trail-supply-redis-reconciled-v2.json\",\n    \"publicationSetId\": \"trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2\",\n    \"releaseId\": \"trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214\",\n    \"repository\": \"https://github.com/DimitryZH/container-platform\",\n    \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n    \"sha256\": \"9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05\"\n  },\n  \"reviewedImplementationRevision\": \"6ae94d581dcd804f39c1f2c7f44cb3287721a4dd\"\n}\n```\n\nThis release decision is separate from implementation approval, merge, SRE deployment/environment authorization, GitOps activation, runtime/GKE acceptance, telemetry/SDP acceptance and a Container Platform v1.0.0 release/tag. It authorizes none of those actions. Redis ownership/mount flags, combined Redis/tmpfs memory sufficiency, shutdown and namespace/session isolation remain separate SRE-owner/runtime requirements; I do not waive them. Manual Rollout pauses are not verified SLO progressive delivery, and no whole-application rollback target is approved here. Fresh authority/revocation/availability checks and explicit environment authorization remain required before subsequent adoption.",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/DimitryZH/container-platform/pull/22#pullrequestreview-6535975513",
+    "pull_request_url": "https://api.github.com/repos/DimitryZH/container-platform/pulls/22",
+    "author_association": "OWNER",
+    "submitted_at": "2026-12-28T20:19:36Z",
+    "commit_id": "6ae94d581dcd804f39c1f2c7f44cb3287721a4dd",
+    "authorId": 146372946
+  },
+  "collections": [
+    {
+      "path": "/pulls/22/reviews",
+      "perPage": 100,
+      "pages": [
+        {
+          "page": 1,
+          "count": 1,
+          "items": [
+            {
+              "id": 6535975513,
+              "body": "Owner application release decision for Container Platform PR #22\n\nI approve this exact application release for GitOps review only.\n\nI have reviewed Container PR #22 at 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd. Its verifier implementation and mapping/runtime profile are byte-identical to pinned revision 44420428f554215205de926cbb9477e5b4ee1d94. The profile is trail-supply-sre-dev-v1, path src/container_platform/profiles/trail-supply-sre-dev-v1.json, SHA-256 644c5b20b4e91c2b4839e11566d9cd33153193065ba4ca193b1d414abb9e481b.\n\nThis decision permits the exact canonical application release bound below to enter GitOps review for the dev preparation configuration only, against SRE merge f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4. The chart is preparation/trail-supply/charts/platform; the non-activated Application is preparation/trail-supply/application.yaml. Ordered values are preparation/trail-supply/values/runtime.yaml, then preparation/trail-supply/values/selection.yaml; Container-generated image values are added last. Target releaseName/namespace is online-shop-dev. The qualified SRE profile assessment at preparation/trail-supply/docs/profile-assessment.md in that merge is part of my review. SRE PR #35 implementation acceptance is not this application release decision.\n\nReviewed runtime acceptance is pinned to Container revision 03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24: docs/evidence/issue-19/runtime/20261227T162335Z/runtime-report.json, SHA-256 12c61464d6ba4afc52d75b30e1114a2cae7219a5747e081ff7da60e8cfe6a74a; its evidence-hashes.json SHA-256 is 617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522. This remains a bounded local acceptance observation with its recorded limitations.\n\nReviewed independent Container offline evidence is pinned to 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd, directory docs/evidence/issue-21/merged-sre-f7cc97a/:\n- evidence-hashes.json SHA-256 19591442b6842164fa192fa0f784b07e2a992ac5b614277525672bb6253b8ecc; this manifest binds the exact audit, provenance, outputs and observation files.\n- descriptor.json SHA-256 e6661b12de45d59aef0ada373f7e6779ca0827f7d14348f940147866966bd770.\n- verification/binding-report.json SHA-256 1299b836702c8c7e9dbfa6876c12529c85c9a69f082aa897464232d0ae4bdc20.\n- generation/image-values.json SHA-256 19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44.\n\nThe new offline observation demonstrates release and SRE configuration PASS with zero SRE diagnostics; its overall exit 1 remains expected because this separate owner release decision had not yet been collected. All eleven producing associations, original source/handoff, Redis third-party identity and scoped reconciliation remain unchanged.\n\n```json\n{\n  \"scope\": \"gitops-review-only\",\n  \"release\": {\n    \"evidence\": [\n      {\n        \"path\": \"docs/evidence/issue-19/producer/publication-index.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/reconciliation/reconciliation.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/runtime/20261227T162335Z/evidence-hashes.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522\"\n      },\n      {\n        \"path\": \"docs/trail-supply-cleanup-rerun.md\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"28f460be6758dcce2c1d1fa263e12589f970a327ac302bf064284220c6e4ea01\"\n      }\n    ],\n    \"path\": \"releases/trail-supply-redis-reconciled-v2.json\",\n    \"publicationSetId\": \"trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2\",\n    \"releaseId\": \"trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214\",\n    \"repository\": \"https://github.com/DimitryZH/container-platform\",\n    \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n    \"sha256\": \"9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05\"\n  },\n  \"reviewedImplementationRevision\": \"6ae94d581dcd804f39c1f2c7f44cb3287721a4dd\"\n}\n```\n\nThis release decision is separate from implementation approval, merge, SRE deployment/environment authorization, GitOps activation, runtime/GKE acceptance, telemetry/SDP acceptance and a Container Platform v1.0.0 release/tag. It authorizes none of those actions. Redis ownership/mount flags, combined Redis/tmpfs memory sufficiency, shutdown and namespace/session isolation remain separate SRE-owner/runtime requirements; I do not waive them. Manual Rollout pauses are not verified SLO progressive delivery, and no whole-application rollback target is approved here. Fresh authority/revocation/availability checks and explicit environment authorization remain required before subsequent adoption.",
+              "state": "COMMENTED",
+              "html_url": "https://github.com/DimitryZH/container-platform/pull/22#pullrequestreview-6535975513",
+              "pull_request_url": "https://api.github.com/repos/DimitryZH/container-platform/pulls/22",
+              "author_association": "OWNER",
+              "submitted_at": "2026-12-28T20:19:36Z",
+              "commit_id": "6ae94d581dcd804f39c1f2c7f44cb3287721a4dd",
+              "authorId": 146372946
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "count": 0,
+          "items": []
+        }
+      ],
+      "items": [
+        {
+          "id": 6535975513,
+          "body": "Owner application release decision for Container Platform PR #22\n\nI approve this exact application release for GitOps review only.\n\nI have reviewed Container PR #22 at 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd. Its verifier implementation and mapping/runtime profile are byte-identical to pinned revision 44420428f554215205de926cbb9477e5b4ee1d94. The profile is trail-supply-sre-dev-v1, path src/container_platform/profiles/trail-supply-sre-dev-v1.json, SHA-256 644c5b20b4e91c2b4839e11566d9cd33153193065ba4ca193b1d414abb9e481b.\n\nThis decision permits the exact canonical application release bound below to enter GitOps review for the dev preparation configuration only, against SRE merge f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4. The chart is preparation/trail-supply/charts/platform; the non-activated Application is preparation/trail-supply/application.yaml. Ordered values are preparation/trail-supply/values/runtime.yaml, then preparation/trail-supply/values/selection.yaml; Container-generated image values are added last. Target releaseName/namespace is online-shop-dev. The qualified SRE profile assessment at preparation/trail-supply/docs/profile-assessment.md in that merge is part of my review. SRE PR #35 implementation acceptance is not this application release decision.\n\nReviewed runtime acceptance is pinned to Container revision 03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24: docs/evidence/issue-19/runtime/20261227T162335Z/runtime-report.json, SHA-256 12c61464d6ba4afc52d75b30e1114a2cae7219a5747e081ff7da60e8cfe6a74a; its evidence-hashes.json SHA-256 is 617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522. This remains a bounded local acceptance observation with its recorded limitations.\n\nReviewed independent Container offline evidence is pinned to 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd, directory docs/evidence/issue-21/merged-sre-f7cc97a/:\n- evidence-hashes.json SHA-256 19591442b6842164fa192fa0f784b07e2a992ac5b614277525672bb6253b8ecc; this manifest binds the exact audit, provenance, outputs and observation files.\n- descriptor.json SHA-256 e6661b12de45d59aef0ada373f7e6779ca0827f7d14348f940147866966bd770.\n- verification/binding-report.json SHA-256 1299b836702c8c7e9dbfa6876c12529c85c9a69f082aa897464232d0ae4bdc20.\n- generation/image-values.json SHA-256 19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44.\n\nThe new offline observation demonstrates release and SRE configuration PASS with zero SRE diagnostics; its overall exit 1 remains expected because this separate owner release decision had not yet been collected. All eleven producing associations, original source/handoff, Redis third-party identity and scoped reconciliation remain unchanged.\n\n```json\n{\n  \"scope\": \"gitops-review-only\",\n  \"release\": {\n    \"evidence\": [\n      {\n        \"path\": \"docs/evidence/issue-19/producer/publication-index.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/reconciliation/reconciliation.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/runtime/20261227T162335Z/evidence-hashes.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522\"\n      },\n      {\n        \"path\": \"docs/trail-supply-cleanup-rerun.md\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"28f460be6758dcce2c1d1fa263e12589f970a327ac302bf064284220c6e4ea01\"\n      }\n    ],\n    \"path\": \"releases/trail-supply-redis-reconciled-v2.json\",\n    \"publicationSetId\": \"trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2\",\n    \"releaseId\": \"trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214\",\n    \"repository\": \"https://github.com/DimitryZH/container-platform\",\n    \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n    \"sha256\": \"9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05\"\n  },\n  \"reviewedImplementationRevision\": \"6ae94d581dcd804f39c1f2c7f44cb3287721a4dd\"\n}\n```\n\nThis release decision is separate from implementation approval, merge, SRE deployment/environment authorization, GitOps activation, runtime/GKE acceptance, telemetry/SDP acceptance and a Container Platform v1.0.0 release/tag. It authorizes none of those actions. Redis ownership/mount flags, combined Redis/tmpfs memory sufficiency, shutdown and namespace/session isolation remain separate SRE-owner/runtime requirements; I do not waive them. Manual Rollout pauses are not verified SLO progressive delivery, and no whole-application rollback target is approved here. Fresh authority/revocation/availability checks and explicit environment authorization remain required before subsequent adoption.",
+          "state": "COMMENTED",
+          "html_url": "https://github.com/DimitryZH/container-platform/pull/22#pullrequestreview-6535975513",
+          "pull_request_url": "https://api.github.com/repos/DimitryZH/container-platform/pulls/22",
+          "author_association": "OWNER",
+          "submitted_at": "2026-12-28T20:19:36Z",
+          "commit_id": "6ae94d581dcd804f39c1f2c7f44cb3287721a4dd",
+          "authorId": 146372946
+        }
+      ],
+      "complete": true
+    },
+    {
+      "path": "/issues/22/comments",
+      "perPage": 100,
+      "pages": [
+        {
+          "page": 1,
+          "count": 0,
+          "items": []
+        },
+        {
+          "page": 2,
+          "count": 0,
+          "items": []
+        }
+      ],
+      "items": [],
+      "complete": true
+    },
+    {
+      "path": "/pulls/22/comments",
+      "perPage": 100,
+      "pages": [
+        {
+          "page": 1,
+          "count": 0,
+          "items": []
+        },
+        {
+          "page": 2,
+          "count": 0,
+          "items": []
+        }
+      ],
+      "items": [],
+      "complete": true
+    },
+    {
+      "path": "/issues/22/timeline",
+      "perPage": 100,
+      "pages": [
+        {
+          "page": 1,
+          "count": 5,
+          "items": [
+            {
+              "id": null,
+              "event": "committed",
+              "body": null,
+              "created_at": null,
+              "submitted_at": null,
+              "commit_id": null,
+              "review_id": null,
+              "dismissed_review": null,
+              "state": null,
+              "html_url": "https://github.com/DimitryZH/container-platform/commit/468527053cd9ac6e128ce09af7972059d9de2037",
+              "actorId": null
+            },
+            {
+              "id": null,
+              "event": "cross-referenced",
+              "body": null,
+              "created_at": "2026-12-28T14:46:54Z",
+              "submitted_at": null,
+              "commit_id": null,
+              "review_id": null,
+              "dismissed_review": null,
+              "state": null,
+              "html_url": null,
+              "actorId": 146372946
+            },
+            {
+              "id": null,
+              "event": "committed",
+              "body": null,
+              "created_at": null,
+              "submitted_at": null,
+              "commit_id": null,
+              "review_id": null,
+              "dismissed_review": null,
+              "state": null,
+              "html_url": "https://github.com/DimitryZH/container-platform/commit/44420428f554215205de926cbb9477e5b4ee1d94",
+              "actorId": null
+            },
+            {
+              "id": null,
+              "event": "committed",
+              "body": null,
+              "created_at": null,
+              "submitted_at": null,
+              "commit_id": null,
+              "review_id": null,
+              "dismissed_review": null,
+              "state": null,
+              "html_url": "https://github.com/DimitryZH/container-platform/commit/6ae94d581dcd804f39c1f2c7f44cb3287721a4dd",
+              "actorId": null
+            },
+            {
+              "id": 6535975513,
+              "event": "reviewed",
+              "body": "Owner application release decision for Container Platform PR #22\n\nI approve this exact application release for GitOps review only.\n\nI have reviewed Container PR #22 at 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd. Its verifier implementation and mapping/runtime profile are byte-identical to pinned revision 44420428f554215205de926cbb9477e5b4ee1d94. The profile is trail-supply-sre-dev-v1, path src/container_platform/profiles/trail-supply-sre-dev-v1.json, SHA-256 644c5b20b4e91c2b4839e11566d9cd33153193065ba4ca193b1d414abb9e481b.\n\nThis decision permits the exact canonical application release bound below to enter GitOps review for the dev preparation configuration only, against SRE merge f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4. The chart is preparation/trail-supply/charts/platform; the non-activated Application is preparation/trail-supply/application.yaml. Ordered values are preparation/trail-supply/values/runtime.yaml, then preparation/trail-supply/values/selection.yaml; Container-generated image values are added last. Target releaseName/namespace is online-shop-dev. The qualified SRE profile assessment at preparation/trail-supply/docs/profile-assessment.md in that merge is part of my review. SRE PR #35 implementation acceptance is not this application release decision.\n\nReviewed runtime acceptance is pinned to Container revision 03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24: docs/evidence/issue-19/runtime/20261227T162335Z/runtime-report.json, SHA-256 12c61464d6ba4afc52d75b30e1114a2cae7219a5747e081ff7da60e8cfe6a74a; its evidence-hashes.json SHA-256 is 617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522. This remains a bounded local acceptance observation with its recorded limitations.\n\nReviewed independent Container offline evidence is pinned to 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd, directory docs/evidence/issue-21/merged-sre-f7cc97a/:\n- evidence-hashes.json SHA-256 19591442b6842164fa192fa0f784b07e2a992ac5b614277525672bb6253b8ecc; this manifest binds the exact audit, provenance, outputs and observation files.\n- descriptor.json SHA-256 e6661b12de45d59aef0ada373f7e6779ca0827f7d14348f940147866966bd770.\n- verification/binding-report.json SHA-256 1299b836702c8c7e9dbfa6876c12529c85c9a69f082aa897464232d0ae4bdc20.\n- generation/image-values.json SHA-256 19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44.\n\nThe new offline observation demonstrates release and SRE configuration PASS with zero SRE diagnostics; its overall exit 1 remains expected because this separate owner release decision had not yet been collected. All eleven producing associations, original source/handoff, Redis third-party identity and scoped reconciliation remain unchanged.\n\n```json\n{\n  \"scope\": \"gitops-review-only\",\n  \"release\": {\n    \"evidence\": [\n      {\n        \"path\": \"docs/evidence/issue-19/producer/publication-index.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/reconciliation/reconciliation.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/runtime/20261227T162335Z/evidence-hashes.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522\"\n      },\n      {\n        \"path\": \"docs/trail-supply-cleanup-rerun.md\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"28f460be6758dcce2c1d1fa263e12589f970a327ac302bf064284220c6e4ea01\"\n      }\n    ],\n    \"path\": \"releases/trail-supply-redis-reconciled-v2.json\",\n    \"publicationSetId\": \"trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2\",\n    \"releaseId\": \"trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214\",\n    \"repository\": \"https://github.com/DimitryZH/container-platform\",\n    \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n    \"sha256\": \"9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05\"\n  },\n  \"reviewedImplementationRevision\": \"6ae94d581dcd804f39c1f2c7f44cb3287721a4dd\"\n}\n```\n\nThis release decision is separate from implementation approval, merge, SRE deployment/environment authorization, GitOps activation, runtime/GKE acceptance, telemetry/SDP acceptance and a Container Platform v1.0.0 release/tag. It authorizes none of those actions. Redis ownership/mount flags, combined Redis/tmpfs memory sufficiency, shutdown and namespace/session isolation remain separate SRE-owner/runtime requirements; I do not waive them. Manual Rollout pauses are not verified SLO progressive delivery, and no whole-application rollback target is approved here. Fresh authority/revocation/availability checks and explicit environment authorization remain required before subsequent adoption.",
+              "created_at": null,
+              "submitted_at": "2026-12-28T20:19:36Z",
+              "commit_id": "6ae94d581dcd804f39c1f2c7f44cb3287721a4dd",
+              "review_id": null,
+              "dismissed_review": null,
+              "state": "commented",
+              "html_url": "https://github.com/DimitryZH/container-platform/pull/22#pullrequestreview-6535975513",
+              "actorId": 146372946
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "count": 0,
+          "items": []
+        }
+      ],
+      "items": [
+        {
+          "id": null,
+          "event": "committed",
+          "body": null,
+          "created_at": null,
+          "submitted_at": null,
+          "commit_id": null,
+          "review_id": null,
+          "dismissed_review": null,
+          "state": null,
+          "html_url": "https://github.com/DimitryZH/container-platform/commit/468527053cd9ac6e128ce09af7972059d9de2037",
+          "actorId": null
+        },
+        {
+          "id": null,
+          "event": "cross-referenced",
+          "body": null,
+          "created_at": "2026-12-28T14:46:54Z",
+          "submitted_at": null,
+          "commit_id": null,
+          "review_id": null,
+          "dismissed_review": null,
+          "state": null,
+          "html_url": null,
+          "actorId": 146372946
+        },
+        {
+          "id": null,
+          "event": "committed",
+          "body": null,
+          "created_at": null,
+          "submitted_at": null,
+          "commit_id": null,
+          "review_id": null,
+          "dismissed_review": null,
+          "state": null,
+          "html_url": "https://github.com/DimitryZH/container-platform/commit/44420428f554215205de926cbb9477e5b4ee1d94",
+          "actorId": null
+        },
+        {
+          "id": null,
+          "event": "committed",
+          "body": null,
+          "created_at": null,
+          "submitted_at": null,
+          "commit_id": null,
+          "review_id": null,
+          "dismissed_review": null,
+          "state": null,
+          "html_url": "https://github.com/DimitryZH/container-platform/commit/6ae94d581dcd804f39c1f2c7f44cb3287721a4dd",
+          "actorId": null
+        },
+        {
+          "id": 6535975513,
+          "event": "reviewed",
+          "body": "Owner application release decision for Container Platform PR #22\n\nI approve this exact application release for GitOps review only.\n\nI have reviewed Container PR #22 at 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd. Its verifier implementation and mapping/runtime profile are byte-identical to pinned revision 44420428f554215205de926cbb9477e5b4ee1d94. The profile is trail-supply-sre-dev-v1, path src/container_platform/profiles/trail-supply-sre-dev-v1.json, SHA-256 644c5b20b4e91c2b4839e11566d9cd33153193065ba4ca193b1d414abb9e481b.\n\nThis decision permits the exact canonical application release bound below to enter GitOps review for the dev preparation configuration only, against SRE merge f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4. The chart is preparation/trail-supply/charts/platform; the non-activated Application is preparation/trail-supply/application.yaml. Ordered values are preparation/trail-supply/values/runtime.yaml, then preparation/trail-supply/values/selection.yaml; Container-generated image values are added last. Target releaseName/namespace is online-shop-dev. The qualified SRE profile assessment at preparation/trail-supply/docs/profile-assessment.md in that merge is part of my review. SRE PR #35 implementation acceptance is not this application release decision.\n\nReviewed runtime acceptance is pinned to Container revision 03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24: docs/evidence/issue-19/runtime/20261227T162335Z/runtime-report.json, SHA-256 12c61464d6ba4afc52d75b30e1114a2cae7219a5747e081ff7da60e8cfe6a74a; its evidence-hashes.json SHA-256 is 617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522. This remains a bounded local acceptance observation with its recorded limitations.\n\nReviewed independent Container offline evidence is pinned to 6ae94d581dcd804f39c1f2c7f44cb3287721a4dd, directory docs/evidence/issue-21/merged-sre-f7cc97a/:\n- evidence-hashes.json SHA-256 19591442b6842164fa192fa0f784b07e2a992ac5b614277525672bb6253b8ecc; this manifest binds the exact audit, provenance, outputs and observation files.\n- descriptor.json SHA-256 e6661b12de45d59aef0ada373f7e6779ca0827f7d14348f940147866966bd770.\n- verification/binding-report.json SHA-256 1299b836702c8c7e9dbfa6876c12529c85c9a69f082aa897464232d0ae4bdc20.\n- generation/image-values.json SHA-256 19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44.\n\nThe new offline observation demonstrates release and SRE configuration PASS with zero SRE diagnostics; its overall exit 1 remains expected because this separate owner release decision had not yet been collected. All eleven producing associations, original source/handoff, Redis third-party identity and scoped reconciliation remain unchanged.\n\n```json\n{\n  \"scope\": \"gitops-review-only\",\n  \"release\": {\n    \"evidence\": [\n      {\n        \"path\": \"docs/evidence/issue-19/producer/publication-index.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/reconciliation/reconciliation.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756\"\n      },\n      {\n        \"path\": \"docs/evidence/issue-19/runtime/20261227T162335Z/evidence-hashes.json\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522\"\n      },\n      {\n        \"path\": \"docs/trail-supply-cleanup-rerun.md\",\n        \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n        \"sha256\": \"28f460be6758dcce2c1d1fa263e12589f970a327ac302bf064284220c6e4ea01\"\n      }\n    ],\n    \"path\": \"releases/trail-supply-redis-reconciled-v2.json\",\n    \"publicationSetId\": \"trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2\",\n    \"releaseId\": \"trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214\",\n    \"repository\": \"https://github.com/DimitryZH/container-platform\",\n    \"revision\": \"03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24\",\n    \"sha256\": \"9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05\"\n  },\n  \"reviewedImplementationRevision\": \"6ae94d581dcd804f39c1f2c7f44cb3287721a4dd\"\n}\n```\n\nThis release decision is separate from implementation approval, merge, SRE deployment/environment authorization, GitOps activation, runtime/GKE acceptance, telemetry/SDP acceptance and a Container Platform v1.0.0 release/tag. It authorizes none of those actions. Redis ownership/mount flags, combined Redis/tmpfs memory sufficiency, shutdown and namespace/session isolation remain separate SRE-owner/runtime requirements; I do not waive them. Manual Rollout pauses are not verified SLO progressive delivery, and no whole-application rollback target is approved here. Fresh authority/revocation/availability checks and explicit environment authorization remain required before subsequent adoption.",
+          "created_at": null,
+          "submitted_at": "2026-12-28T20:19:36Z",
+          "commit_id": "6ae94d581dcd804f39c1f2c7f44cb3287721a4dd",
+          "review_id": null,
+          "dismissed_review": null,
+          "state": "commented",
+          "html_url": "https://github.com/DimitryZH/container-platform/pull/22#pullrequestreview-6535975513",
+          "actorId": 146372946
+        }
+      ],
+      "complete": true
+    }
+  ],
+  "consistency": {
+    "allPagesRepeatedExactly": true,
+    "repositoryAuthorityRepeated": true,
+    "pullRequestHeadRepeated": true,
+    "selectedReviewRepeatedExactly": true
+  },
+  "scope": "Complete available PR review/comment/timeline collections as observed; not a signed attestation or continuing deployment authorization"
+}

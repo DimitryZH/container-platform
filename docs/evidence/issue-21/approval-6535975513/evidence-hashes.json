@@ -1,0 +1,11 @@
+{
+  "algorithm": "sha256",
+  "evidenceHashesVersion": 1,
+  "files": {
+    "README.md": "da02aaac4fc8dba819e0ace148723fe3cbade7b50e5965cab50786f97d6a9ce6",
+    "api-observations.json": "77f72c4b1cfb9abcd6e7d9a5e593dde9f436ccaedc48a004ed62306b0f1be714",
+    "approval-snapshot.json": "192087f6961985855d1452ac34b27112f3629fbcd15d3d34f4442c37feab1455",
+    "binding-checks.json": "a1597dd89bce7f876ee2b4a8dab6eccbf4dd48c2a7a4787b3af2a544c0379180"
+  },
+  "scope": "Actual owner decision as observed; not continuing deployment admission"
+}
