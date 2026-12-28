@@ -1,0 +1,35 @@
+{
+  "algorithm": "sha256",
+  "deterministicArtifacts": [
+    "descriptor.json",
+    "input-audit.json",
+    "generation/image-values.json",
+    "generation/binding-report.json",
+    "verification/image-values.json",
+    "verification/binding-report.json"
+  ],
+  "documentation": [
+    "README.md"
+  ],
+  "evidenceHashesVersion": 1,
+  "files": {
+    "README.md": "37df0786eeffe7e113aa04f5ba22a8265f403c856ab2e78091f45eba219b9c36",
+    "checks.json": "3deed9a0c8d8f47bd9afa0dd521875d10b063cb4124326c253606061ff5288db",
+    "comparison.json": "80b82bc9a15bb606d578feeffeac9fddb09a5f9215c5102f923a055a0a86755a",
+    "descriptor.json": "e6661b12de45d59aef0ada373f7e6779ca0827f7d14348f940147866966bd770",
+    "generation/binding-report.json": "a975c1f7eb637c9e83455c3bb7a91e59626719283dddee49043750069f5a7082",
+    "generation/image-values.json": "19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44",
+    "input-audit.json": "ccc5f354fe882b18875ce4d460d15663cb9d5641c9fe79c1363d30a2cb45169c",
+    "installed-verifier.json": "241700708b13e64af2b4aa56675a16de4b667a12ddb653fe8fdd11c6cc83d070",
+    "observation.json": "698a20b84a750a4b076a7e63a9a98bde7e98f14be2713a64157dbc2831cd3893",
+    "verification/binding-report.json": "1299b836702c8c7e9dbfa6876c12529c85c9a69f082aa897464232d0ae4bdc20",
+    "verification/image-values.json": "19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44"
+  },
+  "observationMetadata": [
+    "installed-verifier.json",
+    "observation.json",
+    "comparison.json",
+    "checks.json"
+  ],
+  "scope": "Independent Container observation; overall blocked by missing owner release approval; not current admission or deployment authorization"
+}

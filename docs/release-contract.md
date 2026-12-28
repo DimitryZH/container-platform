@@ -2,7 +2,7 @@
 
 Current workload: Trail Supply. See [pinned intake, schema v2, Redis eligibility and offline integration status](trail-supply-intake.md). Online Shop v1 fixtures and recorded observations below remain historical with their original limitations.
 
-Milestone 5 is in progress: the separate [GitOps handoff descriptor and offline verifier](gitops-handoff.md) bind this immutable candidate to pinned SRE inputs without changing release schemas v1/v2. Release approval requires a separate explicit owner formal review of exact release bytes/evidence; implementation approval, PR #20 merge and local PASS are insufficient. Initial SRE rendering and synthetic tests do not establish a usable approved handoff or authorize deployment.
+Milestone 5 is in progress: the separate [GitOps handoff descriptor and offline verifier](gitops-handoff.md) bind this immutable candidate to pinned SRE inputs without changing release schemas v1/v2. The [merged preparation observation](evidence/issue-21/merged-sre-f7cc97a/README.md) establishes offline configuration compatibility only. Release approval still requires a separate explicit owner formal review of exact release bytes/evidence; implementation approval, merge and local PASS are insufficient. No usable approved handoff or deployment authorization is claimed yet.
 
 This document is the canonical format and policy specification. The [JSON Schema](../schemas/release-v1.schema.json) uses JSON Schema Draft 2020-12. The [illustrative manifest](../examples/release-v1.example.json) is synthetic, incomplete and **non-deployable**. The [offline CLI](offline-validation.md) implements strict parsing, schema/inventory checks and traceability eligibility. No approved production release is supplied.
 

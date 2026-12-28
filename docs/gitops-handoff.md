@@ -1,9 +1,11 @@
 # GitOps release handoff (issue #21)
 
-Milestone 5 is **in progress**. This first offline iteration prepares a review
-bundle. The real SRE baseline is incompatible and there is no separate owner
-application release decision. Neither a negative baseline nor synthetic positive
-tests complete the issue. No deployment or platform release/tag is authorized.
+Milestone 5 is **in progress**. The original SRE baseline remains a historical
+incompatible observation. The [merged SRE preparation candidate](evidence/issue-21/merged-sre-f7cc97a/README.md)
+at `f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4` is independently verified offline-compatible
+by installed verifier `44420428f554215205de926cbb9477e5b4ee1d94`. Release and SRE checks
+pass; the overall handoff remains blocked solely by absent owner application
+release approval. No deployment or platform release/tag is authorized.
 
 ## Interfaces and immutable inputs
 
@@ -14,6 +16,12 @@ The console and module interfaces are equivalent:
 container-handoff generate --descriptor docs/evidence/issue-21/baseline-descriptor.json --container-repository . --output build/handoff-generation
 python -m container_platform.handoff verify --descriptor docs/evidence/issue-21/baseline-descriptor.json --container-repository . --sre-repository PATH_TO_LOCAL_SRE_GIT --output build/handoff-verification
 ```
+
+Those commands reproduce the historical blocked baseline. For the merged candidate,
+use `docs/evidence/issue-21/merged-sre-f7cc97a/descriptor.json` and new output paths.
+It binds only runtime.yaml then selection.yaml; generated image values are added
+last by the tool, never duplicated in descriptor values. See the evidence runbook
+for pinned-wheel provenance, source/archive/input audit and exact reproduction.
 
 Output directories must be new. Outputs are `image-values.json` (JSON-compatible
 Helm values) and sanitized deterministic `binding-report.json`. Exit 1 means
@@ -151,6 +159,18 @@ admission. A saved snapshot is not a reusable deployment permit.
 Release approval permits GitOps review preparation. Implementation approval concerns
 the tool. SRE deployment authorization concerns environment activation. These are
 three separate decisions. No platform release/tag is required.
+
+For this merged-candidate observation, prepare the actual review text only after
+committing Container evidence. Bind the formal review to that full Container PR
+HEAD (the existing `reviewedImplementationRevision` field), retain the descriptor's
+exact release JSON, and include the unchanged verifier/profile revision plus the
+merged SRE revision, dev preparation scope and immutable new evidence paths/hashes
+in substantive review prose. The existing format permits that prose; no approval
+policy or JSON fields are changed. The full reviewed body is subsequently bound
+by its exact hash. Do not put a future/self-referential commit into a descriptor
+or commit the owner's decision on their behalf. A separately prepared local draft
+is not approval. Snapshot collection and final offline verification follow only
+after the real owner supplies a formal review URL/ID.
 
 ## Tests, evidence and next handoff
 

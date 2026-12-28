@@ -1,0 +1,35 @@
+{
+  "comparisonVersion": 1,
+  "differencesFromHistoricalImplementationObservation": [
+    "sre.revision binds actual merge f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4 instead of implementation e0794664ae53bdfa32bdc716fe06fea3b071bcec",
+    "descriptorSha256 and binding-report hashes therefore change; historical inputs/reports are not rewritten"
+  ],
+  "historicalImplementationReport": {
+    "descriptorSha256": "c5cd8153031a811dd5a92bd4319bd0c0b45bd222af7c327e8927a14f6f8dd675",
+    "path": "preparation/trail-supply/evidence/handoff-report.json",
+    "revision": "f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4",
+    "verifiedSreRevision": "e0794664ae53bdfa32bdc716fe06fea3b071bcec"
+  },
+  "imageValuesMatchPublishedGitObservation": true,
+  "originalChartVendoredAndRenderingProvenanceUnchanged": true,
+  "pathsRendererAndCodeProvenance": "Repository-relative chart/Application/ordered values, renderer capabilities and pinned verifier source hashes are identical. Local output directory paths are intentionally excluded from deterministic artifacts.",
+  "publishedHashesComparedToIndependentlyGeneratedContainerFiles": {
+    "descriptor.json": {
+      "containerSha256": "e6661b12de45d59aef0ada373f7e6779ca0827f7d14348f940147866966bd770",
+      "equal": true,
+      "publishedSha256": "e6661b12de45d59aef0ada373f7e6779ca0827f7d14348f940147866966bd770"
+    },
+    "generation/binding-report.json": {
+      "containerSha256": "a975c1f7eb637c9e83455c3bb7a91e59626719283dddee49043750069f5a7082",
+      "equal": true,
+      "publishedSha256": "a975c1f7eb637c9e83455c3bb7a91e59626719283dddee49043750069f5a7082"
+    },
+    "verification/binding-report.json": {
+      "containerSha256": "1299b836702c8c7e9dbfa6876c12529c85c9a69f082aa897464232d0ae4bdc20",
+      "equal": true,
+      "publishedSha256": "1299b836702c8c7e9dbfa6876c12529c85c9a69f082aa897464232d0ae4bdc20"
+    }
+  },
+  "publishedPostMergeFilesAvailableInGit": false,
+  "publishedPostMergeSource": "https://github.com/DimitryZH/sre-platform/issues/34#issuecomment-8155927771"
+}

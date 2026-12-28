@@ -1,0 +1,18 @@
+{
+  "approvalSnapshotCreated": false,
+  "archivedCaptureAttachmentsExecuted": false,
+  "bothCliExitCodes": 1,
+  "candidateAudit": "19/19 exact bytes/hashes across implementation, reviewed HEAD and merge; actual archive/source member equality",
+  "checksVersion": 1,
+  "freshRealHelmVerification": "Executed with pinned release version/capabilities; zero SRE diagnostics",
+  "implementationUnchanged": true,
+  "localFullSuite": "Not repeated: no implementation change. Historical 162-test observations retain their original scope. New CI is checked separately after commit.",
+  "moduleConsoleGenerationEqual": true,
+  "moduleConsoleVerificationEqual": true,
+  "nonActivationAudit": "54 active input hashes and all non-preparation changes preserved; 31 Applications, no ApplicationSet or consuming source",
+  "pinnedInstalledWheelProvenance": "All installed source/schema/profile bytes match regular Git blobs at verifier 44420428f554215205de926cbb9477e5b4ee1d94",
+  "publishedPostMergeHashComparisons": "All three exact hashes match independently generated Container artifacts; SRE local files not accessed",
+  "result": "pass",
+  "sanitization": "No credentials, secret tokens, personal paths or raw environment in outputs",
+  "soleVerificationBlocker": "approval_missing"
+}
