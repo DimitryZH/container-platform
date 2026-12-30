@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED",
+  "candidateRevision": "81240e8262f25d66bd2d69c18e5bf8b37987bd5d",
+  "approvalCreated": false,
+  "scope": "New evidence directory only; no historical file edits.",
+  "files": {
+    "descriptor.json": "52c9e004ae38b35f5269e45efa89e0b5263cd9ff12fdeffc6f65ffc995866eb9",
+    "parity-report.json": "659e2c286fc15f59e8aa3d778ced6ae482047299a41e38292398ccc3938d5775",
+    "README.md": "3e71a6d18e82ffded683e5b77ac66bc71a3e50eaadac95e1b87e4328249f94c6",
+    "render.diff": "146cb54879bd76ef16ea852b7136f1ad2b074735a86c1137d6e2e0b14cdcf474",
+    "verification/binding-report.json": "79d4b9e5fe3bc7c23407367b5b9fdea19e1be5cee30958e97891b0ac8df39e65",
+    "verification/image-values.json": "19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44"
+  }
+}
