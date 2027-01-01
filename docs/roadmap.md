@@ -10,14 +10,16 @@ The platform must remain focused on image-release composition and validation. It
 
 ---
 
-## Current workload, historical baseline and boundaries
+## Current release status
 
-- Current acceptance: pinned Trail Supply v1.0.0 publication-set intake and bounded integration under [issue #19](https://github.com/DimitryZH/container-platform/issues/19), in Milestone 4. Scoped Redis reconciliation and the [fresh-admission local rerun](trail-supply-cleanup-rerun.md) passed; the first cleanup failure and its profile-aware fix remain documented. Original AML pending and historical negative candidates are preserved. This local observation does not grant release/deployment approval, close Milestone 4 or complete SRE handoff.
-- Historical Online Shop images already exist in the public Docker Hub namespace `dmitryzhuravlev/online-shop-*`.
-- CI Build Platform is the producer of independently built image artifacts.
-- SRE Platform currently pulls images from Docker Hub and deploys them through GitOps to Kubernetes.
-- Container Platform will add a release-control path: a validated release manifest identifies which immutable image digests may be promoted together.
-- Secure Delivery Platform uses a separate workload, Astronomy Shop, and Artifact Registry. It is intentionally outside this MVP.
+**v1.0.0 — bounded MVP candidate**, tracked by
+[issue #24](https://github.com/DimitryZH/container-platform/issues/24).
+Issues #19 and #21 are closed following owner review. Local Compose integration,
+approved offline GitOps handoff and subsequent SRE dev integration are recorded
+with separate scopes in the [integration summary](sre-dev-integration.md).
+Milestones below retain the implementation sequence; historical observations are
+not expanded by the later acceptance. Milestone 6 candidate packaging and docs
+require owner review; no tag or publication is authorized by this document.
 
 ---
 
@@ -92,7 +94,7 @@ Invalid, incomplete, mutable, or unavailable releases cannot be presented as val
 
 The [manual hosted workflow](manual-smoke-workflow.md) is registered; [run 40046455406](https://github.com/DimitryZH/container-platform/actions/runs/40046455406) passed all 12 exact-image services, readiness, five semantic assertions and verified cleanup. Inspection-only retained validation exit 1 and 12 legacy failures. Live cancellation recovery remains unverified. Runtime smoke is optional, and this evidence does not close the milestone or grant release approval.
 
-Current Trail Supply acceptance reuses these capabilities and adds explicit schema v2, immutable producer intake, reviewed inventory/profile and separate baseline/load stages. Offline mechanisms alone do not establish runtime acceptance. A subsequent authorized local rerun passed baseline/load and automatic project-scoped cleanup; [recorded evidence and exact Compose configuration](trail-supply-cleanup-rerun.md) retain the tested revision and limitations. Owner review, remaining Milestone 4 criteria and release approval remain separate. Historical Online Shop observations below retain their original scope; they do not complete the historical CI Build live scenario.
+Current Trail Supply acceptance reuses these capabilities and adds explicit schema v2, immutable producer intake, reviewed inventory/profile and separate baseline/load stages. Offline mechanisms alone do not establish runtime acceptance. A subsequent authorized local rerun passed baseline/load and automatic project-scoped cleanup; [recorded evidence and exact Compose configuration](trail-supply-cleanup-rerun.md) retain the tested revision and limitations. Subsequent owner acceptance is recorded above; these historical observations retain their original scope. Historical Online Shop observations below retain their original scope; they do not complete the historical CI Build live scenario.
 
 ### Scope
 
@@ -111,7 +113,10 @@ Merge is protected by repeatable release checks, and the approved image set can 
 
 ## Milestone 5 — GitOps Release Handoff
 
-**Status: in progress / ready for final owner review — [issue #21](https://github.com/DimitryZH/container-platform/issues/21).** The [approved offline handoff](evidence/issue-21/approved-sre-f7cc97a/README.md) records release/SRE PASS and the real owner decision verified-as-observed against merged SRE `f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4`, with full verify exit 0. Historical incompatible and approval_missing observations are preserved. Container PR #22 remains Draft for final owner review/merge and manual issue closure; Milestone 5/MVP completion, current admission, SRE deployment/runtime acceptance and platform release/tag are not declared automatically.
+**Status: implemented and owner accepted under issue #21.** The immutable
+approved descriptor targets SRE `81240e8262f25d66bd2d69c18e5bf8b37987bd5d`;
+see [integration scope and revision distinctions](sre-dev-integration.md).
+Deployment authorization remains SRE-owned and separate from offline verification.
 
 **Goal:** Connect an approved Container Platform release to SRE Platform deployment without bypassing GitOps review.
 
@@ -161,9 +166,17 @@ The MVP is complete when it can demonstrate that:
 7. rollback selects a prior approved release without rebuilding or retagging images;
 8. CI Build, Container Platform, and SRE Platform retain separate and understandable responsibilities.
 
-## Planned platform release
+## Platform release candidate
 
-The first planned Container Platform release is **v1.0.0 — MVP**, after the remaining integration criteria and Milestones 5–6 GitOps handoff/operational criteria are satisfied and reviewed. Issue #19 creates no platform release or tag. There is no release per iteration or milestone. Trail Supply application v1.0.0, contract schema versions and the Python package version are independent of platform release numbering. Later releases should represent substantial demonstrated outcomes.
+The first release candidate is **v1.0.0 — MVP**, independently versioned from
+Trail Supply, schemas and application manifests. See [release notes](release-notes/v1.0.0.md)
+and the [manual release procedure](operations.md). Owner review and standard merge
+precede a separate instruction to tag/publish. Completion comment and manual issue
+closure follow publication. No automatic closing references are used.
+
+Rollback selection in the criteria above is a documented model, not a demonstrated
+whole-application recovery capability. Production readiness, application telemetry
+acceptance and SLO-gated delivery remain outside this release's acceptance.
 
 ## Deferred after MVP
 

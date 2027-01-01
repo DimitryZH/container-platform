@@ -1,3 +1,8 @@
+> v1.0.0 packaging checks build both wheel and source archive, check metadata
+> with Twine and compare every packaged module/schema/profile with its source.
+> Clean installed-wheel checks cover version, dependencies, all four console help
+> interfaces and existing module/console regression behavior. See [operations](operations.md).
+
 # Pull request validation
 
 The `Pull request validation` workflow runs on every `pull_request` opened, synchronized, reopened, edited or marked ready for review, and on pushes to `main`. There are no path filters: documentation-only changes still produce explicit check results.
