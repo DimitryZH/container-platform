@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import tomllib
 import venv
 
 
@@ -16,6 +17,8 @@ def run(args, cwd, env, expected=0):
         print(result.stdout)
         print(result.stderr, file=sys.stderr)
         raise RuntimeError("Package/test command did not produce the expected exit code.")
+    if "unittest" in args:
+        print(result.stderr)
     return result.stdout
 
 
@@ -33,6 +36,12 @@ def check(repository, wheel_directory):
         python = str(binaries / ("python.exe" if os.name == "nt" else "python"))
         console = str(binaries / ("container-release.exe" if os.name == "nt" else "container-release"))
         run([python, "-m", "pip", "install", str(wheels[0])], outside, env)
+        run([python, "-m", "pip", "check"], outside, env)
+        version = run([python, "-c", "from importlib.metadata import version; print(version('container-platform'))"], outside, env).strip()
+        if version != tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]:
+            raise RuntimeError("Installed package version differs from release metadata.")
+        for entry in ("container-release", "container-compose", "container-handoff", "container-smoke"):
+            run([str(binaries / (entry + ".exe" if os.name == "nt" else entry)), "--help"], outside, env)
         # Tests import the installed wheel, not an editable source package.
         run([python, "-m", "unittest", "discover", "-s", str(repo / "tests"), "-v"], repo, env)
         resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.schemas').joinpath('release-v1.schema.json').read_text(encoding='utf-8'), end='')"], outside, env)

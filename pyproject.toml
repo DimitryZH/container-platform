@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "container-platform"
-version = "0.1.0"
-description = "Release validation with optional public Docker Hub metadata verification"
+version = "1.0.0"
+description = "Bounded container release validation, Compose integration and approved GitOps handoff"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["jsonschema>=4.23,<5", "referencing>=0.35,<1", "PyYAML>=6.0.2,<7"]
 

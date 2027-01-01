@@ -1,6 +1,12 @@
+> Current release status: issue #21 is closed following owner review. The approved
+> handoff at Container `0621983401fcc0e29561f1745962a3d4b13e15ce` targets SRE
+> `81240e8262f25d66bd2d69c18e5bf8b37987bd5d`. See the
+> [sanitized integration summary](sre-dev-integration.md) and [operations](operations.md).
+> Earlier observations below describe their original revisions and decision times.
+
 # GitOps release handoff (issue #21)
 
-Milestone 5 is **in progress / ready for final owner review**. The original SRE
+Milestone 5 was accepted under issue #21; the following describes the historical preparation sequence. The original SRE
 baseline and earlier approval_missing reports remain historical observations.
 The [approved offline handoff](evidence/issue-21/approved-sre-f7cc97a/README.md)
 binds the real owner review to merged SRE preparation
@@ -228,7 +234,7 @@ SHA-256. This visible prerequisite setup is separate from network-free verificat
 SRE workflows are unchanged. Local package checks use the operator-installed Helm.
 
 The isolated SRE adaptation is merged and independently verified at its immutable
-SHA. Final owner review/merge of Container PR #22 remains an owner action. Later
+SHA. Container PR #22 was subsequently owner-reviewed and merged; its observations below retain their original scope. Later
 SRE runtime/equivalence review, fresh admission and environment authorization are
 separate from offline handoff. Keep preparation outside active paths:
 dev automated prune/self-heal can deploy an active configuration merge. No new SRE
