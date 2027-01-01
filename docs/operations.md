@@ -61,7 +61,7 @@ whole-application rollback. Running dev resources and cleanup remain separate wo
 ## Manual release procedure — only after separate owner instruction
 
 1. Complete owner review and standard merge of the focused Draft PR. Use merge
-   title `Merge PR #<number>: prepare v1.0.0 MVP release` with the actual PR number.
+   title `Merge PR #25: prepare v1.0.0 MVP release`.
 2. Following a separate explicit owner instruction, fetch main and tags, confirm
    the reviewed merge SHA and green required CI, and recheck no `v1.0.0` tag/release
    exists. Never move or replace an existing release tag.
