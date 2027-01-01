@@ -2,10 +2,12 @@
 
 ## Install
 
-Use Python 3.11+ and Git. Install the reviewed wheel in a virtual environment:
+Use Python 3.11+ and Git. Create a virtual environment with
+`python -m venv .venv`, then activate it (PowerShell:
+`.venv/Scripts/Activate.ps1`; POSIX: `. .venv/bin/activate`). Install the reviewed
+wheel using that environment's interpreter:
 
 ```text
-python -m venv .venv
 python -m pip install dist/container_platform-1.0.0-py3-none-any.whl
 python -m pip check
 container-release --help
@@ -14,8 +16,7 @@ container-handoff --help
 container-smoke --help
 ```
 
-Activate that environment first (PowerShell: `.venv/Scripts/Activate.ps1`; POSIX:
-`. .venv/bin/activate`). Installation can retrieve dependencies. Installed schemas
+Installation can retrieve dependencies. Installed schemas
 and profiles need no source-tree imports. Manifest validation still needs the
 Container Git checkout and referenced immutable Git objects; the wheel does not
 bundle repository history or evidence. Use a full checkout, not a source archive,
@@ -61,7 +62,7 @@ whole-application rollback. Running dev resources and cleanup remain separate wo
 ## Manual release procedure — only after separate owner instruction
 
 1. Complete owner review and standard merge of the focused Draft PR. Use merge
-   title `Merge PR #25: prepare v1.0.0 MVP release`.
+   title `Merge PR #25: prepare v1.0.0 mvp release`.
 2. Following a separate explicit owner instruction, fetch main and tags, confirm
    the reviewed merge SHA and green required CI, and recheck no `v1.0.0` tag/release
    exists. Never move or replace an existing release tag.

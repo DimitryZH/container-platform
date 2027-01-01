@@ -21,9 +21,16 @@ approval pins. The approved candidate is not relabeled as the deployed revision.
 The [SRE candidate commit](https://github.com/DimitryZH/sre-platform/commit/81240e8262f25d66bd2d69c18e5bf8b37987bd5d)
 and [delivery commit](https://github.com/DimitryZH/sre-platform/commit/bf39bbaf1ec655114c755fcd3056c13af193f5bb)
 are independently addressable.
-Later SRE delivery, controller/infrastructure, revision-selection and frontend
-probe corrections are separate SRE work; they are not retroactive changes to the
-Container approval or proof that every later SRE revision was verified by it.
+The frontend probe-handler correction is part of the approved SRE candidate
+(PR #40); delivery binding was merged separately in PR #41. Later SRE corrections
+were persisted through [PR #42](https://github.com/DimitryZH/sre-platform/pull/42),
+merge `ac2c133b0a1cf1051a103c4676d4dc88fd8de9fb` (scoped DNS policy), and
+[PR #43](https://github.com/DimitryZH/sre-platform/pull/43), merge
+`13d87ad01675d8c102d09d68424387c7db8bfc3e` (controller RBAC/cache discovery).
+These are separate SRE changes, not new Container handoff approvals or evidence
+that those later repository revisions were deployed as the smoke's source pins.
+Runtime support corrections and their persistence do not retroactively expand
+the original Container approval.
 
 ## Application smoke and session isolation
 
