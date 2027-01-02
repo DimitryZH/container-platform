@@ -24,12 +24,15 @@ PREPARATION = "preparation/trail-supply/charts/platform"
 
 
 class ChartPathTests(unittest.TestCase):
-    def test_schema_and_runtime_allow_exactly_two_paths(self):
-        self.assertEqual(handoff.CHART_PATHS, ("charts/platform", PREPARATION))
-        for chart in handoff.CHART_PATHS:
+    def test_schema_and_runtime_preserve_paths_and_require_slo_contract(self):
+        self.assertEqual(handoff.CHART_PATHS, ("charts/platform", PREPARATION, "preparation/trail-supply-slo/charts/platform"))
+        for chart in handoff.CHART_PATHS[:2]:
             d = descriptor(); d["sre"]["chart"] = chart
             schema_check(d, "gitops-handoff-v1.schema.json")
             self.assertEqual(handoff.chart_path(chart), chart)
+        d = descriptor(); d["sre"]["chart"] = handoff.CHART_PATHS[2]
+        self.assertEqual(handoff.chart_path(d["sre"]["chart"]), d["sre"]["chart"])
+        failure(self, "handoff_schema_invalid", schema_check, d, "gitops-handoff-v1.schema.json")
         for chart in ("charts/other", "preparation/other/charts/platform", "Charts/platform",
                       "charts/platform/", "/charts/platform", "C:/charts/platform",
                       "../charts/platform", "preparation/../charts/platform", "charts//platform",

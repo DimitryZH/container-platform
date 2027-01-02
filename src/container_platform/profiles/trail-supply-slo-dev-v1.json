@@ -1,0 +1,386 @@
+{
+  "id": "trail-supply-slo-dev-v1",
+  "source": {
+    "repository": "https://github.com/DimitryZH/sre-platform",
+    "revision": "6b3e15dede750dd77a07e15678a91f05d0c33bf8"
+  },
+  "application": {
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+      "name": "trail-supply-slo-preparation-only",
+      "namespace": "argocd",
+      "annotations": {
+        "trail-supply/preparation-only": "true"
+      }
+    },
+    "spec": {
+      "project": "default",
+      "destination": {
+        "server": "https://kubernetes.default.svc",
+        "namespace": "online-shop-dev"
+      },
+      "sources": [
+        {
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "feat/trail-supply-slo-delivery",
+          "path": "preparation/trail-supply-slo/charts/platform",
+          "helm": {
+            "releaseName": "online-shop-dev",
+            "valueFiles": [
+              "$values/preparation/trail-supply/values/runtime.yaml",
+              "$values/preparation/trail-supply/values/selection.yaml"
+            ]
+          }
+        },
+        {
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "feat/trail-supply-slo-delivery",
+          "ref": "values"
+        }
+      ]
+    }
+  },
+  "orderedValues": [
+    {
+      "path": "preparation/trail-supply/values/runtime.yaml",
+      "sha256": "a9d4adaaab8524b5d34df4f4f27c699a07246b725020047fff053e16f2bea4b0"
+    },
+    {
+      "path": "preparation/trail-supply/values/selection.yaml",
+      "sha256": "8da30a8deefe6d70b128840ce3aceb603a60535183f53b8284dee206335e7c7c"
+    }
+  ],
+  "resourceInventory": [
+    "AnalysisTemplate/trail-supply-slo",
+    "ConfigMap/adservice-config",
+    "ConfigMap/cart-config",
+    "ConfigMap/checkout-config",
+    "ConfigMap/currencyservice-config",
+    "ConfigMap/emailservice-config",
+    "ConfigMap/frontend-config",
+    "ConfigMap/payment-config",
+    "ConfigMap/productcatalogservice-config",
+    "ConfigMap/recommendationservice-config",
+    "ConfigMap/shippingservice-config",
+    "Deployment/adservice",
+    "Deployment/cart",
+    "Deployment/checkout",
+    "Deployment/currencyservice",
+    "Deployment/emailservice",
+    "Deployment/payment",
+    "Deployment/productcatalogservice",
+    "Deployment/recommendationservice",
+    "Deployment/redis",
+    "Deployment/shippingservice",
+    "Rollout/frontend",
+    "Service/adservice",
+    "Service/cart",
+    "Service/checkout",
+    "Service/currencyservice",
+    "Service/emailservice",
+    "Service/frontend",
+    "Service/frontend-canary",
+    "Service/payment",
+    "Service/productcatalogservice",
+    "Service/recommendationservice",
+    "Service/redis",
+    "Service/shippingservice",
+    "TraefikService/trail-supply-weighted"
+  ],
+  "vendoredArchives": {
+    "charts/online-shop-service-0.1.0.tgz": "b7dbbb6272f98dda643ac0fdef9598590022866217cb840ec2e80a8c38b65cf4"
+  },
+  "renderedObjects": [
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "frontend"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app.kubernetes.io/name": "frontend"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "targetPort": "http"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "frontend-canary"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app.kubernetes.io/name": "frontend"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "targetPort": "http"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "AnalysisTemplate",
+      "metadata": {
+        "name": "trail-supply-slo",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-1"
+        }
+      },
+      "spec": {
+        "args": [
+          {
+            "name": "canary-hash"
+          },
+          {
+            "name": "stable-hash"
+          }
+        ],
+        "metrics": [
+          {
+            "name": "canary-availability",
+            "initialDelay": "6m",
+            "interval": "30s",
+            "count": 10,
+            "inconclusiveLimit": 9,
+            "failureLimit": 0,
+            "consecutiveSuccessLimit": 3,
+            "consecutiveErrorLimit": 0,
+            "successCondition": "\"{{args.canary-hash}}\" != \"{{args.stable-hash}}\" && len(result) == 1 && result[0] == 1",
+            "failureCondition": "\"{{args.canary-hash}}\" == \"{{args.stable-hash}}\" || (len(result) == 1 && result[0] == 0)",
+            "provider": {
+              "prometheus": {
+                "address": "http://kube-prometheus-stack-prometheus.monitoring.svc:9090",
+                "query": "((trail_delivery:error_ratio_5m{cohort=\"canary\"} <= bool 0.001) and on(cohort) (trail_delivery:sample_valid_5m{cohort=\"canary\"} == 1)) or on() vector(-1)"
+              }
+            }
+          },
+          {
+            "name": "canary-latency",
+            "initialDelay": "6m",
+            "interval": "30s",
+            "count": 10,
+            "inconclusiveLimit": 9,
+            "failureLimit": 0,
+            "consecutiveSuccessLimit": 3,
+            "consecutiveErrorLimit": 0,
+            "successCondition": "\"{{args.canary-hash}}\" != \"{{args.stable-hash}}\" && len(result) == 1 && result[0] == 1",
+            "failureCondition": "\"{{args.canary-hash}}\" == \"{{args.stable-hash}}\" || (len(result) == 1 && result[0] == 0)",
+            "provider": {
+              "prometheus": {
+                "address": "http://kube-prometheus-stack-prometheus.monitoring.svc:9090",
+                "query": "((trail_delivery:latency_good_ratio_5m{cohort=\"canary\"} >= bool 0.99) and on(cohort) (trail_delivery:sample_valid_5m{cohort=\"canary\"} == 1)) or on() vector(-1)"
+              }
+            }
+          },
+          {
+            "name": "stable-health",
+            "initialDelay": "6m",
+            "interval": "30s",
+            "count": 10,
+            "inconclusiveLimit": 9,
+            "failureLimit": 0,
+            "consecutiveSuccessLimit": 3,
+            "consecutiveErrorLimit": 0,
+            "successCondition": "\"{{args.canary-hash}}\" != \"{{args.stable-hash}}\" && len(result) == 1 && result[0] == 1",
+            "failureCondition": "\"{{args.canary-hash}}\" == \"{{args.stable-hash}}\" || (len(result) == 1 && result[0] == 0)",
+            "provider": {
+              "prometheus": {
+                "address": "http://kube-prometheus-stack-prometheus.monitoring.svc:9090",
+                "query": "(((trail_delivery:error_ratio_5m{cohort=\"stable\"} <= bool 0.001) * (trail_delivery:latency_good_ratio_5m{cohort=\"stable\"} >= bool 0.99)) and on(cohort) (trail_delivery:sample_valid_5m{cohort=\"stable\"} == 1)) or on() vector(-1)"
+              }
+            }
+          },
+          {
+            "name": "service-slo",
+            "initialDelay": "6m",
+            "interval": "30s",
+            "count": 10,
+            "inconclusiveLimit": 9,
+            "failureLimit": 0,
+            "consecutiveSuccessLimit": 3,
+            "consecutiveErrorLimit": 0,
+            "successCondition": "\"{{args.canary-hash}}\" != \"{{args.stable-hash}}\" && len(result) == 1 && result[0] == 1",
+            "failureCondition": "\"{{args.canary-hash}}\" == \"{{args.stable-hash}}\" || (len(result) == 1 && result[0] == 0)",
+            "provider": {
+              "prometheus": {
+                "address": "http://kube-prometheus-stack-prometheus.monitoring.svc:9090",
+                "query": "(((trail_http:error_ratio_5m <= bool 0.001) * (trail_http:latency_good_ratio_5m >= bool 0.99)) and on(application,environment,cohort) (trail_http:sample_valid_5m == 1)) or on() vector(-1)"
+              }
+            }
+          },
+          {
+            "name": "revision-readiness",
+            "initialDelay": "6m",
+            "interval": "30s",
+            "count": 10,
+            "inconclusiveLimit": 9,
+            "failureLimit": 0,
+            "consecutiveSuccessLimit": 3,
+            "consecutiveErrorLimit": 0,
+            "successCondition": "\"{{args.canary-hash}}\" != \"{{args.stable-hash}}\" && len(result) == 1 && result[0] == 1",
+            "failureCondition": "\"{{args.canary-hash}}\" == \"{{args.stable-hash}}\" || (len(result) == 1 && result[0] == 0)",
+            "provider": {
+              "prometheus": {
+                "address": "http://kube-prometheus-stack-prometheus.monitoring.svc:9090",
+                "query": "((sum(kube_pod_status_ready{namespace=\"online-shop-dev\",condition=\"true\"} * on(namespace,pod) group_left() kube_pod_labels{namespace=\"online-shop-dev\",label_app_kubernetes_io_name=\"frontend\",label_rollouts_pod_template_hash=\"{{args.canary-hash}}\"}) == bool 1) * on() ((time() - min(timestamp(kube_pod_labels{namespace=\"online-shop-dev\",label_app_kubernetes_io_name=\"frontend\",label_rollouts_pod_template_hash=\"{{args.canary-hash}}\"}))) < bool 75) * on() (sum(kube_pod_status_ready{namespace=\"online-shop-dev\",condition=\"true\"} * on(namespace,pod) group_left() kube_pod_labels{namespace=\"online-shop-dev\",label_app_kubernetes_io_name=\"frontend\",label_rollouts_pod_template_hash=\"{{args.stable-hash}}\"}) == bool 1) * on() ((time() - min(timestamp(kube_pod_labels{namespace=\"online-shop-dev\",label_app_kubernetes_io_name=\"frontend\",label_rollouts_pod_template_hash=\"{{args.stable-hash}}\"}))) < bool 75) * on() (min(up{namespace=\"monitoring\",service=\"kube-prometheus-stack-kube-state-metrics\"}) == bool 1)) or on() vector(-1)"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Rollout",
+      "metadata": {
+        "name": "frontend"
+      },
+      "spec": {
+        "replicas": 1,
+        "revisionHistoryLimit": 3,
+        "progressDeadlineSeconds": 1800,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "frontend"
+          }
+        },
+        "strategy": {
+          "canary": {
+            "stableService": "frontend",
+            "canaryService": "frontend-canary",
+            "maxSurge": 1,
+            "maxUnavailable": 0,
+            "dynamicStableScale": false,
+            "abortScaleDownDelaySeconds": 30,
+            "scaleDownDelaySeconds": 30,
+            "trafficRouting": {
+              "traefik": {
+                "weightedTraefikServiceName": "trail-supply-weighted"
+              }
+            },
+            "steps": [
+              {
+                "setCanaryScale": {
+                  "replicas": 1
+                }
+              },
+              {
+                "setWeight": 10
+              },
+              {
+                "analysis": {
+                  "templates": [
+                    {
+                      "templateName": "trail-supply-slo"
+                    }
+                  ],
+                  "args": [
+                    {
+                      "name": "canary-hash",
+                      "valueFrom": {
+                        "podTemplateHashValue": "Latest"
+                      }
+                    },
+                    {
+                      "name": "stable-hash",
+                      "valueFrom": {
+                        "podTemplateHashValue": "Stable"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "setWeight": 50
+              },
+              {
+                "analysis": {
+                  "templates": [
+                    {
+                      "templateName": "trail-supply-slo"
+                    }
+                  ],
+                  "args": [
+                    {
+                      "name": "canary-hash",
+                      "valueFrom": {
+                        "podTemplateHashValue": "Latest"
+                      }
+                    },
+                    {
+                      "name": "stable-hash",
+                      "valueFrom": {
+                        "podTemplateHashValue": "Stable"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "pause": {}
+              },
+              {
+                "setWeight": 100
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "traefik.io/v1alpha1",
+      "kind": "TraefikService",
+      "metadata": {
+        "name": "trail-supply-weighted",
+        "labels": {
+          "app.kubernetes.io/part-of": "trail-supply-http"
+        },
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-1"
+        }
+      },
+      "spec": {
+        "weighted": {
+          "services": [
+            {
+              "name": "frontend",
+              "port": 80,
+              "weight": 100,
+              "nativeLB": false
+            },
+            {
+              "name": "frontend-canary",
+              "port": 80,
+              "weight": 0,
+              "nativeLB": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "delivery/trail-supply-dev/slo-delivery/appproject.yaml": "03b9cdc3aa2504ebdc1a0c500b15518a3182ee1dc279a845618542ded23438be",
+    "delivery/trail-supply-dev/slo-delivery/argo-cd-values.yaml": "16c94a7c6428ae004651f694a1491aadd5cc53311791f5e572d3edc358e10b2f",
+    "delivery/trail-supply-dev/slo-delivery/monitor.yaml": "4ad690ae3748bd076a977741bdf1c646c80f885304f6650c685b680d7d1a71bb",
+    "delivery/trail-supply-dev/slo-delivery/monitoring-values.yaml": "936ef0bf71220b6ea6007d2a7532548b8ce4ce0de36f0af9fdb3c0751b6e3f7a",
+    "delivery/trail-supply-dev/slo-delivery/rbac.yaml": "0baa545c56406a2edcafbb5a59f622e3d96f006cc2cd247b7edbe0bb4ffd4180",
+    "delivery/trail-supply-dev/slo-delivery/recording-rules.yaml": "91b7fed941c51c3b46e9cdd62272b171d87a0110aed7df452428fc2c7e814627",
+    "delivery/trail-supply-dev/slo-delivery/route.yaml": "614c140056470303aa2056f6e67c9663b94be36f00c81a782403412cc0a18486"
+  }
+}

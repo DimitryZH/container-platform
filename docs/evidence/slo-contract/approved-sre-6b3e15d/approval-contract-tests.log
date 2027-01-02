@@ -1,0 +1,11 @@
+test_explicit_commented_owner_review_is_historical_only (test_handoff.ApprovalTests.test_explicit_commented_owner_review_is_historical_only) ... ok
+test_explicit_withdrawal_and_supersession (test_handoff.ApprovalTests.test_explicit_withdrawal_and_supersession) ... ok
+test_rejects_authority_state_hash_scope_body_and_bindings (test_handoff.ApprovalTests.test_rejects_authority_state_hash_scope_body_and_bindings) ... ok
+test_exact_policy_is_explicit_about_lifecycle_routing_and_no_image_list (test_handoff_slo.SloPolicyTests.test_exact_policy_is_explicit_about_lifecycle_routing_and_no_image_list) ... ok
+test_historical_approval_cannot_transfer_to_slo_binding (test_handoff_slo.SloPolicyTests.test_historical_approval_cannot_transfer_to_slo_binding) ... ok
+test_schema_and_runtime_require_complete_exact_policy (test_handoff_slo.SloPolicyTests.test_schema_and_runtime_require_complete_exact_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.347s
+
+OK

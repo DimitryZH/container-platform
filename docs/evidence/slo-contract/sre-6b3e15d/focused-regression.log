@@ -1,0 +1,17 @@
+test_exact_policy_is_explicit_about_lifecycle_routing_and_no_image_list (test_handoff_slo.SloPolicyTests.test_exact_policy_is_explicit_about_lifecycle_routing_and_no_image_list) ... ok
+test_historical_approval_cannot_transfer_to_slo_binding (test_handoff_slo.SloPolicyTests.test_historical_approval_cannot_transfer_to_slo_binding) ... ok
+test_schema_and_runtime_require_complete_exact_policy (test_handoff_slo.SloPolicyTests.test_schema_and_runtime_require_complete_exact_policy) ... ok
+test_application_binding_and_no_hidden_activation (test_handoff_slo.SloVerifierTests.test_application_binding_and_no_hidden_activation) ... ok
+test_changed_vendored_bytes_are_rejected_even_with_identical_render (test_handoff_slo.SloVerifierTests.test_changed_vendored_bytes_are_rejected_even_with_identical_render) ... ok
+test_external_rules_route_monitor_and_rbac_bindings_fail_closed (test_handoff_slo.SloVerifierTests.test_external_rules_route_monitor_and_rbac_bindings_fail_closed) ... ok
+test_full_handoff_remains_blocked_only_on_missing_approval (test_handoff_slo.SloVerifierTests.test_full_handoff_remains_blocked_only_on_missing_approval) ... ok
+test_new_selected_path_rejects_unsafe_git_nodes (test_handoff_slo.SloVerifierTests.test_new_selected_path_rejects_unsafe_git_nodes) ... ok
+test_real_helm_checks_selected_subtree_and_vendored_bytes (test_handoff_slo.SloVerifierTests.test_real_helm_checks_selected_subtree_and_vendored_bytes) ... ok
+test_rehashed_real_chart_with_weakened_analysis_is_blocked (test_handoff_slo.SloVerifierTests.test_rehashed_real_chart_with_weakened_analysis_is_blocked) ... ok
+test_rendered_routing_and_analysis_mutations_cannot_skip_verifier (test_handoff_slo.SloVerifierTests.test_rendered_routing_and_analysis_mutations_cannot_skip_verifier) ... ok
+test_vendored_safety_and_missing_selected_root_have_no_fallback (test_handoff_slo.SloVerifierTests.test_vendored_safety_and_missing_selected_root_have_no_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 223.839s
+
+OK

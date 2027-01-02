@@ -57,7 +57,10 @@ rendering inputs, not observed cluster capabilities.
 This first profile intentionally supports only the issue-21 canonical release.
 
 For `trail-supply-sre-dev-v1`, `sre.chart` supports exactly these repository-relative
-paths: `charts/platform` and `preparation/trail-supply/charts/platform`. Both schema
+legacy paths: `charts/platform` and `preparation/trail-supply/charts/platform`.
+The additive `preparation/trail-supply-slo/charts/platform` variant additionally
+requires the packaged [SLO contract](slo-handoff-contract.md), its exact delivery
+artifact bindings and a separate SLO owner acceptance. Both schema
 and runtime validation enforce this list in addition to safe-path, regular Git
 tree/blob and archive checks. Generate accepts either binding; verify requires
 the pinned Application's sole chart `source.path` to match it exactly. Chart file

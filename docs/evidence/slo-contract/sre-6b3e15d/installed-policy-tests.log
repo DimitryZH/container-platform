@@ -1,0 +1,8 @@
+test_exact_policy_is_explicit_about_lifecycle_routing_and_no_image_list (test_handoff_slo.SloPolicyTests.test_exact_policy_is_explicit_about_lifecycle_routing_and_no_image_list) ... ok
+test_historical_approval_cannot_transfer_to_slo_binding (test_handoff_slo.SloPolicyTests.test_historical_approval_cannot_transfer_to_slo_binding) ... ok
+test_schema_and_runtime_require_complete_exact_policy (test_handoff_slo.SloPolicyTests.test_schema_and_runtime_require_complete_exact_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.294s
+
+OK

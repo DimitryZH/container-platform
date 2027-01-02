@@ -472,6 +472,9 @@ def verify_resources(effective, resources, values, profile, sre):
         if not settings["active"]:
             expect(selected.get("deployment", {}).get("enabled") is False, "baseline_activation_mismatch",
                    "Explicitly disable the baseline loadgenerator deployment.", "values." + alias + ".deployment.enabled")
+    from . import slo_verify
+    if sre.get("chart") == slo_verify.CHART:
+        diagnostics.extend(slo_verify.verify_resources(resources))
     return diagnostics
 
 
@@ -497,12 +500,17 @@ def verify(descriptor, repository, values, profile, *, helm="helm"):
         expected_files = ["$values/" + ref["path"] for ref in sre["values"]]
         if helm_inputs != {"releaseName": sre["releaseName"], "valueFiles": expected_files}:
             raise Failure("sre_argo_overrides_unsupported", "Argo Helm inputs must exactly match ordered descriptor values; parameters, inline values and other hidden overrides are forbidden.")
+        from . import slo_verify
+        if sre["chart"] == slo_verify.CHART:
+            result["sloContract"] = slo_verify.verify_inputs(descriptor, repository, application[0])
         inputs = chart_inputs(repository, sre["revision"], sre["chart"])
         hashes = input_hashes(inputs)
         if digest(canonical(hashes)) != sre["chartInputsSha256"]:
             raise Failure("sre_chart_hash_mismatch", "Pinned chart file-set hashes differ from descriptor.")
         value_inputs = [checked_input(repository, sre["revision"], ref) for ref in sre["values"]]
         effective, resources, provenance = helm_render(inputs, value_inputs, values, descriptor["renderer"], sre, helm)
+        if sre["chart"] == slo_verify.CHART:
+            slo_verify.verify_vendored(inputs)
         result["rendering"] = provenance
         result["rendering"]["chart"] = sre["chart"]
         result["rendering"]["observedArgoSourceRevisions"] = [s.get("targetRevision") for s in sources]
