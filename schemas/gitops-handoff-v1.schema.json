@@ -159,7 +159,8 @@
         "chart": {
           "enum": [
             "charts/platform",
-            "preparation/trail-supply/charts/platform"
+            "preparation/trail-supply/charts/platform",
+            "preparation/trail-supply-slo/charts/platform"
           ]
         },
         "chartInputsSha256": {
@@ -251,6 +252,64 @@
         "kubeVersion",
         "apiVersions"
       ]
+    },
+    "slo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "trail-supply-slo-dev-v1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "id",
+            "sha256"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "enum": [
+                  "delivery/trail-supply-dev/slo-delivery/appproject.yaml",
+                  "delivery/trail-supply-dev/slo-delivery/argo-cd-values.yaml",
+                  "delivery/trail-supply-dev/slo-delivery/monitor.yaml",
+                  "delivery/trail-supply-dev/slo-delivery/monitoring-values.yaml",
+                  "delivery/trail-supply-dev/slo-delivery/rbac.yaml",
+                  "delivery/trail-supply-dev/slo-delivery/recording-rules.yaml",
+                  "delivery/trail-supply-dev/slo-delivery/route.yaml"
+                ]
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ]
+          }
+        }
+      },
+      "required": [
+        "policy",
+        "inputs"
+      ]
     }
   },
   "required": [
@@ -261,5 +320,32 @@
     "target",
     "sre",
     "renderer"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sre": {
+            "properties": {
+              "chart": {
+                "const": "preparation/trail-supply-slo/charts/platform"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "slo"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "slo"
+          ]
+        }
+      }
+    }
   ]
 }

@@ -12,3 +12,7 @@ tests/fixtures/gitops/** -text whitespace=cr-at-eol
 src/container_platform/handoff.py -text whitespace=cr-at-eol
 src/container_platform/sre_verify.py -text whitespace=cr-at-eol
 src/container_platform/release_approval.py -text whitespace=cr-at-eol
+docs/evidence/slo-contract/** -text whitespace=cr-at-eol
+tests/fixtures/gitops/pinned-slo/** -text whitespace=cr-at-eol
+src/container_platform/profiles/trail-supply-slo-dev-v1.json -text whitespace=cr-at-eol
+src/container_platform/slo_verify.py -text whitespace=cr-at-eol

@@ -18,7 +18,7 @@ MANIFEST_HASH = "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e0
 RELEASE_ID = "trail-supply-1.0.0-reconciled-1edc5da9dbbbbcb7d612034dcf4ed214"
 SET_ID = "trail-supply-1.0.0-set-sha256-af58981a7cc3a0fe3f74a0e2c48eac130f4cf452574221ff9e57a00369a2d0f2"
 PROFILE = "trail-supply-sre-dev-v1"
-CHART_PATHS = ("charts/platform", "preparation/trail-supply/charts/platform")
+CHART_PATHS = ("charts/platform", "preparation/trail-supply/charts/platform", "preparation/trail-supply-slo/charts/platform")
 
 
 def safe_path(path):
@@ -31,7 +31,7 @@ def safe_path(path):
 def chart_path(path):
     safe_path(path)
     if path not in CHART_PATHS:
-        raise Failure("handoff_chart_unsupported", "This profile supports only charts/platform or preparation/trail-supply/charts/platform.")
+        raise Failure("handoff_chart_unsupported", "Select an explicitly supported active, preparation or SLO preparation chart path.")
     return path
 
 
@@ -105,6 +105,10 @@ def evaluate(descriptor_path, repository, *, sre_repository=None, helm="helm"):
     descriptor = strict_json(Path(descriptor_path).read_bytes())
     schema_check(descriptor, "gitops-handoff-v1.schema.json")
     chart_path(descriptor["sre"]["chart"])
+    from . import slo_verify
+    is_slo = descriptor["sre"]["chart"] == slo_verify.CHART
+    if is_slo:
+        slo_verify.validate_binding(descriptor)
     values, identities, profile = release_inputs(descriptor, repository)
     report = {"handoffReportVersion": 1, "operation": "verify" if sre_repository else "generate",
               "verifierFiles": {name: digest(files("container_platform").joinpath(name).read_bytes())
@@ -117,12 +121,19 @@ def evaluate(descriptor_path, repository, *, sre_repository=None, helm="helm"):
               "limitations": ["Snapshot consistency is not current admission or runtime acceptance.",
                               "Redis checks establish static settings only; mount flags, ownership and runtime equivalence require separate SRE owner review.",
                               "Synthetic positive fixtures do not establish real SRE compatibility."]}
+    if is_slo:
+        report["verifierFiles"]["slo_verify.py"] = digest(files("container_platform").joinpath("slo_verify.py").read_bytes())
+        report["slo"] = descriptor["slo"]
+        report["sloBindingSha256"] = slo_verify.binding_digest(descriptor)
     report["checks"].append({"id": "release", "status": "pass", "diagnostics": []})
     approval = descriptor["approval"]
     try:
         if approval is None:
             raise Failure("approval_missing", "Obtain a separate substantive owner formal PR review accepting the exact release for GitOps review only.")
-        approval_result = verify_snapshot(checked_input(repository, approval["revision"], approval), approval, descriptor["release"])
+        approval_raw = checked_input(repository, approval["revision"], approval)
+        approval_result = verify_snapshot(approval_raw, approval, descriptor["release"])
+        if is_slo:
+            slo_verify.verify_approval(approval_raw, descriptor)
         report["approvalAsObserved"] = approval_result
         report["checks"].append({"id": "approval", "status": "pass", "diagnostics": []})
     except Failure as failure:

@@ -67,6 +67,9 @@ def check(repository, wheel_directory):
         resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.profiles').joinpath('trail-supply-sre-dev-v1.json').read_text(encoding='utf-8'), end='')"], outside, env)
         if resource != (repo / "src/container_platform/profiles/trail-supply-sre-dev-v1.json").read_text(encoding="utf-8"):
             raise RuntimeError("Packaged SRE runtime profile differs from source.")
+        resource = run([python, "-c", "from importlib.resources import files; print(files('container_platform.profiles').joinpath('trail-supply-slo-dev-v1.json').read_text(encoding='utf-8'), end='')"], outside, env)
+        if resource != (repo / "src/container_platform/profiles/trail-supply-slo-dev-v1.json").read_text(encoding="utf-8"):
+            raise RuntimeError("Packaged SLO policy differs from source.")
         handoff_console = str(binaries / ("container-handoff.exe" if os.name == "nt" else "container-handoff"))
         handoffs = []
         for index, command in enumerate(([python, "-m", "container_platform.handoff"], [handoff_console])):
